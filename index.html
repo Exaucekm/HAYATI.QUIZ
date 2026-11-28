@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXETAT 4ème Humanités — Défi & Révision</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <div class="max-w-md mx-auto px-4 py-6 space-y-6">
+    <header class="text-center space-y-1">
+      <p class="text-xs uppercase tracking-widest text-emerald-400 font-semibold">4ème des Humanités • EXETAT</p>
+      <h1 class="text-2xl font-bold text-white">Arène des Candidats</h1>
+      <p class="text-sm text-slate-400">Teste ton niveau, gagne des XP et défie ta classe.</p>
+    </header>
+
+    <!-- Écran 1 : Profil & Choix d'option -->
+    <section id="setup-screen" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4">
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Pseudo</label>
+        <input id="pseudo-input" type="text" placeholder="Ex: Junior_K" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400" />
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">École</label>
+        <input id="ecole-input" type="text" placeholder="Ex: Collège Saint-Georges" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400" />
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Option</label>
+        <select id="option-select" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400">
+          <option value="Scientifique">Scientifique</option>
+          <option value="Pédagogie générale">Pédagogie générale</option>
+          <option value="Commerciale et gestion">Commerciale et gestion</option>
+          <option value="Littéraire">Littéraire</option>
+        </select>
+      </div>
+      <button id="start-btn" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+        Lancer le défi (15s / question)
+      </button>
+    </section>
+
+    <!-- Écran 2 : Quiz -->
+    <section id="quiz-screen" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4">
+      <div class="flex items-center justify-between text-xs text-slate-400">
+        <span id="question-counter">Question 1/3</span>
+        <span id="timer-badge" class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-semibold">15s</span>
+      </div>
+      <p id="question-text" class="text-base font-semibold text-white leading-snug"></p>
+      <div id="choices-container" class="space-y-2"></div>
+      <p id="feedback-text" class="text-xs text-emerald-300 min-h-[1.25rem]"></p>
+    </section>
+
+    <!-- Écran 3 : Résultat & Partage WhatsApp -->
+    <section id="result-screen" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 text-center space-y-4">
+      <p class="text-xs uppercase text-emerald-400 font-semibold">Session terminée</p>
+      <p id="score-summary" class="text-2xl font-extrabold text-white"></p>
+      <p id="xp-earned" class="text-sm text-amber-300 font-semibold"></p>
+      <div class="flex flex-col gap-2">
+        <a id="whatsapp-share" href="#" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-green-500 hover:bg-green-400 text-slate-950 font-bold text-sm transition">
+          Défier sur WhatsApp
+        </a>
+        <button id="replay-btn" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium transition">
+          Rejouer
+        </button>
+      </div>
+    </section>
+
+    <!-- Classement local -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-white">Classement (cet appareil)</h2>
+        <span class="text-xs text-slate-400">Top XP</span>
+      </div>
+      <ul id="leaderboard-list" class="space-y-2 text-xs"></ul>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        option: "Scientifique",
+        q: "En physique, quelle est l'unité SI de la force ?",
+        choices: ["Le Joule", "Le Newton", "Le Pascal", "Le Watt"],
+        answer: 1,
+        explain: "La force s'exprime en Newton (N) dans le Système international."
+      },
+      {
+        option: "Pédagogie générale",
+        q: "Quel principe pédagogique consiste à aller du simple au complexe ?",
+        choices: ["La progression graduelle", "L'improvisation", "La mémorisation brute", "La dispersion"],
+        answer: 0,
+        explain: "Une progression du simple au complexe facilite l'assimilation des notions."
+      },
+      {
+        option: "Commerciale et gestion",
+        q: "Dans une entreprise, la différence entre les produits et les charges représente :",
+        choices: ["La trésorerie", "Le résultat net", "Le capital social", "L'amortissement"],
+        answer: 1,
+        explain: "Produits moins charges donnent le bénéfice (ou la perte) de l'exercice."
+      }
+    ];
+
+    const STORAGE_KEY = "exetat_leaderboard_v1";
+    let currentIndex = 0;
+    let score = 0;
+    let xpSession = 0;
+    let timer = null;
+    let timeLeft = 15;
+    let currentProfile = { pseudo: "", ecole: "", option: "" };
+
+    const setupScreen = document.getElementById("setup-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+    const leaderboardList = document.getElementById("leaderboard-list");
+
+    function loadLeaderboard() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    }
+
+    function saveScore(entry) {
+      const list = loadLeaderboard();
+      list.push(entry);
+      list.sort((a, b) => b.xp - a.xp);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 10)));
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const list = loadLeaderboard();
+      if (!list.length) {
+        leaderboardList.innerHTML = '<li class="text-slate-500">Aucun score enregistré pour l\'instant.</li>';
+        return;
+      }
+      leaderboardList.innerHTML = list.map((item, idx) => `
+        <li class="flex items-center justify-between bg-slate-800/70 px-3 py-2 rounded-xl">
+          <div>
+            <span class="font-bold text-emerald-400 mr-1">#${idx + 1}</span>
+            <span class="font-semibold text-white">${escapeHtml(item.pseudo)}</span>
+            <span class="text-slate-400">(${escapeHtml(item.ecole || "Sans école")})</span>
+          </div>
+          <span class="font-bold text-amber-300">${item.xp} XP</span>
+        </li>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function startQuiz() {
+      const pseudo = document.getElementById("pseudo-input").value.trim() || "Candidat";
+      const ecole = document.getElementById("ecole-input").value.trim() || "4ème Humanités";
+      const option = document.getElementById("option-select").value;
+      currentProfile = { pseudo, ecole, option };
+      currentIndex = 0;
+      score = 0;
+      xpSession = 0;
+
+      setupScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      showQuestion();
+    }
+
+    function showQuestion() {
+      clearInterval(timer);
+      timeLeft = 15;
+      const item = QUESTIONS[currentIndex % QUESTIONS.length];
+      document.getElementById("question-counter").textContent = `Question ${currentIndex + 1}/3 • ${item.option}`;
+      document.getElementById("timer-badge").textContent = `${timeLeft}s`;
+      document.getElementById("question-text").textContent = item.q;
+      document.getElementById("feedback-text").textContent = "";
+
+      const choicesEl = document.getElementById("choices-container");
+      choicesEl.innerHTML = "";
+      item.choices.forEach((choice, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm text-white transition";
+        btn.textContent = choice;
+        btn.onclick = () => selectAnswer(idx, item, choicesEl);
+        choicesEl.appendChild(btn);
+      });
+
+      timer = setInterval(() => {
+        timeLeft -= 1;
+        document.getElementById("timer-badge").textContent = `${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          selectAnswer(-1, item, choicesEl);
+        }
+      }, 1000);
+    }
+
+    function selectAnswer(selectedIdx, item, choicesEl) {
+      clearInterval(timer);
+      Array.from(choicesEl.children).forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.answer) b.classList.add("ring-2", "ring-emerald-400");
+        else if (i === selectedIdx) b.classList.add("ring-2", "ring-rose-400");
+      });
+
+      const feedbackEl = document.getElementById("feedback-text");
+      if (selectedIdx === item.answer) {
+        score += 1;
+        const bonus = timeLeft > 7 ? 5 : 0;
+        const gained = 15 + bonus;
+        xpSession += gained;
+        feedbackEl.textContent = `Bonne réponse (+${gained} XP) : ${item.explain}`;
+      } else {
+        feedbackEl.textContent = `Réponse : ${item.choices[item.answer]} — ${item.explain}`;
+      }
+
+      setTimeout(() => {
+        currentIndex += 1;
+        if (currentIndex < 3) {
+          showQuestion();
+        } else {
+          finishQuiz();
+        }
+      }, 1800);
+    }
+
+    function finishQuiz() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      document.getElementById("score-summary").textContent = `${score} / 3 bonnes réponses`;
+      document.getElementById("xp-earned").textContent = `+${xpSession} XP gagnés`;
+
+      saveScore({
+        pseudo: currentProfile.pseudo,
+        ecole: currentProfile.ecole,
+        option: currentProfile.option,
+        xp: xpSession
+      });
+
+      const siteUrl = window.location.href;
+      const msg = `Je viens de faire ${score}/3 (${xpSession} XP) sur le quiz EXETAT 4ème Humanités (${currentProfile.option}). Tu fais mieux ? ${siteUrl}`;
+      document.getElementById("whatsapp-share").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.getElementById("start-btn").addEventListener("click", startQuiz);
+    document.getElementById("replay-btn").addEventListener("click", () => {
+      resultScreen.classList.add("hidden");
+      setupScreen.classList.remove("hidden");
+    });
+
+    renderLeaderboard();
+  </script>
+</body>
+</html>
