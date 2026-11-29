@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EXETAT 4ème Humanités — Arène des Candidats</title>
+  <title>HAYATI</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
@@ -13,7 +13,7 @@
     <div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-2xl px-3.5 py-2.5">
       <div class="flex items-center gap-2">
         <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-        <span id="brand-name" class="text-xs font-bold tracking-wide text-white">EXETAT ARENA</span>
+        <span class="text-sm font-extrabold tracking-wider text-white">HAYATI</span>
       </div>
       <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
         <button type="button" data-lang="fr" class="lang-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950 transition">FR</button>
@@ -22,65 +22,65 @@
       </div>
     </div>
 
-    <!-- Page d'accueil professionnelle -->
-    <section id="home-screen" class="bg-gradient-to-b from-slate-900 to-slate-900/70 border border-slate-800 rounded-3xl p-5 space-y-5 shadow-xl">
-      <div class="space-y-2 text-center">
-        <span id="hero-badge" class="inline-block text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold border border-emerald-500/30">
-          4ème des Humanités • Préparation EXETAT
-        </span>
-        <h1 id="hero-title" class="text-2xl font-extrabold text-white leading-tight">
-          Prépare ton EXETAT avec vitesse et précision
+    <!-- Page d'accueil professionnelle : HAYATI -->
+    <section id="home-screen" class="bg-gradient-to-b from-slate-900 to-slate-900/80 border border-slate-800 rounded-3xl p-6 space-y-6 shadow-xl">
+      <div class="space-y-2.5 text-center">
+        <p id="hero-kicker" class="text-xs uppercase tracking-[0.22em] text-emerald-400 font-bold">
+          PLATEFORME INTERACTIVE
+        </p>
+        <h1 class="text-4xl font-black tracking-tight text-white">
+          HAYATI
         </h1>
-        <p id="hero-subtitle" class="text-sm text-slate-400 leading-relaxed">
-          Entraîne-toi sur des questions ciblées par option, gagne des points XP et mesure-toi aux candidats de ta classe.
+        <p id="hero-subtitle" class="text-sm text-slate-300 leading-relaxed">
+          Chaque question te fait grandir. Choisis ton option, ta série et ton niveau pour relever le défi.
         </p>
       </div>
 
       <div class="grid grid-cols-3 gap-2 text-center">
         <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3">
           <p class="text-lg font-extrabold text-emerald-400">5</p>
-          <p id="stat-q" class="text-[11px] text-slate-400">Questions / tour</p>
+          <p id="stat-q" class="text-[11px] text-slate-400">Questions / niveau</p>
         </div>
         <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3">
           <p class="text-lg font-extrabold text-amber-300">25s</p>
           <p id="stat-t" class="text-[11px] text-slate-400">Par question</p>
         </div>
         <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3">
-          <p class="text-lg font-extrabold text-sky-400">+XP</p>
-          <p id="stat-xp" class="text-[11px] text-slate-400">Bonus vitesse</p>
+          <p class="text-lg font-extrabold text-sky-400">2 × 2</p>
+          <p id="stat-s" class="text-[11px] text-slate-400">Séries & Niveaux</p>
         </div>
       </div>
 
       <ul class="space-y-2 text-xs text-slate-300 bg-slate-950/60 border border-slate-800/80 rounded-2xl p-3.5">
         <li id="feat-1" class="flex items-start gap-2">
           <span class="text-emerald-400 font-bold">✓</span>
-          <span>5 questions dédiées à ton option à chaque session avec explication corrigée.</span>
+          <span>2 séries par option et 2 niveaux (Facile et Difficile) de 5 questions chacun.</span>
         </li>
         <li id="feat-2" class="flex items-start gap-2">
           <span class="text-emerald-400 font-bold">✓</span>
-          <span>Chronomètre de 25 secondes par question et bonus XP pour les réponses rapides.</span>
+          <span>Questions renouvelées et mélangées à chaque joueur avec 25 secondes par question.</span>
         </li>
         <li id="feat-3" class="flex items-start gap-2">
           <span class="text-emerald-400 font-bold">✓</span>
-          <span>Partage ton score directement sur WhatsApp pour défier tes camarades.</span>
+          <span>Classement automatique unique par joueur et partage facile sur WhatsApp, WhatsApp Business ou Facebook.</span>
         </li>
       </ul>
 
       <button id="go-setup-btn" type="button" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20">
-        Commencer la préparation
+        Commencer
       </button>
     </section>
 
-    <!-- Écran de configuration : Profil & Choix d'option -->
+    <!-- Écran de configuration : Nom, École, Option, Série & Niveau -->
     <section id="setup-screen" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-4 space-y-4">
       <div class="flex items-center justify-between">
-        <h2 id="setup-title" class="text-base font-bold text-white">Profil du candidat</h2>
+        <h2 id="setup-title" class="text-base font-bold text-white">Configurer la partie</h2>
         <button id="back-home-btn" type="button" class="text-xs text-emerald-400 hover:underline">Accueil</button>
       </div>
 
       <div>
-        <label id="label-pseudo" class="block text-xs text-slate-400 mb-1">Pseudo</label>
-        <input id="pseudo-input" type="text" placeholder="Ex: Junior_K" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+        <label id="label-nom" class="block text-xs text-slate-400 mb-1">Nom</label>
+        <input id="nom-input" type="text" placeholder="Ex: Junior K." class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
       </div>
 
       <div>
@@ -98,42 +98,65 @@
         </select>
       </div>
 
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label id="label-serie" class="block text-xs text-slate-400 mb-1">Série</label>
+          <select id="serie-select" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+            <option value="1">Série 1</option>
+            <option value="2">Série 2</option>
+          </select>
+        </div>
+
+        <div>
+          <label id="label-niveau" class="block text-xs text-slate-400 mb-1">Niveau</label>
+          <select id="niveau-select" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+            <option value="facile">Facile</option>
+            <option value="difficile">Difficile</option>
+          </select>
+        </div>
+      </div>
+
       <button id="start-btn" type="button" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
-        Lancer le défi (5 questions • 25s)
+        Lancer (5 questions • 25s)
       </button>
     </section>
 
     <!-- Écran du Quiz -->
     <section id="quiz-screen" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-4 space-y-4">
-      <div class="flex items-center justify-between text-xs text-slate-400">
-        <span id="question-counter">Question 1/5</span>
-        <span id="timer-badge" class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-semibold">25s</span>
+      <div class="flex items-center justify-between gap-2 text-xs text-slate-400">
+        <span id="question-counter" class="truncate">Question 1/5</span>
+        <span id="timer-badge" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-semibold">25s</span>
       </div>
       <p id="question-text" class="text-base font-semibold text-white leading-snug"></p>
       <div id="choices-container" class="space-y-2"></div>
       <p id="feedback-text" class="text-xs text-emerald-300 min-h-[1.25rem]"></p>
     </section>
 
-    <!-- Écran de résultat & Partage WhatsApp -->
+    <!-- Écran de résultat & Partage -->
     <section id="result-screen" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-4 text-center space-y-4">
-      <p id="result-badge" class="text-xs uppercase text-emerald-400 font-semibold">Session terminée</p>
+      <p id="result-badge" class="text-xs uppercase text-emerald-400 font-semibold">Résultat</p>
       <p id="score-summary" class="text-2xl font-extrabold text-white"></p>
-      <p id="xp-earned" class="text-sm text-amber-300 font-semibold"></p>
+      <p id="percentage-summary" class="text-lg font-bold text-amber-300"></p>
+
       <div class="flex flex-col gap-2">
-        <a id="whatsapp-share" href="#" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-green-500 hover:bg-green-400 text-slate-950 font-bold text-sm transition">
-          Défier sur WhatsApp
+        <button id="share-btn" type="button" class="w-full py-3 rounded-xl bg-green-500 hover:bg-green-400 text-slate-950 font-bold text-sm transition">
+          Partager (WhatsApp / WhatsApp Business / Facebook)
+        </button>
+        <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener" class="w-full py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition">
+          Ouvrir WhatsApp directement
         </a>
         <button id="replay-btn" type="button" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium transition">
           Rejouer
         </button>
       </div>
+      <p id="share-status" class="text-xs text-sky-300 min-h-[1rem]"></p>
     </section>
 
-    <!-- Classement local -->
+    <!-- Classement automatique (Place / Nom / École / Pourcentage) -->
     <section class="bg-slate-900 border border-slate-800 rounded-3xl p-4 space-y-3">
       <div class="flex items-center justify-between">
-        <h2 id="leaderboard-title" class="text-sm font-bold text-white">Classement (cet appareil)</h2>
-        <span class="text-xs text-slate-400">Top XP</span>
+        <h2 id="leaderboard-title" class="text-sm font-bold text-white">Classement</h2>
+        <span id="leaderboard-columns" class="text-[11px] text-slate-400">Place • Nom • École • %</span>
       </div>
       <ul id="leaderboard-list" class="space-y-2 text-xs"></ul>
     </section>
@@ -141,517 +164,638 @@
 
   <script>
     const QUESTION_SECONDS = 25;
-    const QUESTIONS_PER_SESSION = 5;
+    const QUESTIONS_PER_LEVEL = 5;
+    const SHARE_URL = "https://question-hayation.vercel.app/";
 
     const I18N = {
       fr: {
-        brand: "EXETAT ARENA",
-        heroBadge: "4ème des Humanités • Préparation EXETAT",
-        heroTitle: "Prépare ton EXETAT avec vitesse et précision",
-        heroSubtitle: "Entraîne-toi sur des questions ciblées par option, gagne des points XP et mesure-toi aux candidats de ta classe.",
-        statQ: "Questions / tour",
+        heroKicker: "PLATEFORME INTERACTIVE",
+        heroSubtitle: "Chaque question te fait grandir. Choisis ton option, ta série et ton niveau pour relever le défi.",
+        statQ: "Questions / niveau",
         statT: "Par question",
-        statXp: "Bonus vitesse",
-        feat1: "5 questions dédiées à ton option à chaque session avec explication corrigée.",
-        feat2: "Chronomètre de 25 secondes par question et bonus XP pour les réponses rapides.",
-        feat3: "Partage ton score directement sur WhatsApp pour défier tes camarades.",
-        goSetup: "Commencer la préparation",
-        setupTitle: "Profil du candidat",
+        statS: "Séries & Niveaux",
+        feat1: "2 séries par option et 2 niveaux (Facile et Difficile) de 5 questions chacun.",
+        feat2: "Questions renouvelées et mélangées à chaque joueur avec 25 secondes par question.",
+        feat3: "Classement automatique unique par joueur et partage facile sur WhatsApp, WhatsApp Business ou Facebook.",
+        goSetup: "Commencer",
+        setupTitle: "Configurer la partie",
         backHome: "Accueil",
-        labelPseudo: "Pseudo",
-        placeholderPseudo: "Ex: Junior_K",
+        labelNom: "Nom",
+        placeholderNom: "Ex: Junior K.",
         labelEcole: "École",
         placeholderEcole: "Ex: Collège Saint-Georges",
         labelOption: "Option",
-        startBtn: "Lancer le défi (5 questions • 25s)",
+        labelSerie: "Série",
+        labelNiveau: "Niveau",
+        serie1: "Série 1",
+        serie2: "Série 2",
+        facile: "Facile",
+        difficile: "Difficile",
+        startBtn: "Lancer (5 questions • 25s)",
         questionPrefix: "Question",
-        resultBadge: "Session terminée",
+        resultBadge: "Résultat",
         scoreText: (s, t) => `${s} / ${t} bonnes réponses`,
-        xpText: (xp) => `+${xp} XP gagnés`,
-        whatsappBtn: "Défier sur WhatsApp",
+        pctText: (pct) => `${pct}% de réussite`,
+        shareBtn: "Partager (WhatsApp / WhatsApp Business / Facebook)",
+        waDirectBtn: "Ouvrir WhatsApp directement",
         replayBtn: "Rejouer",
-        leaderboardTitle: "Classement (cet appareil)",
-        emptyLeaderboard: "Aucun score enregistré pour l'instant.",
-        defaultPseudo: "Candidat",
-        defaultEcole: "4ème Humanités",
-        noSchool: "Sans école",
-        goodAnswer: (xp, exp) => `Bonne réponse (+${xp} XP) : ${exp}`,
+        leaderboardTitle: "Classement",
+        leaderboardCols: "Place • Nom • École • %",
+        emptyLeaderboard: "Aucun joueur classé pour le moment.",
+        defaultNom: "Joueur",
+        defaultEcole: "Sans école",
+        goodAnswer: (exp) => `Bonne réponse : ${exp}`,
         badAnswer: (ans, exp) => `Réponse : ${ans} — ${exp}`,
-        waMsg: (s, t, xp, opt, url) => `Je viens de faire ${s}/${t} (${xp} XP) sur le quiz EXETAT 4ème Humanités (${opt}). Tu fais mieux ? ${url}`
+        copiedMsg: "Message copié ! Tu peux le coller dans WhatsApp, WhatsApp Business ou Facebook.",
+        shareCancelledMsg: "Partage annulé ou prêt via le bouton WhatsApp direct.",
+        shareMsg: (s, t, pct, opt, serie, niv) =>
+          `🔥 Je viens de réaliser ${s}/${t} (${pct}%) au quiz HAYATI (${opt} – Série ${serie} – ${niv})\n\n` +
+          `🎯 Et toi, tu peux faire mieux ?\n` +
+          `Viens relever le défi, tester tes connaissances et prouver ton niveau\n\n` +
+          `Le savoir est une compétition où seuls les plus déterminés progressent !\n\n` +
+          `👉 À toi de jouer : ${SHARE_URL}\n\n` +
+          `HAYATI – Chaque question te fait grandir. 🚀`
       },
       ln: {
-        brand: "EXETAT ARENA",
-        heroBadge: "4ème Humanités • Komibongisa EXETAT",
-        heroTitle: "Bongisa EXETAT na yo na mbangu mpe na bosolo",
-        heroSubtitle: "Mekisa mayele na mituna ya option na yo, zwá ba points XP mpe tondisa baninga ya kelasi na yo.",
-        statQ: "Mituna / tour",
-        statT: "Mpo na motuna",
-        statXp: "Bonus mbangu",
-        feat1: "Mituna 5 ya option na yo na tour moko na ndimbola ya polele.",
-        feat2: "Chronomètre ya ba secondes 25 na motuna moko mpe XP ya mbangu.",
-        feat3: "Tinda score na yo na WhatsApp mpo na kotondisa baninga na yo.",
-        goSetup: "Bandá komibongisa",
-        setupTitle: "Makambo ya candidat",
+        heroKicker: "PLATEFORME INTERACTIVE",
+        heroSubtitle: "Motuna nyonso ekolisaka yo. Poná option na yo, série mpe niveau mpo na kotondisa mosala.",
+        statQ: "Mituna / niveau",
+        statT: "Na motuna moko",
+        statS: "Ba séries & Ba niveaux",
+        feat1: "Ba séries 2 na option moko mpe ba niveaux 2 (Facile mpe Difficile) ya mituna 5 moko-moko.",
+        feat2: "Mituna ebongwanaka mpe esangani mpo na moto nyonso na ba secondes 25 na motuna moko.",
+        feat3: "Classement ya automatique kozanga kozongela nkombo mpe kotinda na WhatsApp, WhatsApp Business to Facebook.",
+        goSetup: "Bandá",
+        setupTitle: "Kobongisa lisano",
         backHome: "Ebandeli",
-        labelPseudo: "Nkombo ya kombo (Pseudo)",
-        placeholderPseudo: "Ndakisa: Junior_K",
-        labelEcole: "Eteyelo (École)",
+        labelNom: "Nkombo",
+        placeholderNom: "Ndakisa: Junior K.",
+        labelEcole: "Eteyelo",
         placeholderEcole: "Ndakisa: Collège Saint-Georges",
         labelOption: "Option",
-        startBtn: "Bandá défi (Mituna 5 • 25s)",
+        labelSerie: "Série",
+        labelNiveau: "Niveau",
+        serie1: "Série 1",
+        serie2: "Série 2",
+        facile: "Facile",
+        difficile: "Difficile",
+        startBtn: "Bandá (Mituna 5 • 25s)",
         questionPrefix: "Motuna",
-        resultBadge: "Tour esili",
+        resultBadge: "Matomba",
         scoreText: (s, t) => `${s} / ${t} biyano ya malamu`,
-        xpText: (xp) => `+${xp} XP ezwami`,
-        whatsappBtn: "Tondisa na WhatsApp",
+        pctText: (pct) => `${pct}% ya elonga`,
+        shareBtn: "Tinda (WhatsApp / WhatsApp Business / Facebook)",
+        waDirectBtn: "Fungola WhatsApp mbala moko",
         replayBtn: "Zongela lisusu",
-        leaderboardTitle: "Classement (na téléphone oyo)",
-        emptyLeaderboard: "Score moko te ekomami naino.",
-        defaultPseudo: "Candidat",
-        defaultEcole: "4ème Humanités",
-        noSchool: "Eteyelo te",
-        goodAnswer: (xp, exp) => `Eyano ya malamu (+${xp} XP) : ${exp}`,
+        leaderboardTitle: "Classement",
+        leaderboardCols: "Esika • Nkombo • Eteyelo • %",
+        emptyLeaderboard: "Moto moko te akɔti naino na classement.",
+        defaultNom: "Joueur",
+        defaultEcole: "Eteyelo te",
+        goodAnswer: (exp) => `Eyano ya malamu : ${exp}`,
         badAnswer: (ans, exp) => `Eyano : ${ans} — ${exp}`,
-        waMsg: (s, t, xp, opt, url) => `Nasali ${s}/${t} (${xp} XP) na quiz EXETAT 4ème Humanités (${opt}). Okoki koleka ngai ? ${url}`
+        copiedMsg: "Nsango ekopi ! Okoki kokɔtisa yango na WhatsApp, WhatsApp Business to Facebook.",
+        shareCancelledMsg: "Kotinda etiki to salela bouton ya WhatsApp.",
+        shareMsg: (s, t, pct, opt, serie, niv) =>
+          `🔥 Nasali ${s}/${t} (${pct}%) na quiz HAYATI (${opt} – Série ${serie} – ${niv})\n\n` +
+          `🎯 Yo mpe, okoki kosala malamu koleka ?\n` +
+          `Yá kotondisa défi, komeka mayele na yo mpe komonisa niveau na yo\n\n` +
+          `Boyebi ezali etumba epai bato oyo bazali na molende mingi nde bakendeke liboso !\n\n` +
+          `👉 Ngolu na yo ya kosakana : ${SHARE_URL}\n\n` +
+          `HAYATI – Motuna nyonso ekolisaka yo. 🚀`
       },
       en: {
-        brand: "EXETAT ARENA",
-        heroBadge: "Senior Secondary (4ème) • EXETAT Prep",
-        heroTitle: "Prepare for your EXETAT with speed and accuracy",
-        heroSubtitle: "Practice questions tailored to your track, earn XP points, and challenge classmates.",
-        statQ: "Questions / round",
+        heroKicker: "INTERACTIVE PLATFORM",
+        heroSubtitle: "Every question helps you grow. Choose your track, series, and level to take on the challenge.",
+        statQ: "Questions / level",
         statT: "Per question",
-        statXp: "Speed bonus",
-        feat1: "5 questions matched to your track each round with clear explanations.",
-        feat2: "25-second timer per question plus bonus XP for fast answers.",
-        feat3: "Share your score on WhatsApp to challenge your classmates.",
-        goSetup: "Start preparation",
-        setupTitle: "Candidate profile",
+        statS: "Series & Levels",
+        feat1: "2 series per track and 2 levels (Easy and Hard) with 5 questions each.",
+        feat2: "Questions rotate and shuffle for every player with 25 seconds per question.",
+        feat3: "Automatic unique player ranking and easy sharing to WhatsApp, WhatsApp Business, or Facebook.",
+        goSetup: "Start",
+        setupTitle: "Game setup",
         backHome: "Home",
-        labelPseudo: "Nickname",
-        placeholderPseudo: "Ex: Junior_K",
+        labelNom: "Name",
+        placeholderNom: "Ex: Junior K.",
         labelEcole: "School",
         placeholderEcole: "Ex: Collège Saint-Georges",
-        labelOption: "Track / Option",
-        startBtn: "Start challenge (5 questions • 25s)",
+        labelOption: "Option / Track",
+        labelSerie: "Series",
+        labelNiveau: "Level",
+        serie1: "Series 1",
+        serie2: "Series 2",
+        facile: "Easy",
+        difficile: "Hard",
+        startBtn: "Start (5 questions • 25s)",
         questionPrefix: "Question",
-        resultBadge: "Round finished",
+        resultBadge: "Result",
         scoreText: (s, t) => `${s} / ${t} correct answers`,
-        xpText: (xp) => `+${xp} XP earned`,
-        whatsappBtn: "Challenge on WhatsApp",
+        pctText: (pct) => `${pct}% score`,
+        shareBtn: "Share (WhatsApp / WhatsApp Business / Facebook)",
+        waDirectBtn: "Open WhatsApp directly",
         replayBtn: "Play again",
-        leaderboardTitle: "Leaderboard (this device)",
-        emptyLeaderboard: "No scores recorded yet.",
-        defaultPseudo: "Candidate",
-        defaultEcole: "4ème Humanités",
-        noSchool: "No school",
-        goodAnswer: (xp, exp) => `Correct (+${xp} XP): ${exp}`,
+        leaderboardTitle: "Leaderboard",
+        leaderboardCols: "Rank • Name • School • %",
+        emptyLeaderboard: "No players ranked yet.",
+        defaultNom: "Player",
+        defaultEcole: "No school",
+        goodAnswer: (exp) => `Correct: ${exp}`,
         badAnswer: (ans, exp) => `Answer: ${ans} — ${exp}`,
-        waMsg: (s, t, xp, opt, url) => `I just scored ${s}/${t} (${xp} XP) on the EXETAT 4ème Humanités quiz (${opt}). Can you beat me? ${url}`
+        copiedMsg: "Message copied! Paste it into WhatsApp, WhatsApp Business, or Facebook.",
+        shareCancelledMsg: "Share closed or use the direct WhatsApp button.",
+        shareMsg: (s, t, pct, opt, serie, niv) =>
+          `🔥 I just got ${s}/${t} (${pct}%) on the HAYATI quiz (${opt} – Series ${serie} – ${niv})\n\n` +
+          `🎯 Can you do better?\n` +
+          `Come take the challenge, test your knowledge, and prove your level\n\n` +
+          `Knowledge is a competition where only the most determined move forward!\n\n` +
+          `👉 Your turn to play: ${SHARE_URL}\n\n` +
+          `HAYATI – Every question helps you grow. 🚀`
       }
     };
 
-    const QUESTIONS = [
-      // Scientifique (5 questions)
+    // Banque de questions de base (facile / difficile) par option + générateur dynamique
+    // pour garantir 5 questions par niveau et faire varier les questions à chaque joueur.
+    const BASE_QUESTIONS = [
+      // Scientifique — Facile
       {
-        option: "Scientifique",
-        q: {
-          fr: "En physique, quelle est l'unité SI de la force ?",
-          ln: "Na physique, unité SI ya force ezali nini ?",
-          en: "In physics, what is the SI unit of force?"
-        },
-        choices: {
-          fr: ["Le Joule", "Le Newton", "Le Pascal", "Le Watt"],
-          ln: ["Joule", "Newton", "Pascal", "Watt"],
-          en: ["Joule", "Newton", "Pascal", "Watt"]
-        },
+        option: "Scientifique", niveau: "facile",
+        q: { fr: "Quelle est l'unité SI de la force ?", ln: "Unité SI ya force ezali nini ?", en: "What is the SI unit of force?" },
+        choices: { fr: ["Le Joule", "Le Newton", "Le Pascal", "Le Watt"], ln: ["Joule", "Newton", "Pascal", "Watt"], en: ["Joule", "Newton", "Pascal", "Watt"] },
         answer: 1,
-        explain: {
-          fr: "La force s'exprime en Newton (N) dans le Système international.",
-          ln: "Force emonisamaka na Newton (N) na Système international.",
-          en: "Force is measured in Newtons (N) in the International System."
-        }
+        explain: { fr: "La force s'exprime en Newton (N).", ln: "Force emonisamaka na Newton (N).", en: "Force is measured in Newtons (N)." }
       },
       {
-        option: "Scientifique",
-        q: {
-          fr: "Quelle est la dérivée de f(x) = x² par rapport à x ?",
-          ln: "Dérivée ya f(x) = x² na rapport na x ezali nini ?",
-          en: "What is the derivative of f(x) = x² with respect to x?"
-        },
-        choices: {
-          fr: ["x", "2x", "x³", "2"],
-          ln: ["x", "2x", "x³", "2"],
-          en: ["x", "2x", "x³", "2"]
-        },
+        option: "Scientifique", niveau: "facile",
+        q: { fr: "Quel organe pompe le sang dans tout le corps humain ?", ln: "Enyama nini ya nzoto epanzaka makila na nzoto mobimba ?", en: "Which organ pumps blood through the human body?" },
+        choices: { fr: ["Le foie", "Le cœur", "Le poumon", "Le rein"], ln: ["Libale", "Motema", "Pumo", "Rein"], en: ["Liver", "Heart", "Lung", "Kidney"] },
         answer: 1,
-        explain: {
-          fr: "La dérivée de x² est 2x.",
-          ln: "Dérivée ya x² ezali 2x.",
-          en: "The derivative of x² is 2x."
-        }
+        explain: { fr: "Le cœur assure la circulation sanguine.", ln: "Motema nde etambwisaka makila na nzoto.", en: "The heart pumps blood throughout the body." }
       },
       {
-        option: "Scientifique",
-        q: {
-          fr: "Quel organite cellulaire est le siège principal de la respiration cellulaire ?",
-          ln: "Organite nini ya cellule esalaka mingi respiration cellulaire ?",
-          en: "Which organelle is the main site of cellular respiration?"
-        },
-        choices: {
-          fr: ["Le ribosome", "La mitochondrie", "Le noyau", "L'appareil de Golgi"],
-          ln: ["Ribosome", "Mitochondrie", "Noyau", "Appareil de Golgi"],
-          en: ["Ribosome", "Mitochondrion", "Nucleus", "Golgi apparatus"]
-        },
+        option: "Scientifique", niveau: "facile",
+        q: { fr: "Quelle est la formule chimique de l'eau ?", ln: "Formule chimique ya mai ezali nini ?", en: "What is the chemical formula of water?" },
+        choices: { fr: ["CO₂", "H₂O", "O₂", "NaCl"], ln: ["CO₂", "H₂O", "O₂", "NaCl"], en: ["CO₂", "H₂O", "O₂", "NaCl"] },
         answer: 1,
-        explain: {
-          fr: "La mitochondrie produit l'énergie (ATP) par respiration cellulaire.",
-          ln: "Mitochondrie ebimisaka énergie (ATP) na nzela ya respiration cellulaire.",
-          en: "The mitochondrion generates energy (ATP) through cellular respiration."
-        }
+        explain: { fr: "L'eau est composée de deux atomes d'hydrogène et un d'oxygène (H₂O).", ln: "Mai ezali na hydrogène mibale mpe oxygène moko (H₂O).", en: "Water consists of two hydrogen atoms and one oxygen atom (H₂O)." }
       },
       {
-        option: "Scientifique",
-        q: {
-          fr: "Quel est le numéro atomique du carbone ?",
-          ln: "Numéro atomique ya carbone ezali boni ?",
-          en: "What is the atomic number of carbon?"
-        },
-        choices: {
-          fr: ["4", "6", "8", "12"],
-          ln: ["4", "6", "8", "12"],
-          en: ["4", "6", "8", "12"]
-        },
-        answer: 1,
-        explain: {
-          fr: "L'atome de carbone possède 6 protons, son numéro atomique est donc 6.",
-          ln: "Atome ya carbone ezali na ba protons 6, yango numéro atomique na yango ezali 6.",
-          en: "A carbon atom has 6 protons, giving it an atomic number of 6."
-        }
+        option: "Scientifique", niveau: "facile",
+        q: { fr: "Combien font 3² + 4² ?", ln: "3² + 4² ezali boni ?", en: "What is 3² + 4²?" },
+        choices: { fr: ["7", "12", "25", "49"], ln: ["7", "12", "25", "49"], en: ["7", "12", "25", "49"] },
+        answer: 2,
+        explain: { fr: "9 + 16 = 25.", ln: "9 + 16 = 25.", en: "9 + 16 = 25." }
       },
       {
-        option: "Scientifique",
-        q: {
-          fr: "Quelle grandeur physique mesure l'opposition au passage du courant électrique ?",
-          ln: "Grandeur nini emekaka kopekisa courant électrique ?",
-          en: "Which physical quantity measures opposition to electric current?"
-        },
-        choices: {
-          fr: ["La résistance électrique", "La tension", "La puissance", "La fréquence"],
-          ln: ["Résistance électrique", "Tension", "Puissance", "Fréquence"],
-          en: ["Electrical resistance", "Voltage", "Power", "Frequency"]
-        },
+        option: "Scientifique", niveau: "facile",
+        q: { fr: "Quel gaz les plantes absorbent-elles principalement pour la photosynthèse ?", ln: "Gaz nini banzete ezwaka mingi mpo na photosynthèse ?", en: "Which gas do plants mainly absorb for photosynthesis?" },
+        choices: { fr: ["Le dioxyde de carbone (CO₂)", "L'azote", "L'hélium", "Le méthane"], ln: ["Dioxyde de carbone (CO₂)", "Azote", "Hélium", "Méthane"], en: ["Carbon dioxide (CO₂)", "Nitrogen", "Helium", "Methane"] },
         answer: 0,
-        explain: {
-          fr: "La résistance électrique (en ohms) s'oppose au passage du courant.",
-          ln: "Résistance électrique (na ohms) epekisaka koleka ya courant.",
-          en: "Electrical resistance (measured in ohms) opposes electric current."
-        }
+        explain: { fr: "Les plantes utilisent le CO₂ et la lumière pour produire leur matière organique.", ln: "Banzete esalelaka CO₂ mpe pole mpo na kobimisa bilei na yango.", en: "Plants use CO₂ and light to produce energy and sugars." }
       },
 
-      // Pédagogie générale (5 questions)
+      // Scientifique — Difficile
       {
-        option: "Pédagogie générale",
-        q: {
-          fr: "Quel principe pédagogique consiste à aller du simple au complexe ?",
-          ln: "Principe pédagogique nini elobaka kotambola uta na oyo ezali pɛtɛɛ kino na oyo ezali mpasi ?",
-          en: "Which teaching principle moves from simple to complex?"
-        },
-        choices: {
-          fr: ["La progression graduelle", "L'improvisation", "La mémorisation brute", "La dispersion"],
-          ln: ["Progression graduelle", "Improvisation", "Komikanga mpamba", "Kopanzana"],
-          en: ["Gradual progression", "Improvisation", "Rote memorization", "Dispersion"]
-        },
-        answer: 0,
-        explain: {
-          fr: "Une progression du simple au complexe facilite l'assimilation des notions.",
-          ln: "Kotambola uta na pɛtɛɛ kino na mpasi esalisaka moyekoli akanga malamu.",
-          en: "Moving from simple to complex helps learners grasp new concepts."
-        }
-      },
-      {
-        option: "Pédagogie générale",
-        q: {
-          fr: "Quelle évaluation permet de repérer les difficultés d'apprentissage en cours de séquence ?",
-          ln: "Evaluation nini esalisaka komona mikakatano ya boyekoli na kati ya kelasi ?",
-          en: "Which assessment identifies learning difficulties during instruction?"
-        },
-        choices: {
-          fr: ["L'évaluation formative", "L'évaluation certificative", "La sélection", "L'exclusion"],
-          ln: ["Evaluation formative", "Evaluation certificative", "Kopona", "Kobimisa"],
-          en: ["Formative assessment", "Summative/certifying assessment", "Selection", "Exclusion"]
-        },
-        answer: 0,
-        explain: {
-          fr: "L'évaluation formative guide l'élève et l'enseignant pendant l'apprentissage.",
-          ln: "Evaluation formative etambwisaka moyekoli mpe molakisi tango boyekoli ezali kosalema.",
-          en: "Formative assessment guides both learners and teachers during learning."
-        }
-      },
-      {
-        option: "Pédagogie générale",
-        q: {
-          fr: "En psychologie de l'enfant, quel auteur a défini les stades du développement cognitif ?",
-          ln: "Na psychologie ya mwana, nani alobelaki ba stades ya développement cognitif ?",
-          en: "In child psychology, who defined the stages of cognitive development?"
-        },
-        choices: {
-          fr: ["Jean Piaget", "Ivan Pavlov", "B.F. Skinner", "Sigmund Freud"],
-          ln: ["Jean Piaget", "Ivan Pavlov", "B.F. Skinner", "Sigmund Freud"],
-          en: ["Jean Piaget", "Ivan Pavlov", "B.F. Skinner", "Sigmund Freud"]
-        },
-        answer: 0,
-        explain: {
-          fr: "Jean Piaget a élaboré la théorie des stades du développement cognitif.",
-          ln: "Jean Piaget akelaki théorie ya ba stades ya développement cognitif.",
-          en: "Jean Piaget formulated the theory of cognitive development stages."
-        }
-      },
-      {
-        option: "Pédagogie générale",
-        q: {
-          fr: "Qu'appelle-t-on la méthode active en pédagogie ?",
-          ln: "Méthode active na pédagogie elimboli nini ?",
-          en: "What is meant by the active method in pedagogy?"
-        },
-        choices: {
-          fr: ["L'élève est acteur principal de son apprentissage", "L'élève écoute uniquement sans agir", "L'absence d'objectifs", "La lecture sans explication"],
-          ln: ["Moyekoli azali mosali ya liboso na boyekoli na ye", "Moyekoli ayokaka kaka kozanga kosala", "Kozanga ba objectifs", "Kotanga kozanga ndimbola"],
-          en: ["The learner actively builds their own learning", "The learner only listens passively", "No learning objectives", "Reading without explanation"]
-        },
-        answer: 0,
-        explain: {
-          fr: "La méthode active place l'apprenant au centre par l'observation, la recherche et l'action.",
-          ln: "Méthode active etyaka moyekoli na kati na nzela ya komona, koluka mpe kosala.",
-          en: "Active learning engages students through inquiry, discussion, and practice."
-        }
-      },
-      {
-        option: "Pédagogie générale",
-        q: {
-          fr: "Quel document pédagogique détaille le déroulement précis d'une leçon ?",
-          ln: "Document pédagogique nini elakisaka ndenge leçon moko ekotambola ?",
-          en: "Which teaching document outlines the step-by-step plan of a lesson?"
-        },
-        choices: {
-          fr: ["La fiche de préparation (ou fiche de leçon)", "Le registre d'appel", "Le bulletin scolaire", "Le règlement intérieur"],
-          ln: ["Fiche ya préparation (fiche ya leçon)", "Registre ya appel", "Bulletin", "Mibeko ya ndako"],
-          en: ["Lesson plan", "Attendance register", "Report card", "School rules"]
-        },
-        answer: 0,
-        explain: {
-          fr: "La fiche de leçon organise les objectifs, les étapes et les activités de la classe.",
-          ln: "Fiche ya leçon ebongisaka ba objectifs, matambe mpe misala ya kelasi.",
-          en: "A lesson plan organizes objectives, steps, and classroom activities."
-        }
-      },
-
-      // Commerciale et gestion (5 questions)
-      {
-        option: "Commerciale et gestion",
-        q: {
-          fr: "Dans une entreprise, la différence entre les produits et les charges représente :",
-          ln: "Na entreprise, bokeseni kati na ba produits mpe ba charges emonisi nini ?",
-          en: "In a business, the difference between revenues and expenses represents:"
-        },
-        choices: {
-          fr: ["La trésorerie", "Le résultat net", "Le capital social", "L'amortissement"],
-          ln: ["Trésorerie", "Résultat net", "Capital social", "Amortissement"],
-          en: ["Cash flow", "Net income / net result", "Share capital", "Depreciation"]
-        },
+        option: "Scientifique", niveau: "difficile",
+        q: { fr: "Quelle est la dérivée de f(x) = x³ par rapport à x ?", ln: "Dérivée ya f(x) = x³ na rapport na x ezali nini ?", en: "What is the derivative of f(x) = x³ with respect to x?" },
+        choices: { fr: ["x²", "3x²", "3x", "x⁴"], ln: ["x²", "3x²", "3x", "x⁴"], en: ["x²", "3x²", "3x", "x⁴"] },
         answer: 1,
-        explain: {
-          fr: "Produits moins charges donnent le bénéfice (ou la perte) de l'exercice.",
-          ln: "Produits minus charges epesaka bénéfice to perte ya mbula ya mosala.",
-          en: "Revenues minus expenses equal net profit (or loss) for the period."
-        }
+        explain: { fr: "La dérivée de xⁿ est n·xⁿ⁻¹, donc 3x².", ln: "Dérivée ya xⁿ ezali n·xⁿ⁻¹, yango 3x².", en: "Using the power rule, the derivative of x³ is 3x²." }
       },
       {
-        option: "Commerciale et gestion",
-        q: {
-          fr: "Quel document comptable résume le patrimoine d'une entreprise à une date donnée ?",
-          ln: "Document comptable nini elakisaka bozwi mpe nyongo ya entreprise na mokolo moko ?",
-          en: "Which accounting statement summarizes a business's financial position on a given date?"
-        },
-        choices: {
-          fr: ["Le bilan", "Le bon de commande", "Le reçu de caisse", "L'inventaire physique"],
-          ln: ["Bilan", "Bon de commande", "Reçu ya caisse", "Inventaire physique"],
-          en: ["Balance sheet", "Purchase order", "Cash receipt", "Physical stock count"]
-        },
-        answer: 0,
-        explain: {
-          fr: "Le bilan présente l'actif et le passif de l'entreprise à un instant précis.",
-          ln: "Bilan elakisaka actif mpe passif ya entreprise na tango moko ya sikisiki.",
-          en: "The balance sheet shows assets, liabilities, and equity at a specific point in time."
-        }
+        option: "Scientifique", niveau: "difficile",
+        q: { fr: "Quel organite cellulaire est le siège principal de la respiration cellulaire ?", ln: "Organite nini ya cellule esalaka mingi respiration cellulaire ?", en: "Which organelle is the main site of cellular respiration?" },
+        choices: { fr: ["Le ribosome", "La mitochondrie", "Le lysosome", "Le réticulum"], ln: ["Ribosome", "Mitochondrie", "Lysosome", "Réticulum"], en: ["Ribosome", "Mitochondrion", "Lysosome", "Endoplasmic reticulum"] },
+        answer: 1,
+        explain: { fr: "La mitochondrie produit l'ATP via la respiration cellulaire.", ln: "Mitochondrie ebimisaka ATP na respiration cellulaire.", en: "Mitochondria generate ATP through cellular respiration." }
       },
       {
-        option: "Commerciale et gestion",
-        q: {
-          fr: "Comment calcule-t-on la marge commerciale brute ?",
-          ln: "Ndenge nini batangelaka marge commerciale brute ?",
-          en: "How is gross commercial margin calculated?"
-        },
-        choices: {
-          fr: ["Ventes de marchandises − Coût d'achat des marchandises vendues", "Charges fixes + Charges variables", "Actif circulant − Dettes", "Capital + Réserves"],
-          ln: ["Boteki ya biloko − Ntalo ya kosomba biloko etekami", "Charges fixes + Charges variables", "Actif circulant − Nyongo", "Capital + Réserves"],
-          en: ["Sales of goods − Cost of goods sold", "Fixed costs + Variable costs", "Current assets − Liabilities", "Capital + Reserves"]
-        },
-        answer: 0,
-        explain: {
-          fr: "La marge commerciale est la différence entre les ventes et le coût d'achat des marchandises vendues.",
-          ln: "Marge commerciale ezali bokeseni kati na boteki mpe ntalo ya kosomba biloko etekami.",
-          en: "Commercial margin equals sales minus the purchase cost of the goods sold."
-        }
+        option: "Scientifique", niveau: "difficile",
+        q: { fr: "Quel est le numéro atomique du carbone ?", ln: "Numéro atomique ya carbone ezali boni ?", en: "What is the atomic number of carbon?" },
+        choices: { fr: ["4", "6", "8", "12"], ln: ["4", "6", "8", "12"], en: ["4", "6", "8", "12"] },
+        answer: 1,
+        explain: { fr: "Le carbone possède 6 protons, donc Z = 6.", ln: "Carbone ezali na ba protons 6, yango Z = 6.", en: "Carbon has 6 protons, so its atomic number is 6." }
       },
       {
-        option: "Commerciale et gestion",
-        q: {
-          fr: "Quel outil budgétaire prévoit les encaissements et décaissements futurs ?",
-          ln: "Outil nini ya budget emonisaka mbongo ekokota mpe ekobima na mikolo ekoya ?",
-          en: "Which budgeting tool forecasts future cash inflows and outflows?"
-        },
-        choices: {
-          fr: ["Le budget de trésorerie", "Le journal des ventes", "Le bon de livraison", "La balance générale"],
-          ln: ["Budget ya trésorerie", "Journal ya boteki", "Bon de livraison", "Balance générale"],
-          en: ["Cash budget", "Sales journal", "Delivery note", "Trial balance"]
-        },
-        answer: 0,
-        explain: {
-          fr: "Le budget de trésorerie anticipe les entrées et sorties d'argent liquide.",
-          ln: "Budget ya trésorerie elakisaka liboso bokoti mpe bobimi ya mbongo.",
-          en: "A cash budget projects expected cash receipts and disbursements."
-        }
+        option: "Scientifique", niveau: "difficile",
+        q: { fr: "Dans un circuit en série, quelle grandeur est identique en tout point ?", ln: "Na circuit en série, grandeur nini ezali ndenge moko bisika nyonso ?", en: "In a series circuit, which quantity is the same through every component?" },
+        choices: { fr: ["La tension", "L'intensité du courant", "La puissance", "La résistance"], ln: ["Tension", "Intensité ya courant", "Puissance", "Résistance"], en: ["Voltage", "Electric current", "Power", "Resistance"] },
+        answer: 1,
+        explain: { fr: "En série, le courant électrique a la même intensité dans tous les dipôles.", ln: "Na série, courant ezali na intensité moko na ba dipôles nyonso.", en: "Current is identical across all elements connected in series." }
       },
       {
-        option: "Commerciale et gestion",
-        q: {
-          fr: "En marketing, quelles sont les 4P classiques du mix marketing ?",
-          ln: "Na marketing, ba 4P ya mix marketing ezali nini ?",
-          en: "In marketing, what are the classic 4 Ps of the marketing mix?"
-        },
-        choices: {
-          fr: ["Produit, Prix, Place (Distribution), Promotion", "Plan, Profit, Partage, Pouvoir", "Publicité, Presse, Poste, Paiement", "Production, Paie, Personnel, Patrimoine"],
-          ln: ["Produit, Prix, Place (Distribution), Promotion", "Plan, Profit, Partage, Pouvoir", "Publicité, Presse, Poste, Paiement", "Production, Paie, Personnel, Patrimoine"],
-          en: ["Product, Price, Place, Promotion", "Plan, Profit, Partnership, Power", "Advertising, Press, Post, Payment", "Production, Payroll, People, Property"]
-        },
-        answer: 0,
-        explain: {
-          fr: "Le mix marketing classique repose sur le Produit, le Prix, la Place (distribution) et la Promotion.",
-          ln: "Mix marketing etaleli Produit, Prix, Place (distribution) mpe Promotion.",
-          en: "The classic 4 Ps are Product, Price, Place (distribution), and Promotion."
-        }
+        option: "Scientifique", niveau: "difficile",
+        q: { fr: "Quelle est la limite de (1/n) lorsque n tend vers +∞ ?", ln: "Limite ya (1/n) tango n ekokende na +∞ ezali nini ?", en: "What is the limit of (1/n) as n approaches +∞?" },
+        choices: { fr: ["1", "0", "∞", "-1"], ln: ["1", "0", "∞", "-1"], en: ["1", "0", "∞", "-1"] },
+        answer: 1,
+        explain: { fr: "Lorsque n devient très grand, 1/n se rapproche de 0.", ln: "Tango n ekomi monene mingi, 1/n ekómaka pene na 0.", en: "As n grows infinitely large, 1/n approaches 0." }
       },
 
-      // Littéraire (5 questions)
+      // Pédagogie générale — Facile
       {
-        option: "Littéraire",
-        q: {
-          fr: "Quelle figure de style consiste à atténuer l'expression d'une réalité pour ne pas choquer ?",
-          ln: "Figure de style nini ekitisaka makasi ya maloba mpo etungisa te ?",
-          en: "Which figure of speech softens a harsh or direct statement?"
-        },
-        choices: {
-          fr: ["L'euphémisme", "L'hyperbole", "L'anaphore", "La métaphore"],
-          ln: ["Euphémisme", "Hyperbole", "Anaphore", "Métaphore"],
-          en: ["Euphemism", "Hyperbole", "Anaphora", "Metaphor"]
-        },
+        option: "Pédagogie générale", niveau: "facile",
+        q: { fr: "Quel principe consiste à aller du simple au complexe ?", ln: "Principe nini elobaka kotambola uta na pɛtɛɛ kino na mpasi ?", en: "Which principle moves from simple to complex?" },
+        choices: { fr: ["La progression graduelle", "L'improvisation", "La dispersion", "L'oubli"], ln: ["Progression graduelle", "Improvisation", "Kopanzana", "Kobungisa"], en: ["Gradual progression", "Improvisation", "Dispersion", "Forgetting"] },
         answer: 0,
-        explain: {
-          fr: "L'euphémisme adoucit une idée jugée rude ou déplaisante.",
-          ln: "Euphémisme ekitisaka likanisi oyo emonani makasi to ya mabe.",
-          en: "A euphemism replaces an unpleasant or blunt expression with a milder one."
-        }
+        explain: { fr: "Aller du simple au complexe aide l'élève à mieux comprendre.", ln: "Kotambola uta na pɛtɛɛ kino na mpasi esalisaka moyekoli akanga malamu.", en: "Moving from simple to complex helps learners build understanding." }
       },
       {
-        option: "Littéraire",
-        q: {
-          fr: "Comment appelle-t-on un vers de douze syllabes dans la poésie classique ?",
-          ln: "Babengaka nini vers ya ba syllabes zomi na mibale na poésie classique ?",
-          en: "What is a twelve-syllable line called in classical verse?"
-        },
-        choices: {
-          fr: ["L'alexandrin", "L'octosyllabe", "Le décasyllabe", "L'heptasyllabe"],
-          ln: ["Alexandrin", "Octosyllabe", "Décasyllabe", "Heptasyllabe"],
-          en: ["Alexandrine", "Octosyllable", "Decasyllable", "Heptasyllable"]
-        },
+        option: "Pédagogie générale", niveau: "facile",
+        q: { fr: "Quel document aide l'enseignant à préparer sa leçon ?", ln: "Document nini esalisaka molakisi abongisa leçon na ye ?", en: "Which document helps a teacher plan a lesson?" },
+        choices: { fr: ["La fiche de préparation", "Le reçu", "La facture", "Le ticket"], ln: ["Fiche ya préparation", "Reçu", "Facture", "Ticket"], en: ["Lesson plan", "Receipt", "Invoice", "Ticket"] },
         answer: 0,
-        explain: {
-          fr: "Un vers de 12 syllabes est un alexandrin.",
-          ln: "Vers ya ba syllabes 12 ebengami alexandrin.",
-          en: "A 12-syllable line is called an alexandrine."
-        }
+        explain: { fr: "La fiche de préparation structure la leçon et ses objectifs.", ln: "Fiche ya préparation ebongisaka leçon mpe ba objectifs na yango.", en: "A lesson plan organizes lesson goals and teaching steps." }
       },
       {
-        option: "Littéraire",
-        q: {
-          fr: "Dans une dissertation, quelle partie présente la problématique et annonce le plan ?",
-          ln: "Na dissertation, eteni nini elobelaka problématique mpe elakisaka plan ?",
-          en: "In an essay (dissertation), which section states the central question and outlines the plan?"
-        },
-        choices: {
-          fr: ["L'introduction", "La conclusion", "Le paragraphe argumentatif", "La transition"],
-          ln: ["Introduction", "Conclusion", "Paragraphe argumentatif", "Transition"],
-          en: ["Introduction", "Conclusion", "Body argument paragraph", "Transition"]
-        },
+        option: "Pédagogie générale", niveau: "facile",
+        q: { fr: "À quoi sert l'encouragement positif en classe ?", ln: "Kolendisa na malamu na kelasi esalisaka na nini ?", en: "What is the role of positive encouragement in class?" },
+        choices: { fr: ["Motiver l'élève", "Décourager l'effort", "Bloquer les questions", "Créer la peur"], ln: ["Kolendisa moyekoli", "Kolɛmbisa molende", "Kopekisa mituna", "Kotia bobangi"], en: ["Motivate learners", "Discourage effort", "Stop questions", "Create fear"] },
         answer: 0,
-        explain: {
-          fr: "L'introduction amène le sujet, pose la problématique et annonce le plan.",
-          ln: "Introduction eyaka na motó ya likambo, etyaka problématique mpe elakisaka plan.",
-          en: "The introduction presents the topic, states the core question, and outlines the structure."
-        }
+        explain: { fr: "L'encouragement renforce la confiance et l'engagement de l'élève.", ln: "Kolendisa epesaka moyekoli mpiko mpe mposa ya koyekola.", en: "Encouragement builds learner confidence and engagement." }
       },
       {
-        option: "Littéraire",
-        q: {
-          fr: "Qu'est-ce qu'une métaphore ?",
-          ln: "Métaphore ezali nini ?",
-          en: "What is a metaphor?"
-        },
-        choices: {
-          fr: ["Une comparaison implicite sans outil de comparaison", "Une exagération volontaire", "La répétition d'un mot en début de vers", "L'opposition de deux idées"],
-          ln: ["Kokokanisa kozanga liloba ya kokokanisa", "Kolekisa ndelo na nko", "Kozongela liloba na ebandeli ya vers", "Botemeli kati na makanisi mibale"],
-          en: ["An implied comparison without a comparative word", "Deliberate exaggeration", "Repeating a word at the start of lines", "Contrasting two opposites"]
-        },
+        option: "Pédagogie générale", niveau: "facile",
+        q: { fr: "Quel outil visuel facilite l'explication au tableau ?", ln: "Eloko nini ya komona esalisaka kolimbola malamu na tableau ?", en: "Which visual aid helps explain ideas clearly in class?" },
+        choices: { fr: ["Un schéma clair", "Un texte illisible", "Un silence total", "Une feuille froissée"], ln: ["Schéma ya polele", "Makomi ya kozanga komonana", "Kofanda nyɛɛ", "Lokasa ya kobukana"], en: ["A clear diagram", "Illegible text", "Complete silence", "A crumpled sheet"] },
         answer: 0,
-        explain: {
-          fr: "La métaphore rapproche deux réalités sans mot de comparaison comme « comme » ou « tel ».",
-          ln: "Métaphore ekokanisaka biloko mibale kozanga maloba lokola « lokola ».",
-          en: "A metaphor compares two things directly without words like 'like' or 'as'."
-        }
+        explain: { fr: "Un schéma rend les relations entre notions plus visibles.", ln: "Schéma esalisaka komona boyokani kati na makanisi.", en: "A clear diagram makes relationships easier to visualize." }
       },
       {
-        option: "Littéraire",
-        q: {
-          fr: "Quel registre littéraire cherche à provoquer la pitié ou la tristesse chez le lecteur ?",
-          ln: "Registre littéraire nini elukaka kotinda motángi ayoka mawa to mawa mingi ?",
-          en: "Which literary tone aims to evoke pity or sadness in the reader?"
-        },
-        choices: {
-          fr: ["Le registre pathétique", "Le registre comique", "Le registre épique", "Le registre didactique"],
-          ln: ["Registre pathétique", "Registre comique", "Registre épique", "Registre didactique"],
-          en: ["Pathos / pathetic tone", "Comic tone", "Epic tone", "Didactic tone"]
-        },
+        option: "Pédagogie générale", niveau: "facile",
+        q: { fr: "Pourquoi reformuler une consigne parfois mal comprise ?", ln: "Mpo na nini kolobela lisusu malako oyo ekangami malamu te ?", en: "Why rephrase instructions when students seem confused?" },
+        choices: { fr: ["Pour lever l'ambiguïté", "Pour perdre du temps", "Pour compliquer la tâche", "Pour ignorer la classe"], ln: ["Mpo na kolimbola polele", "Mpo na kobebisa tango", "Mpo na kokómisa mpasi", "Mpo na kotika kelasi"], en: ["To clarify expectations", "To waste time", "To overcomplicate", "To ignore students"] },
         answer: 0,
-        explain: {
-          fr: "Le registre pathétique suscite l'émotion, la compassion et la tristesse.",
-          ln: "Registre pathétique etindaka mayoki ya mawa mpe bolingo ya kosalisa.",
-          en: "The pathetic register stirs emotion, sorrow, and compassion."
-        }
+        explain: { fr: "Reformuler aide tous les élèves à comprendre ce qui est attendu.", ln: "Kolobela na maloba mosusu esalisaka bato nyonso bayeba oyo esengami.", en: "Rephrasing ensures all learners understand what to do." }
+      },
+
+      // Pédagogie générale — Difficile
+      {
+        option: "Pédagogie générale", niveau: "difficile",
+        q: { fr: "Quelle évaluation repère les difficultés d'apprentissage pendant la séquence ?", ln: "Evaluation nini emonaka mikakatano ya boyekoli tango kelasi ezali kosalema ?", en: "Which assessment identifies learning gaps during instruction?" },
+        choices: { fr: ["L'évaluation formative", "L'évaluation certificative", "La sélection", "L'exclusion"], ln: ["Evaluation formative", "Evaluation certificative", "Kopona", "Kobimisa"], en: ["Formative assessment", "Summative/certifying assessment", "Selection", "Exclusion"] },
+        answer: 0,
+        explain: { fr: "L'évaluation formative oriente l'ajustement pédagogique en cours d'apprentissage.", ln: "Evaluation formative esalisaka kobongisa ndenge ya koteya na tango ya boyekoli.", en: "Formative assessment informs ongoing teaching adjustments." }
+      },
+      {
+        option: "Pédagogie générale", niveau: "difficile",
+        q: { fr: "Qui a théorisé les stades du développement cognitif de l'enfant ?", ln: "Nani abimisaki théorie ya ba stades ya développement cognitif ya mwana ?", en: "Who formulated the stages of cognitive development?" },
+        choices: { fr: ["Jean Piaget", "Ivan Pavlov", "B.F. Skinner", "Sigmund Freud"], ln: ["Jean Piaget", "Ivan Pavlov", "B.F. Skinner", "Sigmund Freud"], en: ["Jean Piaget", "Ivan Pavlov", "B.F. Skinner", "Sigmund Freud"] },
+        answer: 0,
+        explain: { fr: "Jean Piaget a décrit les étapes de construction des structures cognitives.", ln: "Jean Piaget alobelaki matambe ya bokoli ya makanisi ya mwana.", en: "Jean Piaget described stages of cognitive development." }
+      },
+      {
+        option: "Pédagogie générale", niveau: "difficile",
+        q: { fr: "Qu'est-ce que la différenciation pédagogique ?", ln: "Différenciation pédagogique ezali nini ?", en: "What is differentiated instruction?" },
+        choices: { fr: ["Adapter les démarches aux besoins variés des élèves", "Imposer une méthode unique rigide", "Supprimer les exercices", "Noter sans critère"], ln: ["Kobongisa mayele kolanda bamposa ya bayekoli nyonso", "Kotia nzela moko ya makasi", "Kolongola ba exercices", "Kopesa ba points kozanga mibeko"], en: ["Adapting methods to diverse learner needs", "Using one rigid method for all", "Removing practice tasks", "Grading without criteria"] },
+        answer: 0,
+        explain: { fr: "Elle adapte le soutien, les supports ou le rythme selon les profils.", ln: "Esalisaka kobongisa lisungi, biloko ya koteya mpe mbangu ya kelasi.", en: "It tailors support, materials, or pacing to learner needs." }
+      },
+      {
+        option: "Pédagogie générale", niveau: "difficile",
+        q: { fr: "Quel concept de Vygotski désigne l'écart entre le niveau actuel et potentiel ?", ln: "Likambo nini ya Vygotski elobelaka bokeseni kati na oyo moyekoli ayebi lelo mpe oyo akoki kokoma ?", en: "Which Vygotsky concept refers to the gap between actual and potential development?" },
+        choices: { fr: ["La zone proximale de développement (ZPD)", "Le conditionnement classique", "La mémorisation mécanique", "L'effet placebo"], ln: ["Zone proximale de développement (ZPD)", "Conditionnement classique", "Komikanga mpamba", "Effet placebo"], en: ["Zone of proximal development (ZPD)", "Classical conditioning", "Rote recall", "Placebo effect"] },
+        answer: 0,
+        explain: { fr: "La ZPD correspond à ce que l'élève peut accomplir avec un accompagnement adapté.", ln: "ZPD ezali oyo moyekoli akoki kosala soki azali na lisungi ya malamu.", en: "The ZPD is what a learner can achieve with guided support." }
+      },
+      {
+        option: "Pédagogie générale", niveau: "difficile",
+        q: { fr: "En taxonomie de Bloom, quel verbe correspond à un niveau cognitif supérieur ?", ln: "Na taxonomie ya Bloom, liloba nini emonisi niveau ya likolo ya makanisi ?", en: "In Bloom's taxonomy, which verb represents a higher-order cognitive skill?" },
+        choices: { fr: ["Évaluer / Synthétiser", "Répéter mot à mot", "Copier", "Lister"], ln: ["Koévaluer / Kosangisa makanisi", "Kozongela liloba na liloba", "Kokoma kopesa", "Kotanga nkombo mpamba"], en: ["Evaluate / Synthesize", "Repeat verbatim", "Copy", "List"] },
+        answer: 0,
+        explain: { fr: "Analyser, évaluer et créer mobilisent des opérations cognitives supérieures.", ln: "Kotalela malamu, koévaluer mpe kokela esengaka makanisi ya mozindo.", en: "Analyzing, evaluating, and creating require higher-order thinking." }
+      },
+
+      // Commerciale et gestion — Facile
+      {
+        option: "Commerciale et gestion", niveau: "facile",
+        q: { fr: "Qu'est-ce qu'un client pour une entreprise ?", ln: "Client azali nini mpo na entreprise ?", en: "What is a customer to a business?" },
+        choices: { fr: ["Une personne qui achète un produit ou service", "Un fournisseur de matières premières", "Un bâtiment", "Un impôt"], ln: ["Moto oyo asombaka produit to service", "Moto atindaka biloko ya kosala", "Ndako", "Mpako"], en: ["Someone who buys a product or service", "A raw material supplier", "A building", "A tax"] },
+        answer: 0,
+        explain: { fr: "Le client achète les biens ou services proposés par l'entreprise.", ln: "Client asombaka biloko to ba services oyo entreprise etekaka.", en: "A customer purchases goods or services offered by the business." }
+      },
+      {
+        option: "Commerciale et gestion", niveau: "facile",
+        q: { fr: "Quel document est remis après un paiement en espèces ?", ln: "Papier nini epesamaka nsima ya kofuta mbongo na maboko ?", en: "Which document is issued after a cash payment?" },
+        choices: { fr: ["Un reçu", "Un plan d'urbanisme", "Un contrat de bail", "Un bulletin météo"], ln: ["Reçu", "Plan ya engumba", "Contrat ya ndako", "Bulletin ya mbula"], en: ["A receipt", "City map", "Lease agreement", "Weather report"] },
+        answer: 0,
+        explain: { fr: "Le reçu atteste qu'un paiement a été effectué.", ln: "Reçu emonisaka ete mbongo efutami.", en: "A receipt confirms that payment was made." }
+      },
+      {
+        option: "Commerciale et gestion", niveau: "facile",
+        q: { fr: "Si un article coûte 10$ à l'achat et se vend 15$, quel est le gain brut ?", ln: "Soki eloko moko esombami na 10$ mpe etekami na 15$, litomba ya liboso ezali boni ?", en: "If an item is bought for $10 and sold for $15, what is the gross gain?" },
+        choices: { fr: ["5$", "10$", "15$", "25$"], ln: ["5$", "10$", "15$", "25$"], en: ["$5", "$10", "$15", "$25"] },
+        answer: 0,
+        explain: { fr: "15$ − 10$ = 5$ de gain brut sur la vente.", ln: "15$ − 10$ = 5$ ya litomba na boteki.", en: "$15 − $10 = $5 gross profit on the sale." }
+      },
+      {
+        option: "Commerciale et gestion", niveau: "facile",
+        q: { fr: "Que signifie la gestion des stocks ?", ln: "Gestion ya ba stocks elimboli nini ?", en: "What does inventory management mean?" },
+        choices: { fr: ["Suivre les entrées et sorties de marchandises", "Ignorer les quantités disponibles", "Fermer la boutique", "Supprimer les prix"], ln: ["Kolandela bokoti mpe bobimi ya biloko", "Koboya koyeba motango ya biloko", "Kokanga boutique", "Kolongola ba prix"], en: ["Tracking incoming and outgoing goods", "Ignoring available quantities", "Closing the shop", "Removing prices"] },
+        answer: 0,
+        explain: { fr: "Une bonne gestion des stocks évite les ruptures et le gaspillage.", ln: "Kobongisa stocks malamu epekisaka kozanga biloko to kobebisa.", en: "Good inventory tracking prevents stockouts and waste." }
+      },
+      {
+        option: "Commerciale et gestion", niveau: "facile",
+        q: { fr: "Quel est l'objectif principal d'une promotion commerciale ?", ln: "Mokano ya liboso ya promotion commerciale ezali nini ?", en: "What is the main goal of a sales promotion?" },
+        choices: { fr: ["Faire connaître et stimuler les ventes", "Cacher le produit", "Augmenter les pannes", "Réduire le contact client"], ln: ["Koyebisa mpe kotombola boteki", "Kobomba produit", "Kobakisa ba pannes", "Kokita ya boyokani na client"], en: ["Build awareness and boost sales", "Hide the product", "Increase breakdowns", "Reduce customer contact"] },
+        answer: 0,
+        explain: { fr: "La promotion vise à attirer l'attention et encourager l'achat.", ln: "Promotion esalisaka kobenda ba clients mpe kotombola mosala.", en: "Promotions attract attention and encourage purchases." }
+      },
+
+      // Commerciale et gestion — Difficile
+      {
+        option: "Commerciale et gestion", niveau: "difficile",
+        q: { fr: "Dans une entreprise, la différence entre les produits et les charges représente :", ln: "Na entreprise, bokeseni kati na ba produits mpe ba charges emonisi nini ?", en: "In a business, the difference between revenues and expenses represents:" },
+        choices: { fr: ["La trésorerie", "Le résultat net", "Le capital social", "L'amortissement"], ln: ["Trésorerie", "Résultat net", "Capital social", "Amortissement"], en: ["Cash flow", "Net income / net result", "Share capital", "Depreciation"] },
+        answer: 1,
+        explain: { fr: "Produits moins charges donnent le résultat (bénéfice ou perte).", ln: "Produits minus charges epesaka résultat (bénéfice to perte).", en: "Revenues minus expenses give net profit or loss." }
+      },
+      {
+        option: "Commerciale et gestion", niveau: "difficile",
+        q: { fr: "Quel document comptable résume le patrimoine à une date donnée ?", ln: "Document comptable nini elakisaka bozwi mpe nyongo na mokolo moko ?", en: "Which financial statement summarizes assets and liabilities on a specific date?" },
+        choices: { fr: ["Le bilan", "Le bon de commande", "Le reçu de caisse", "L'inventaire physique"], ln: ["Bilan", "Bon de commande", "Reçu ya caisse", "Inventaire physique"], en: ["Balance sheet", "Purchase order", "Cash receipt", "Stock count"] },
+        answer: 0,
+        explain: { fr: "Le bilan présente l'actif et le passif à un instant précis.", ln: "Bilan elakisaka actif mpe passif na tango ya sikisiki.", en: "The balance sheet shows assets, liabilities, and equity at a point in time." }
+      },
+      {
+        option: "Commerciale et gestion", niveau: "difficile",
+        q: { fr: "Comment calcule-t-on la marge commerciale brute ?", ln: "Ndenge nini batangelaka marge commerciale brute ?", en: "How is gross commercial margin calculated?" },
+        choices: { fr: ["Ventes − Coût d'achat des marchandises vendues", "Charges fixes + Charges variables", "Actif circulant − Dettes", "Capital + Réserves"], ln: ["Boteki − Ntalo ya kosomba biloko etekami", "Charges fixes + Charges variables", "Actif circulant − Nyongo", "Capital + Réserves"], en: ["Sales − Cost of goods sold", "Fixed costs + Variable costs", "Current assets − Liabilities", "Capital + Reserves"] },
+        answer: 0,
+        explain: { fr: "La marge commerciale est la différence entre les ventes et le coût d'achat des marchandises vendues.", ln: "Marge commerciale ezali bokeseni kati na boteki mpe ntalo ya kosomba biloko etekami.", en: "Commercial margin equals sales minus cost of goods sold." }
+      },
+      {
+        option: "Commerciale et gestion", niveau: "difficile",
+        q: { fr: "Quel outil prévoit les encaissements et décaissements futurs ?", ln: "Outil nini emonisaka mbongo ekokota mpe ekobima na mikolo ekoya ?", en: "Which tool forecasts future cash inflows and outflows?" },
+        choices: { fr: ["Le budget de trésorerie", "Le journal des ventes", "Le bon de livraison", "La balance générale"], ln: ["Budget ya trésorerie", "Journal ya boteki", "Bon de livraison", "Balance générale"], en: ["Cash budget", "Sales journal", "Delivery note", "Trial balance"] },
+        answer: 0,
+        explain: { fr: "Le budget de trésorerie anticipe la liquidité disponible.", ln: "Budget ya trésorerie elakisaka liboso bokoti mpe bobimi ya mbongo.", en: "A cash budget projects cash liquidity over time." }
+      },
+      {
+        option: "Commerciale et gestion", niveau: "difficile",
+        q: { fr: "Que mesure le seuil de rentabilité (point mort) ?", ln: "Seuil de rentabilité emekaka nini ?", en: "What does the break-even point measure?" },
+        choices: { fr: ["Le niveau d'activité où le résultat est nul (ni perte ni gain)", "Le montant des impôts payés", "La valeur de l'immobilier", "Le nombre d'employés"], ln: ["Niveau oyo résultat ezali zéro (perte te, litomba te)", "Motango ya ba mpako", "Ntalo ya ndako", "Motango ya basali"], en: ["Activity level where profit equals zero (neither loss nor profit)", "Taxes paid", "Real estate value", "Employee count"] },
+        answer: 0,
+        explain: { fr: "Au seuil de rentabilité, les recettes couvrent exactement les charges.", ln: "Na seuil de rentabilité, mbongo ekokota ekoki kaka kofuta ba charges.", en: "At break-even, total revenue equals total costs." }
+      },
+
+      // Littéraire — Facile
+      {
+        option: "Littéraire", niveau: "facile",
+        q: { fr: "Quel est le synonyme de « rapide » ?", ln: "Liloba nini ekokani na « rapide » (mbangu) ?", en: "Which word is a synonym for 'rapid'?" },
+        choices: { fr: ["Rapide / Vite", "Lent", "Tardif", "Lourd"], ln: ["Ya mbangu", "Malembe", "Ya nsima", "Ya kilo"], en: ["Fast / Quick", "Slow", "Late", "Heavy"] },
+        answer: 0,
+        explain: { fr: "« Rapide » et « vite » expriment la vitesse.", ln: "« Mbangu » mpe « vite » elakisi kotambola na mbangu.", en: "'Fast' and 'quick' share a similar meaning to 'rapid'." }
+      },
+      {
+        option: "Littéraire", niveau: "facile",
+        q: { fr: "Quel signe de ponctuation termine généralement une phrase interrogative ?", ln: "Elembo nini ya ponctuation esilisaka motuna ?", en: "Which punctuation mark usually ends a direct question?" },
+        choices: { fr: ["Le point d'interrogation (?)", "La virgule (,)", "Les points de suspension (...)", "Le tiret (-)"], ln: ["Elembo ya motuna (?)", "Virgule (,)", "Ba points (...)", "Tiret (-)"], en: ["Question mark (?)", "Comma (,)", "Ellipsis (...)", "Hyphen (-)"] },
+        answer: 0,
+        explain: { fr: "Le point d'interrogation (?) marque la question directe.", ln: "Elembo (?) emonisaka motuna.", en: "A question mark (?) ends a direct question." }
+      },
+      {
+        option: "Littéraire", niveau: "facile",
+        q: { fr: "Quel est l'antonyme (contraire) de « succès » ?", ln: "Maloba nini ezali contraire ya « succès » (bolongi) ?", en: "What is the opposite (antonym) of 'success'?" },
+        choices: { fr: ["L'échec", "La réussite", "La victoire", "Le progrès"], ln: ["Kozanga elonga / Echec", "Bolongi", "Elonga", "Bokoli"], en: ["Failure", "Achievement", "Victory", "Progress"] },
+        answer: 0,
+        explain: { fr: "L'échec est le contraire du succès.", ln: "Kozanga elonga ezali contraire ya bolongi.", en: "Failure is the opposite of success." }
+      },
+      {
+        option: "Littéraire", niveau: "facile",
+        q: { fr: "Comment appelle-t-on le personnage principal d'une histoire ?", ln: "Babengaka nini moto ya liboso na lisolo ?", en: "What is the main character of a story often called?" },
+        choices: { fr: ["Le protagoniste", "Le décor", "Le chapitre", "Le sommaire"], ln: ["Protagoniste", "Esika ya lisolo", "Chapitre", "Sommaire"], en: ["Protagonist", "Setting", "Chapter", "Table of contents"] },
+        answer: 0,
+        explain: { fr: "Le protagoniste est le personnage central du récit.", ln: "Protagoniste azali moto ya ntina mingi na lisolo.", en: "The protagonist is the central character in a narrative." }
+      },
+      {
+        option: "Littéraire", niveau: "facile",
+        q: { fr: "Quelle partie d'un texte résume l'essentiel à la fin ?", ln: "Eteni nini ya texte esilisaka na bokuse na nsuka ?", en: "Which part of a text wraps up the main points at the end?" },
+        choices: { fr: ["La conclusion", "Le titre", "La couverture", "L'index"], ln: ["Conclusion", "Motó ya likambo", "Ezipeli ya buku", "Index"], en: ["Conclusion", "Title", "Cover", "Index"] },
+        answer: 0,
+        explain: { fr: "La conclusion synthétise et clôt le développement.", ln: "Conclusion esangisaka makanisi ya ntina mpe esilisaka.", en: "The conclusion summarizes and closes the argument." }
+      },
+
+      // Littéraire — Difficile
+      {
+        option: "Littéraire", niveau: "difficile",
+        q: { fr: "Quelle figure de style atténue une expression pour ne pas choquer ?", ln: "Figure de style nini ekitisaka makasi ya maloba mpo etungisa te ?", en: "Which figure of speech softens a harsh statement?" },
+        choices: { fr: ["L'euphémisme", "L'hyperbole", "L'anaphore", "La métaphore"], ln: ["Euphémisme", "Hyperbole", "Anaphore", "Métaphore"], en: ["Euphemism", "Hyperbole", "Anaphora", "Metaphor"] },
+        answer: 0,
+        explain: { fr: "L'euphémisme adoucit une réalité jugée rude ou déplaisante.", ln: "Euphémisme ekitisaka likanisi oyo emonani makasi.", en: "A euphemism replaces a blunt phrase with a milder one." }
+      },
+      {
+        option: "Littéraire", niveau: "difficile",
+        q: { fr: "Comment appelle-t-on un vers de douze syllabes en poésie classique ?", ln: "Babengaka nini vers ya ba syllabes 12 na poésie classique ?", en: "What is a twelve-syllable line called in classical verse?" },
+        choices: { fr: ["L'alexandrin", "L'octosyllabe", "Le décasyllabe", "L'heptasyllabe"], ln: ["Alexandrin", "Octosyllabe", "Décasyllabe", "Heptasyllabe"], en: ["Alexandrine", "Octosyllable", "Decasyllable", "Heptasyllable"] },
+        answer: 0,
+        explain: { fr: "Un vers de 12 syllabes est un alexandrin.", ln: "Vers ya ba syllabes 12 ebengami alexandrin.", en: "A 12-syllable line is called an alexandrine." }
+      },
+      {
+        option: "Littéraire", niveau: "difficile",
+        q: { fr: "Dans une dissertation, quelle partie pose la problématique et annonce le plan ?", ln: "Na dissertation, eteni nini etyaka problématique mpe elakisaka plan ?", en: "In an essay, which section poses the central question and outlines the plan?" },
+        choices: { fr: ["L'introduction", "La conclusion", "Le paragraphe argumentatif", "La transition"], ln: ["Introduction", "Conclusion", "Paragraphe argumentatif", "Transition"], en: ["Introduction", "Conclusion", "Argument paragraph", "Transition"] },
+        answer: 0,
+        explain: { fr: "L'introduction amène le sujet, formule la problématique et annonce le plan.", ln: "Introduction eyaka na motó ya likambo, etyaka problématique mpe plan.", en: "The introduction presents the topic, states the question, and outlines the plan." }
+      },
+      {
+        option: "Littéraire", niveau: "difficile",
+        q: { fr: "Qu'est-ce qu'une métaphore ?", ln: "Métaphore ezali nini ?", en: "What is a metaphor?" },
+        choices: { fr: ["Une comparaison implicite sans outil de comparaison", "Une exagération volontaire", "La répétition d'un mot en début de vers", "L'opposition de deux idées"], ln: ["Kokokanisa kozanga liloba ya kokokanisa", "Kolekisa ndelo na nko", "Kozongela liloba na ebandeli ya vers", "Botemeli kati na makanisi mibale"], en: ["An implied comparison without a comparative word", "Deliberate exaggeration", "Repeating a word at line starts", "Contrasting two ideas"] },
+        answer: 0,
+        explain: { fr: "La métaphore rapproche deux réalités sans outil de comparaison explicite.", ln: "Métaphore ekokanisaka biloko mibale kozanga liloba lokola « lokola ».", en: "A metaphor compares two things directly without 'like' or 'as'." }
+      },
+      {
+        option: "Littéraire", niveau: "difficile",
+        q: { fr: "Quel registre littéraire cherche à provoquer la pitié ou la tristesse ?", ln: "Registre littéraire nini elukaka kotinda motángi ayoka mawa mingi ?", en: "Which literary register aims to evoke pity or sadness?" },
+        choices: { fr: ["Le registre pathétique", "Le registre comique", "Le registre épique", "Le registre didactique"], ln: ["Registre pathétique", "Registre comique", "Registre épique", "Registre didactique"], en: ["Pathos / pathetic register", "Comic register", "Epic register", "Didactic register"] },
+        answer: 0,
+        explain: { fr: "Le registre pathétique suscite l'émotion et la compassion.", ln: "Registre pathétique etindaka mayoki ya mawa mpe bolingo ya kosalisa.", en: "The pathetic register evokes emotion and sorrow." }
       }
     ];
 
-    const STORAGE_KEY = "exetat_leaderboard_v2";
+    // Questions supplémentaires par option/niveau pour enrichir la rotation à chaque joueur
+    const EXTRA_TEMPLATES = {
+      Scientifique: {
+        facile: [
+          {
+            q: { fr: "Quelle planète est la plus proche du Soleil ?", ln: "Planète nini ezali pene mingi na Moi ?", en: "Which planet is closest to the Sun?" },
+            choices: { fr: ["Mercure", "Mars", "Jupiter", "Saturne"], ln: ["Mercure", "Mars", "Jupiter", "Saturne"], en: ["Mercury", "Mars", "Jupiter", "Saturn"] },
+            answer: 0,
+            explain: { fr: "Mercure est la planète la plus proche du Soleil.", ln: "Mercure ezali planète ya pene mingi na Moi.", en: "Mercury orbits closest to the Sun." }
+          },
+          {
+            q: { fr: "À quelle température l'eau pure bout-elle à pression normale ?", ln: "Na degré boni mai ya pɛto etokaka na pression normale ?", en: "At what temperature does pure water boil at standard pressure?" },
+            choices: { fr: ["100°C", "50°C", "0°C", "200°C"], ln: ["100°C", "50°C", "0°C", "200°C"], en: ["100°C", "50°C", "0°C", "200°C"] },
+            answer: 0,
+            explain: { fr: "À pression atmosphérique normale, l'eau bout à 100°C.", ln: "Na pression normale, mai etokaka na 100°C.", en: "Pure water boils at 100°C at standard atmospheric pressure." }
+          },
+          {
+            q: { fr: "Quel est le carré de 9 ?", ln: "Carré ya 9 ezali boni ?", en: "What is 9 squared?" },
+            choices: { fr: ["18", "81", "27", "72"], ln: ["18", "81", "27", "72"], en: ["18", "81", "27", "72"] },
+            answer: 1,
+            explain: { fr: "9 × 9 = 81.", ln: "9 × 9 = 81.", en: "9 × 9 = 81." }
+          }
+        ],
+        difficile: [
+          {
+            q: { fr: "Quel est le pH d'une solution neutre à 25°C ?", ln: "pH ya solution neutre na 25°C ezali boni ?", en: "What is the pH of a neutral solution at 25°C?" },
+            choices: { fr: ["7", "1", "14", "0"], ln: ["7", "1", "14", "0"], en: ["7", "1", "14", "0"] },
+            answer: 0,
+            explain: { fr: "À 25°C, une solution neutre a un pH égal à 7.", ln: "Na 25°C, solution neutre ezali na pH = 7.", en: "A neutral aqueous solution at 25°C has a pH of 7." }
+          },
+          {
+            q: { fr: "Quelle est la vitesse de la lumière dans le vide (environ) ?", ln: "Mbangu ya pole na vide ezali boni (pene na) ?", en: "What is the approximate speed of light in a vacuum?" },
+            choices: { fr: ["300 000 km/s", "340 m/s", "3 000 km/s", "150 000 km/s"], ln: ["300 000 km/s", "340 m/s", "3 000 km/s", "150 000 km/s"], en: ["300,000 km/s", "340 m/s", "3,000 km/s", "150,000 km/s"] },
+            answer: 0,
+            explain: { fr: "La lumière se propage dans le vide à environ 3 × 10⁸ m/s (300 000 km/s).", ln: "Pole etambolaka na vide pene na 300 000 km/s.", en: "Light travels in a vacuum at roughly 3 × 10⁸ m/s (300,000 km/s)." }
+          },
+          {
+            q: { fr: "Quel est l'élément chimique de symbole Fe ?", ln: "Eloko chimique nini ezali na symbole Fe ?", en: "Which chemical element has the symbol Fe?" },
+            choices: { fr: ["Le fer", "Le fluor", "Le francium", "Le fermium"], ln: ["Bibende / Fer", "Fluor", "Francium", "Fermium"], en: ["Iron", "Fluorine", "Francium", "Fermium"] },
+            answer: 0,
+            explain: { fr: "Fe provient du latin ferrum (le fer).", ln: "Fe euti na liloba ya latin ferrum (fer).", en: "Fe comes from the Latin word ferrum (iron)." }
+          }
+        ]
+      },
+      "Pédagogie générale": {
+        facile: [
+          {
+            q: { fr: "Pourquoi varier les activités pendant un cours ?", ln: "Mpo na nini kobongola misala na kati ya kelasi ?", en: "Why vary activities during a class session?" },
+            choices: { fr: ["Maintenir l'attention", "Fatiguer inutilement", "Ignorer le programme", "Raccourcir l'écoute"], ln: ["Kobenda makanisi ya bayekoli", "Kolɛmbisa mpamba", "Kotika programme", "Kokita koyoka"], en: ["Keep learners engaged", "Cause unnecessary fatigue", "Ignore the syllabus", "Reduce attention"] },
+            answer: 0,
+            explain: { fr: "Varier les activités maintient l'intérêt et l'implication.", ln: "Kobongola misala esalisaka bayekoli batika na likebi.", en: "Varying tasks keeps students attentive and active." }
+          },
+          {
+            q: { fr: "Quel est le rôle principal d'un exercice d'application ?", ln: "Mosala ya liboso ya exercice d'application ezali nini ?", en: "What is the main role of a practice exercise?" },
+            choices: { fr: ["Vérifier et fixer la notion", "Remplacer toute la leçon", "Noter sans explication", "Supprimer le dialogue"], ln: ["Komeka mpe kokanga likambo", "Kozwa esika ya leçon mobimba", "Kopesa ba points mpamba", "Kolongola masolo"], en: ["Reinforce and test understanding", "Replace all instruction", "Grade without feedback", "Avoid discussion"] },
+            answer: 0,
+            explain: { fr: "L'exercice permet de vérifier la compréhension et d'ancrer la notion.", ln: "Exercice esalisaka komona soki moyekoli akangi malamu.", en: "Practice helps consolidate and check comprehension." }
+          },
+          {
+            q: { fr: "Quel climat favorise l'apprentissage en classe ?", ln: "Ezaleli nini ya kelasi esalisaka boyekoli etambola malamu ?", en: "Which classroom climate supports learning best?" },
+            choices: { fr: ["Un climat respectueux et bienveillant", "Un climat de moquerie", "La confusion permanente", "L'indifférence"], ln: ["Limemya mpe bolingo ya kosalisa", "Koseka bato na nko", "Mobulungano", "Kozanga komibanzabanza"], en: ["Respectful and supportive", "Ridicule and fear", "Constant confusion", "Indifference"] },
+            answer: 0,
+            explain: { fr: "Un cadre respectueux permet aux élèves d'oser poser des questions.", ln: "Kelasi ya limemya esalisaka bayekoli batuna mituna kozanga kobanga.", en: "A respectful climate helps students ask questions freely." }
+          }
+        ],
+        difficile: [
+          {
+            q: { fr: "Quelle différence majeure existe entre objectif général et objectif opérationnel ?", ln: "Bokeseni nini ezali kati na objectif général mpe objectif opérationnel ?", en: "What is a key difference between a general aim and a specific learning objective?" },
+            choices: { fr: ["L'objectif opérationnel précise une action observable et évaluable", "L'objectif général est toujours chiffré", "Ils ont exactement la même portée", "L'objectif opérationnel exclut l'élève"], ln: ["Objectif opérationnel emonisaka mosala oyo emonanaka mpe emekamaka", "Objectif général ezalaka kaka na ba chiffres", "Ezali kaka ndenge moko", "Objectif opérationnel elongolaka moyekoli"], en: ["A specific objective states an observable, assessable action", "A general aim is always numeric", "They mean the exact same thing", "It excludes the learner"] },
+            answer: 0,
+            explain: { fr: "Un objectif opérationnel décrit ce que l'apprenant saura faire à l'issue de la séquence.", ln: "Objectif opérationnel elobelaka oyo moyekoli akokoka kosala na nsuka ya kelasi.", en: "A specific objective defines observable learner performance." }
+          },
+          {
+            q: { fr: "Qu'est-ce que la métacognition chez l'apprenant ?", ln: "Métacognition na moyekoli elimboli nini ?", en: "What is metacognition in learning?" },
+            choices: { fr: ["Réfléchir sur sa propre façon d'apprendre et de mémoriser", "Apprendre sans réfléchir", "Réciter sans comprendre", "Oublier volontairement"], ln: ["Kokanisa ndenge na yo moko ya koyekola mpe kokanga makambo", "Koyekola kozanga kokanisa", "Kotanga kozanga kososola", "Kobungisa na nko"], en: ["Thinking about one's own learning and thinking strategies", "Studying without reflection", "Reciting without meaning", "Deliberately forgetting"] },
+            answer: 0,
+            explain: { fr: "La métacognition aide l'élève à choisir ses meilleures stratégies d'étude.", ln: "Métacognition esalisaka moyekoli apona nzela ya malamu ya koyekola.", en: "Metacognition helps learners monitor and improve study strategies." }
+          },
+          {
+            q: { fr: "Quel est l'intérêt d'une remédiation pédagogique ciblée ?", ln: "Litomba nini ezali na remédiation pédagogique oyo etaleli likambo moko ?", en: "What is the purpose of targeted remedial instruction?" },
+            choices: { fr: ["Corriger des erreurs précises identifiées chez les élèves", "Ajouter des chapitres hors programme", "Ignorer les lacunes", "Répéter la même erreur"], ln: ["Kobongisa mabunga ya sikisiki oyo emonani epai ya bayekoli", "Kobakisa ba chapitres oyo ezali na programme te", "Koboya ba lacunes", "Kozongela libunga kaka"], en: ["Address specific learning gaps identified in students", "Add off-topic chapters", "Ignore mistakes", "Repeat the same error"] },
+            answer: 0,
+            explain: { fr: "La remédiation répond directement aux difficultés repérées lors de l'évaluation.", ln: "Remédiation esalisaka kolongola mikakatano oyo emonani na evaluation.", en: "Remediation directly targets misconceptions revealed by assessment." }
+          }
+        ]
+      },
+      "Commerciale et gestion": {
+        facile: [
+          {
+            q: { fr: "Qu'est-ce qu'une dépense ?", ln: "Dépense elimboli nini ?", en: "What is an expense?" },
+            choices: { fr: ["Une sortie d'argent ou charge engagée", "Un gain gratuit", "Un inventaire", "Une facture non reçue"], ln: ["Bobimi ya mbongo to charge oyo esalemi", "Litomba ya ofele", "Inventaire", "Facture oyo eyi te"], en: ["Money spent or a cost incurred", "Free profit", "An inventory list", "An unsent bill"] },
+            answer: 0,
+            explain: { fr: "Une dépense correspond à un coût ou une sortie de ressources financières.", ln: "Dépense ezali mbongo oyo ebimi mpo na mosala to biloko.", en: "An expense is a cost or outflow of financial resources." }
+          },
+          {
+            q: { fr: "Pourquoi fixer un prix clair sur chaque produit ?", ln: "Mpo na nini kotia prix ya polele na produit nyonso ?", en: "Why set a clear price on every product?" },
+            choices: { fr: ["Informer le client et faciliter la vente", "Créer la confusion", "Cacher la valeur", "Bloquer la caisse"], ln: ["Koyebisa client mpe kosalisa boteki", "Kotia mobulungano", "Kobomba ntalo", "Kokanga caisse"], en: ["Inform buyers and support smooth sales", "Create confusion", "Hide value", "Block checkout"] },
+            answer: 0,
+            explain: { fr: "Un prix clair rassure l'acheteur et facilite la transaction.", ln: "Prix ya polele epesaka client kimia mpe esalisaka boteki.", en: "Clear pricing builds trust and simplifies buying." }
+          },
+          {
+            q: { fr: "Que signifie fidéliser un client ?", ln: "Kolendisa client akoma ya mbala na mbala (fidéliser) elimboli nini ?", en: "What does customer retention/loyalty mean?" },
+            choices: { fr: ["L'inciter à revenir grâce à un bon service", "L'ignorer après l'achat", "Augmenter les erreurs", "Fermer le service"], ln: ["Kotinda ye azonga lisusu na nzela ya service ya malamu", "Koboya ye nsima ya kosomba", "Kobakisa mabunga", "Kokanga service"], en: ["Encourage repeat visits through good service", "Ignore buyers after purchase", "Increase errors", "Shut down support"] },
+            answer: 0,
+            explain: { fr: "La fidélisation repose sur la qualité, l'accueil et la fiabilité.", ln: "Kotinda client azonga etaleli bonzambe, boyambi mpe bosolo.", en: "Loyalty grows from quality, service, and reliability." }
+          }
+        ],
+        difficile: [
+          {
+            q: { fr: "Qu'est-ce que l'amortissement comptable d'une immobilisation ?", ln: "Amortissement comptable ya biloko ya koumela elimboli nini ?", en: "What is accounting depreciation of a fixed asset?" },
+            choices: { fr: ["La répartition de la valeur d'un bien durable sur sa durée d'usage", "Le paiement d'un salaire mensuel", "Une remise sur facture", "Un stock de marchandises"], ln: ["Kokabola ntalo ya eloko ya koumela na ba mbula oyo ekosalela", "Kofuta lifuti ya sanza", "Kokita na facture", "Stock ya biloko"], en: ["Allocating a long-term asset's cost over its useful life", "Paying monthly wages", "An invoice discount", "Merchandise inventory"] },
+            answer: 0,
+            explain: { fr: "L'amortissement constate la dépréciation progressive d'une immobilisation.", ln: "Amortissement emonisaka kokita ya ntalo ya eloko na tango.", en: "Depreciation spreads an asset's depreciable cost over its useful life." }
+          },
+          {
+            q: { fr: "Quelle différence entre charges fixes et charges variables ?", ln: "Bokeseni nini ezali kati na charges fixes mpe charges variables ?", en: "What distinguishes fixed costs from variable costs?" },
+            choices: { fr: ["Les charges variables évoluent avec le volume d'activité", "Les charges fixes changent à chaque minute", "Aucune différence", "Les charges variables n'existent pas"], ln: ["Charges variables ebongwanaka kolanda mosala", "Charges fixes ebongwanaka na minute nyonso", "Bokeseni ezali te", "Charges variables ezalaka te"], en: ["Variable costs change with output/activity volume", "Fixed costs change every minute", "No difference", "Variable costs do not exist"] },
+            answer: 0,
+            explain: { fr: "Les charges fixes restent stables à court terme tandis que les charges variables suivent l'activité.", ln: "Charges fixes ezelaka pene ya ndenge moko, kasi charges variables elandaka mosala.", en: "Fixed costs stay relatively steady short-term, while variable costs scale with activity." }
+          },
+          {
+            q: { fr: "Que représente le fonds de roulement net global (FRNG) ?", ln: "Fonds de roulement net global (FRNG) emonisi nini ?", en: "What does net working capital represent?" },
+            choices: { fr: ["La ressource stable qui finance le cycle d'exploitation", "Le chiffre d'affaires annuel brut", "Le nombre de clients", "La taxe sur la valeur ajoutée"], ln: ["Mbongo ya koumela oyo esalisaka mosala ya mokolo na mokolo", "Total ya boteki ya mbula", "Motango ya ba clients", "Mpako ya TVA"], en: ["Long-term funding available to support operating cycle needs", "Gross annual sales", "Customer count", "Value-added tax"] },
+            answer: 0,
+            explain: { fr: "Le FRNG mesure l'équilibre financier de long terme face au cycle d'exploitation.", ln: "FRNG emekaka bokokani ya mbongo mpo na kotambwisa mosala.", en: "Working capital reflects financial cushion for day-to-day operations." }
+          }
+        ]
+      },
+      Littéraire: {
+        facile: [
+          {
+            q: { fr: "Quel temps conjugue une action passée achevée dans le récit ?", ln: "Temps nini elobelaka likambo ya kala oyo esilaki na lisolo ?", en: "Which tense often expresses a completed past action in storytelling?" },
+            choices: { fr: ["Le passé composé / passé simple", "Le futur antérieur", "L'impératif présent", "Le conditionnel futur"], ln: ["Passé composé / passé simple", "Futur antérieur", "Impératif présent", "Conditionnel futur"], en: ["Past tense", "Future tense", "Imperative", "Conditional"] },
+            answer: 0,
+            explain: { fr: "Les temps du passé situent l'action dans le temps passé.", ln: "Ba temps ya kala elakisaka likambo esalemaki kala.", en: "Past tenses place events in the past." }
+          },
+          {
+            q: { fr: "Quel est le rôle d'un adjectif qualificatif ?", ln: "Mosala ya adjectif qualificatif ezali nini ?", en: "What is the role of a descriptive adjective?" },
+            choices: { fr: ["Préciser une qualité ou caractéristique du nom", "Remplacer tous les verbes", "Supprimer la ponctuation", "Créer un chiffre"], ln: ["Kolimbola lolenge to ezaleli ya nkombo", "Kozwa esika ya ba verbes nyonso", "Kolongola ponctuation", "Kobimisa motango"], en: ["Describe or modify a noun", "Replace all verbs", "Remove punctuation", "Create a number"] },
+            answer: 0,
+            explain: { fr: "L'adjectif qualificatif enrichit la description d'un nom.", ln: "Adjectif qualificatif ebakisaka ndimbola ya nkombo.", en: "Adjectives add detail and description to nouns." }
+          },
+          {
+            q: { fr: "Pourquoi relire un texte après l'avoir écrit ?", ln: "Mpo na nini kotanga lisusu texte nsima ya kokoma yango ?", en: "Why proofread a text after writing it?" },
+            choices: { fr: ["Corriger les fautes et améliorer la clarté", "Effacer toutes les idées", "Rendre le texte confus", "Supprimer le titre"], ln: ["Kobongisa mabunga mpe kokómisa yango polele", "Kolongola makanisi nyonso", "Kokómisa yango mobulungano", "Kolongola motó ya likambo"], en: ["Fix errors and improve clarity", "Erase all ideas", "Make it confusing", "Delete the title"] },
+            answer: 0,
+            explain: { fr: "La relecture améliore l'orthographe, la grammaire et la fluidité.", ln: "Kotanga lisusu esalisaka kobongisa makomi mpe kotanga malamu.", en: "Proofreading catches spelling, grammar, and clarity issues." }
+          }
+        ],
+        difficile: [
+          {
+            q: { fr: "Quelle figure consiste à répéter un mot ou groupe de mots en début de vers ou de phrase ?", ln: "Figure nini ezali kozongela liloba na ebandeli ya vers to ya fraze ?", en: "Which rhetorical device repeats a word or phrase at the start of successive clauses?" },
+            choices: { fr: ["L'anaphore", "L'antithèse", "La litote", "Le chiasme"], ln: ["Anaphore", "Antithèse", "Litote", "Chiasme"], en: ["Anaphora", "Antithesis", "Litotes", "Chiasmus"] },
+            answer: 0,
+            explain: { fr: "L'anaphore crée un effet d'insistance et de rythme par répétition initiale.", ln: "Anaphore etindaka makanisi makasi na nzela ya kozongela ebandeli.", en: "Anaphora creates emphasis and rhythm through repetition at the beginning." }
+          },
+          {
+            q: { fr: "Qu'est-ce qu'une antithèse en style littéraire ?", ln: "Antithèse na style littéraire ezali nini ?", en: "What is antithesis in literary style?" },
+            choices: { fr: ["Le rapprochement de deux idées opposées pour les mettre en relief", "Une comparaison avec « comme »", "Un récit chronologique", "Une définition de dictionnaire"], ln: ["Kotia makanisi mibale oyo etemelani pembeni mpo emonana malamu", "Kokokanisa na « lokola »", "Lisolo ya molongo", "Ndimbola ya dictionnaire"], en: ["Placing contrasting ideas side by side for emphasis", "A simile using 'like'", "A timeline", "A dictionary definition"] },
+            answer: 0,
+            explain: { fr: "L'antithèse oppose deux termes ou idées pour accentuer le contraste.", ln: "Antithèse etemelaka makanisi mibale mpo bokeseni emonana polele.", en: "Antithesis contrasts opposing ideas to highlight their difference." }
+          },
+          {
+            q: { fr: "Quel est l'intérêt d'un connecteur logique comme « toutefois » ou « néanmoins » ?", ln: "Litomba nini ezali na connecteur logique lokola « toutefois » ?", en: "What is the role of a contrast transition like 'however' or 'nevertheless'?" },
+            choices: { fr: ["Marquer une nuance ou une opposition dans l'argumentation", "Terminer brusquement le texte", "Compter les syllabes", "Remplacer le sujet"], ln: ["Komonisa bokeseni to ndimbola ya sika na maloba", "Kosilisa texte na mbangu", "Kotanga ba syllabes", "Kozwa esika ya sujet"], en: ["Signal a contrast or nuance in an argument", "End the text abruptly", "Count syllables", "Replace the subject"] },
+            answer: 0,
+            explain: { fr: "Ces connecteurs articulent une objection, une nuance ou une limite.", ln: "Ba connecteurs oyo esalisaka kotambwisa makanisi malamu.", en: "Contrast transitions introduce counterpoints, caveats, or shifts." }
+          }
+        ]
+      }
+    };
+
+    const LEADERBOARD_KEY = "hayati_leaderboard_v1";
     let currentLang = "fr";
     let sessionQuestions = [];
     let currentIndex = 0;
     let score = 0;
-    let xpSession = 0;
     let timerId = null;
     let nextQuestionTimeout = null;
     let deadlineMs = 0;
     let answeredCurrent = false;
-    let currentProfile = { pseudo: "", ecole: "", option: "" };
+    let currentSession = { nom: "", ecole: "", option: "", serie: "1", niveau: "facile", pct: 0 };
 
     const homeScreen = document.getElementById("home-screen");
     const setupScreen = document.getElementById("setup-screen");
@@ -662,6 +806,15 @@
 
     function t() {
       return I18N[currentLang] || I18N.fr;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
     }
 
     function applyLanguage(lang) {
@@ -676,13 +829,11 @@
           : "lang-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition";
       });
 
-      document.getElementById("brand-name").textContent = tr.brand;
-      document.getElementById("hero-badge").textContent = tr.heroBadge;
-      document.getElementById("hero-title").textContent = tr.heroTitle;
+      document.getElementById("hero-kicker").textContent = tr.heroKicker;
       document.getElementById("hero-subtitle").textContent = tr.heroSubtitle;
       document.getElementById("stat-q").textContent = tr.statQ;
       document.getElementById("stat-t").textContent = tr.statT;
-      document.getElementById("stat-xp").textContent = tr.statXp;
+      document.getElementById("stat-s").textContent = tr.statS;
       document.getElementById("feat-1").lastElementChild.textContent = tr.feat1;
       document.getElementById("feat-2").lastElementChild.textContent = tr.feat2;
       document.getElementById("feat-3").lastElementChild.textContent = tr.feat3;
@@ -690,24 +841,39 @@
 
       document.getElementById("setup-title").textContent = tr.setupTitle;
       document.getElementById("back-home-btn").textContent = tr.backHome;
-      document.getElementById("label-pseudo").textContent = tr.labelPseudo;
-      document.getElementById("pseudo-input").placeholder = tr.placeholderPseudo;
+      document.getElementById("label-nom").textContent = tr.labelNom;
+      document.getElementById("nom-input").placeholder = tr.placeholderNom;
       document.getElementById("label-ecole").textContent = tr.labelEcole;
       document.getElementById("ecole-input").placeholder = tr.placeholderEcole;
       document.getElementById("label-option").textContent = tr.labelOption;
+      document.getElementById("label-serie").textContent = tr.labelSerie;
+      document.getElementById("label-niveau").textContent = tr.labelNiveau;
+
+      const serieSelect = document.getElementById("serie-select");
+      serieSelect.options[0].textContent = tr.serie1;
+      serieSelect.options[1].textContent = tr.serie2;
+
+      const niveauSelect = document.getElementById("niveau-select");
+      niveauSelect.options[0].textContent = tr.facile;
+      niveauSelect.options[1].textContent = tr.difficile;
+
       startBtn.textContent = tr.startBtn;
 
       document.getElementById("result-badge").textContent = tr.resultBadge;
-      document.getElementById("whatsapp-share").textContent = tr.whatsappBtn;
+      document.getElementById("share-btn").textContent = tr.shareBtn;
+      document.getElementById("whatsapp-direct-link").textContent = tr.waDirectBtn;
       document.getElementById("replay-btn").textContent = tr.replayBtn;
       document.getElementById("leaderboard-title").textContent = tr.leaderboardTitle;
+      document.getElementById("leaderboard-columns").textContent = tr.leaderboardCols;
 
       renderLeaderboard();
 
       if (!quizScreen.classList.contains("hidden") && sessionQuestions[currentIndex]) {
         const item = sessionQuestions[currentIndex];
         const total = sessionQuestions.length;
-        document.getElementById("question-counter").textContent = `${tr.questionPrefix} ${currentIndex + 1}/${total} • ${item.option}`;
+        const nivLabel = item.niveau === "difficile" ? tr.difficile : tr.facile;
+        document.getElementById("question-counter").textContent =
+          `${tr.questionPrefix} ${currentIndex + 1}/${total} • ${item.option} • S${item.serie} • ${nivLabel}`;
         document.getElementById("question-text").textContent = item.q[currentLang] || item.q.fr;
         const choices = item.choices[currentLang] || item.choices.fr;
         Array.from(document.getElementById("choices-container").children).forEach((btn, idx) => {
@@ -716,11 +882,12 @@
       }
 
       if (!resultScreen.classList.contains("hidden")) {
-        const total = sessionQuestions.length || QUESTIONS_PER_SESSION;
+        const total = sessionQuestions.length || QUESTIONS_PER_LEVEL;
         document.getElementById("score-summary").textContent = tr.scoreText(score, total);
-        document.getElementById("xp-earned").textContent = tr.xpText(xpSession);
-        const msg = tr.waMsg(score, total, xpSession, currentProfile.option, window.location.href);
-        document.getElementById("whatsapp-share").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        document.getElementById("percentage-summary").textContent = tr.pctText(currentSession.pct);
+        const nivLabel = currentSession.niveau === "difficile" ? tr.difficile : tr.facile;
+        const msg = tr.shareMsg(score, total, currentSession.pct, currentSession.option, currentSession.serie, nivLabel);
+        document.getElementById("whatsapp-direct-link").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
       }
     }
 
@@ -735,15 +902,68 @@
       }
     }
 
-    function loadLeaderboard() {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    function buildQuestionsForSession(option, serie, niveau) {
+      const basePool = BASE_QUESTIONS.filter(q => q.option === option && q.niveau === niveau);
+      const extraPool = ((EXTRA_TEMPLATES[option] && EXTRA_TEMPLATES[option][niveau]) || []).map(item => ({
+        ...item,
+        option,
+        niveau
+      }));
+      const combined = shuffleArray([...basePool, ...extraPool]);
+      const picked = combined.slice(0, QUESTIONS_PER_LEVEL);
+
+      // Mélange également l'ordre des choix pour chaque joueur tout en conservant le bon index de réponse
+      return picked.map(item => {
+        const indices = shuffleArray([0, 1, 2, 3]);
+        const newAnswer = indices.indexOf(item.answer);
+        return {
+          option: item.option,
+          serie,
+          niveau: item.niveau,
+          q: item.q,
+          choices: {
+            fr: indices.map(i => item.choices.fr[i]),
+            ln: indices.map(i => item.choices.ln[i]),
+            en: indices.map(i => item.choices.en[i])
+          },
+          answer: newAnswer,
+          explain: item.explain
+        };
+      });
     }
 
-    function saveScore(entry) {
+    function loadLeaderboard() {
+      return JSON.parse(localStorage.getItem(LEADERBOARD_KEY) || "[]");
+    }
+
+    function normalizeName(name) {
+      return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function upsertScoreNoDuplicate(entry) {
       const list = loadLeaderboard();
-      list.push(entry);
-      list.sort((a, b) => b.xp - a.xp);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 10)));
+      const key = normalizeName(entry.nom);
+      const existingIndex = list.findIndex(item => normalizeName(item.nom) === key);
+
+      if (existingIndex !== -1) {
+        const prev = list[existingIndex];
+        list[existingIndex] = {
+          nom: entry.nom,
+          ecole: entry.ecole || prev.ecole,
+          pct: Math.max(Number(prev.pct) || 0, Number(entry.pct) || 0),
+          updatedAt: Date.now()
+        };
+      } else {
+        list.push({
+          nom: entry.nom,
+          ecole: entry.ecole,
+          pct: Number(entry.pct) || 0,
+          updatedAt: Date.now()
+        });
+      }
+
+      list.sort((a, b) => (b.pct - a.pct) || (b.updatedAt - a.updatedAt));
+      localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(list));
       renderLeaderboard();
     }
 
@@ -754,26 +974,23 @@
         leaderboardList.innerHTML = `<li class="text-slate-500">${escapeHtml(tr.emptyLeaderboard)}</li>`;
         return;
       }
+
       leaderboardList.innerHTML = list.map((item, idx) => `
-        <li class="flex items-center justify-between bg-slate-800/70 px-3 py-2 rounded-xl">
-          <div>
-            <span class="font-bold text-emerald-400 mr-1">#${idx + 1}</span>
-            <span class="font-semibold text-white">${escapeHtml(item.pseudo)}</span>
-            <span class="text-slate-400">(${escapeHtml(item.ecole || tr.noSchool)})</span>
+        <li class="flex items-center justify-between gap-2 bg-slate-800/75 px-3 py-2 rounded-xl">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="font-extrabold text-emerald-400 shrink-0">#${idx + 1}</span>
+            <div class="truncate">
+              <span class="font-bold text-white">${escapeHtml(item.nom)}</span>
+              <span class="text-slate-400 text-[11px]"> • ${escapeHtml(item.ecole || tr.defaultEcole)}</span>
+            </div>
           </div>
-          <span class="font-bold text-amber-300">${item.xp} XP</span>
+          <span class="font-extrabold text-amber-300 shrink-0">${item.pct}%</span>
         </li>
       `).join("");
     }
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
-    function getQuestionsForOption(option) {
-      const matching = QUESTIONS.filter(q => q.option === option);
-      const others = QUESTIONS.filter(q => q.option !== option);
-      return [...matching, ...others].slice(0, QUESTIONS_PER_SESSION);
     }
 
     function showSection(target) {
@@ -786,14 +1003,16 @@
       startBtn.disabled = true;
       const tr = t();
 
-      const pseudo = document.getElementById("pseudo-input").value.trim() || tr.defaultPseudo;
+      const nom = document.getElementById("nom-input").value.trim() || tr.defaultNom;
       const ecole = document.getElementById("ecole-input").value.trim() || tr.defaultEcole;
       const option = document.getElementById("option-select").value;
-      currentProfile = { pseudo, ecole, option };
-      sessionQuestions = getQuestionsForOption(option);
+      const serie = document.getElementById("serie-select").value;
+      const niveau = document.getElementById("niveau-select").value;
+
+      currentSession = { nom, ecole, option, serie, niveau, pct: 0 };
+      sessionQuestions = buildQuestionsForSession(option, serie, niveau);
       currentIndex = 0;
       score = 0;
-      xpSession = 0;
 
       showSection(quizScreen);
       showQuestion();
@@ -810,17 +1029,19 @@
       const tr = t();
       const total = sessionQuestions.length;
       const item = sessionQuestions[currentIndex];
-      const questionText = item.q[currentLang] || item.q.fr;
-      const choices = item.choices[currentLang] || item.choices.fr;
+      const nivLabel = item.niveau === "difficile" ? tr.difficile : tr.facile;
       deadlineMs = Date.now() + QUESTION_SECONDS * 1000;
 
-      document.getElementById("question-counter").textContent = `${tr.questionPrefix} ${currentIndex + 1}/${total} • ${item.option}`;
+      document.getElementById("question-counter").textContent =
+        `${tr.questionPrefix} ${currentIndex + 1}/${total} • ${item.option} • S${item.serie} • ${nivLabel}`;
       document.getElementById("timer-badge").textContent = `${QUESTION_SECONDS}s`;
-      document.getElementById("question-text").textContent = questionText;
+      document.getElementById("question-text").textContent = item.q[currentLang] || item.q.fr;
       document.getElementById("feedback-text").textContent = "";
 
+      const choices = item.choices[currentLang] || item.choices.fr;
       const choicesEl = document.getElementById("choices-container");
       choicesEl.innerHTML = "";
+
       choices.forEach((choice, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -842,7 +1063,6 @@
     function selectAnswer(selectedIdx, item, choicesEl) {
       if (answeredCurrent) return;
       answeredCurrent = true;
-      const remainingAtAnswer = getRemainingSeconds();
       clearAllTimers();
 
       const tr = t();
@@ -858,10 +1078,7 @@
       const feedbackEl = document.getElementById("feedback-text");
       if (selectedIdx === item.answer) {
         score += 1;
-        const bonus = remainingAtAnswer >= 12 ? 5 : 0;
-        const gained = 15 + bonus;
-        xpSession += gained;
-        feedbackEl.textContent = tr.goodAnswer(gained, explain);
+        feedbackEl.textContent = tr.goodAnswer(explain);
       } else {
         feedbackEl.textContent = tr.badAnswer(choices[item.answer], explain);
       }
@@ -873,26 +1090,91 @@
         } else {
           finishQuiz();
         }
-      }, 2000);
+      }, 1800);
+    }
+
+    function getCurrentShareMessage() {
+      const tr = t();
+      const total = sessionQuestions.length || QUESTIONS_PER_LEVEL;
+      const nivLabel = currentSession.niveau === "difficile" ? tr.difficile : tr.facile;
+      return tr.shareMsg(score, total, currentSession.pct, currentSession.option, currentSession.serie, nivLabel);
     }
 
     function finishQuiz() {
       clearAllTimers();
       const tr = t();
-      const total = sessionQuestions.length;
+      const total = sessionQuestions.length || QUESTIONS_PER_LEVEL;
+      const pct = Math.round((score / total) * 100);
+      currentSession.pct = pct;
+
       showSection(resultScreen);
       document.getElementById("score-summary").textContent = tr.scoreText(score, total);
-      document.getElementById("xp-earned").textContent = tr.xpText(xpSession);
+      document.getElementById("percentage-summary").textContent = tr.pctText(pct);
+      document.getElementById("share-status").textContent = "";
 
-      saveScore({
-        pseudo: currentProfile.pseudo,
-        ecole: currentProfile.ecole,
-        option: currentProfile.option,
-        xp: xpSession
+      upsertScoreNoDuplicate({
+        nom: currentSession.nom,
+        ecole: currentSession.ecole,
+        pct
       });
 
-      const msg = tr.waMsg(score, total, xpSession, currentProfile.option, window.location.href);
-      document.getElementById("whatsapp-share").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      const msg = getCurrentShareMessage();
+      document.getElementById("whatsapp-direct-link").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+
+    async function copyTextFallback(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function handleShareClick() {
+      const tr = t();
+      const statusEl = document.getElementById("share-status");
+      const msg = getCurrentShareMessage();
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "HAYATI",
+            text: msg
+          });
+          statusEl.textContent = "";
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            statusEl.textContent = tr.shareCancelledMsg;
+            return;
+          }
+        }
+      }
+
+      const copied = await copyTextFallback(msg);
+      if (copied) {
+        statusEl.textContent = tr.copiedMsg;
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      }
     }
 
     document.querySelectorAll(".lang-btn").forEach(btn => {
@@ -905,6 +1187,7 @@
       showSection(homeScreen);
     });
     startBtn.addEventListener("click", startQuiz);
+    document.getElementById("share-btn").addEventListener("click", handleShareClick);
     document.getElementById("replay-btn").addEventListener("click", () => {
       clearAllTimers();
       showSection(setupScreen);
