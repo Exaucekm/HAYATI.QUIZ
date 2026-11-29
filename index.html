@@ -3,71 +3,136 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EXETAT 4ème Humanités — Défi & Révision</title>
+  <title>EXETAT 4ème Humanités — Arène des Candidats</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
-  <div class="max-w-md mx-auto px-4 py-6 space-y-6">
-    <header class="text-center space-y-1">
-      <p class="text-xs uppercase tracking-widest text-emerald-400 font-semibold">4ème des Humanités • EXETAT</p>
-      <h1 class="text-2xl font-bold text-white">Arène des Candidats</h1>
-      <p class="text-sm text-slate-400">Teste ton niveau, gagne des XP et défie ta classe.</p>
-    </header>
+  <div class="max-w-md mx-auto px-4 py-5 space-y-5">
 
-    <!-- Écran 1 : Profil & Choix d'option -->
-    <section id="setup-screen" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4">
-      <div>
-        <label class="block text-xs text-slate-400 mb-1">Pseudo</label>
-        <input id="pseudo-input" type="text" placeholder="Ex: Junior_K" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400" />
+    <!-- Barre supérieure : Marque & Sélecteur de langue (FR / LN / EN) -->
+    <div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-2xl px-3.5 py-2.5">
+      <div class="flex items-center gap-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+        <span id="brand-name" class="text-xs font-bold tracking-wide text-white">EXETAT ARENA</span>
       </div>
-      <div>
-        <label class="block text-xs text-slate-400 mb-1">École</label>
-        <input id="ecole-input" type="text" placeholder="Ex: Collège Saint-Georges" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400" />
+      <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <button type="button" data-lang="fr" class="lang-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950 transition">FR</button>
+        <button type="button" data-lang="ln" class="lang-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition">LN</button>
+        <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition">EN</button>
       </div>
+    </div>
+
+    <!-- Page d'accueil professionnelle -->
+    <section id="home-screen" class="bg-gradient-to-b from-slate-900 to-slate-900/70 border border-slate-800 rounded-3xl p-5 space-y-5 shadow-xl">
+      <div class="space-y-2 text-center">
+        <span id="hero-badge" class="inline-block text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold border border-emerald-500/30">
+          4ème des Humanités • Préparation EXETAT
+        </span>
+        <h1 id="hero-title" class="text-2xl font-extrabold text-white leading-tight">
+          Prépare ton EXETAT avec vitesse et précision
+        </h1>
+        <p id="hero-subtitle" class="text-sm text-slate-400 leading-relaxed">
+          Entraîne-toi sur des questions ciblées par option, gagne des points XP et mesure-toi aux candidats de ta classe.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3">
+          <p class="text-lg font-extrabold text-emerald-400">5</p>
+          <p id="stat-q" class="text-[11px] text-slate-400">Questions / tour</p>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3">
+          <p class="text-lg font-extrabold text-amber-300">25s</p>
+          <p id="stat-t" class="text-[11px] text-slate-400">Par question</p>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3">
+          <p class="text-lg font-extrabold text-sky-400">+XP</p>
+          <p id="stat-xp" class="text-[11px] text-slate-400">Bonus vitesse</p>
+        </div>
+      </div>
+
+      <ul class="space-y-2 text-xs text-slate-300 bg-slate-950/60 border border-slate-800/80 rounded-2xl p-3.5">
+        <li id="feat-1" class="flex items-start gap-2">
+          <span class="text-emerald-400 font-bold">✓</span>
+          <span>5 questions dédiées à ton option à chaque session avec explication corrigée.</span>
+        </li>
+        <li id="feat-2" class="flex items-start gap-2">
+          <span class="text-emerald-400 font-bold">✓</span>
+          <span>Chronomètre de 25 secondes par question et bonus XP pour les réponses rapides.</span>
+        </li>
+        <li id="feat-3" class="flex items-start gap-2">
+          <span class="text-emerald-400 font-bold">✓</span>
+          <span>Partage ton score directement sur WhatsApp pour défier tes camarades.</span>
+        </li>
+      </ul>
+
+      <button id="go-setup-btn" type="button" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20">
+        Commencer la préparation
+      </button>
+    </section>
+
+    <!-- Écran de configuration : Profil & Choix d'option -->
+    <section id="setup-screen" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-4 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="setup-title" class="text-base font-bold text-white">Profil du candidat</h2>
+        <button id="back-home-btn" type="button" class="text-xs text-emerald-400 hover:underline">Accueil</button>
+      </div>
+
       <div>
-        <label class="block text-xs text-slate-400 mb-1">Option</label>
-        <select id="option-select" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400">
+        <label id="label-pseudo" class="block text-xs text-slate-400 mb-1">Pseudo</label>
+        <input id="pseudo-input" type="text" placeholder="Ex: Junior_K" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+      </div>
+
+      <div>
+        <label id="label-ecole" class="block text-xs text-slate-400 mb-1">École</label>
+        <input id="ecole-input" type="text" placeholder="Ex: Collège Saint-Georges" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+      </div>
+
+      <div>
+        <label id="label-option" class="block text-xs text-slate-400 mb-1">Option</label>
+        <select id="option-select" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
           <option value="Scientifique">Scientifique</option>
           <option value="Pédagogie générale">Pédagogie générale</option>
           <option value="Commerciale et gestion">Commerciale et gestion</option>
           <option value="Littéraire">Littéraire</option>
         </select>
       </div>
-      <button id="start-btn" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
-        Lancer le défi (15s / question)
+
+      <button id="start-btn" type="button" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+        Lancer le défi (5 questions • 25s)
       </button>
     </section>
 
-    <!-- Écran 2 : Quiz -->
-    <section id="quiz-screen" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4">
+    <!-- Écran du Quiz -->
+    <section id="quiz-screen" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-4 space-y-4">
       <div class="flex items-center justify-between text-xs text-slate-400">
-        <span id="question-counter">Question 1/3</span>
-        <span id="timer-badge" class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-semibold">15s</span>
+        <span id="question-counter">Question 1/5</span>
+        <span id="timer-badge" class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-semibold">25s</span>
       </div>
       <p id="question-text" class="text-base font-semibold text-white leading-snug"></p>
       <div id="choices-container" class="space-y-2"></div>
       <p id="feedback-text" class="text-xs text-emerald-300 min-h-[1.25rem]"></p>
     </section>
 
-    <!-- Écran 3 : Résultat & Partage WhatsApp -->
-    <section id="result-screen" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 text-center space-y-4">
-      <p class="text-xs uppercase text-emerald-400 font-semibold">Session terminée</p>
+    <!-- Écran de résultat & Partage WhatsApp -->
+    <section id="result-screen" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-4 text-center space-y-4">
+      <p id="result-badge" class="text-xs uppercase text-emerald-400 font-semibold">Session terminée</p>
       <p id="score-summary" class="text-2xl font-extrabold text-white"></p>
       <p id="xp-earned" class="text-sm text-amber-300 font-semibold"></p>
       <div class="flex flex-col gap-2">
         <a id="whatsapp-share" href="#" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-green-500 hover:bg-green-400 text-slate-950 font-bold text-sm transition">
           Défier sur WhatsApp
         </a>
-        <button id="replay-btn" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium transition">
+        <button id="replay-btn" type="button" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium transition">
           Rejouer
         </button>
       </div>
     </section>
 
     <!-- Classement local -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+    <section class="bg-slate-900 border border-slate-800 rounded-3xl p-4 space-y-3">
       <div class="flex items-center justify-between">
-        <h2 class="text-sm font-bold text-white">Classement (cet appareil)</h2>
+        <h2 id="leaderboard-title" class="text-sm font-bold text-white">Classement (cet appareil)</h2>
         <span class="text-xs text-slate-400">Top XP</span>
       </div>
       <ul id="leaderboard-list" class="space-y-2 text-xs"></ul>
@@ -75,42 +140,600 @@
   </div>
 
   <script>
+    const QUESTION_SECONDS = 25;
+    const QUESTIONS_PER_SESSION = 5;
+
+    const I18N = {
+      fr: {
+        brand: "EXETAT ARENA",
+        heroBadge: "4ème des Humanités • Préparation EXETAT",
+        heroTitle: "Prépare ton EXETAT avec vitesse et précision",
+        heroSubtitle: "Entraîne-toi sur des questions ciblées par option, gagne des points XP et mesure-toi aux candidats de ta classe.",
+        statQ: "Questions / tour",
+        statT: "Par question",
+        statXp: "Bonus vitesse",
+        feat1: "5 questions dédiées à ton option à chaque session avec explication corrigée.",
+        feat2: "Chronomètre de 25 secondes par question et bonus XP pour les réponses rapides.",
+        feat3: "Partage ton score directement sur WhatsApp pour défier tes camarades.",
+        goSetup: "Commencer la préparation",
+        setupTitle: "Profil du candidat",
+        backHome: "Accueil",
+        labelPseudo: "Pseudo",
+        placeholderPseudo: "Ex: Junior_K",
+        labelEcole: "École",
+        placeholderEcole: "Ex: Collège Saint-Georges",
+        labelOption: "Option",
+        startBtn: "Lancer le défi (5 questions • 25s)",
+        questionPrefix: "Question",
+        resultBadge: "Session terminée",
+        scoreText: (s, t) => `${s} / ${t} bonnes réponses`,
+        xpText: (xp) => `+${xp} XP gagnés`,
+        whatsappBtn: "Défier sur WhatsApp",
+        replayBtn: "Rejouer",
+        leaderboardTitle: "Classement (cet appareil)",
+        emptyLeaderboard: "Aucun score enregistré pour l'instant.",
+        defaultPseudo: "Candidat",
+        defaultEcole: "4ème Humanités",
+        noSchool: "Sans école",
+        goodAnswer: (xp, exp) => `Bonne réponse (+${xp} XP) : ${exp}`,
+        badAnswer: (ans, exp) => `Réponse : ${ans} — ${exp}`,
+        waMsg: (s, t, xp, opt, url) => `Je viens de faire ${s}/${t} (${xp} XP) sur le quiz EXETAT 4ème Humanités (${opt}). Tu fais mieux ? ${url}`
+      },
+      ln: {
+        brand: "EXETAT ARENA",
+        heroBadge: "4ème Humanités • Komibongisa EXETAT",
+        heroTitle: "Bongisa EXETAT na yo na mbangu mpe na bosolo",
+        heroSubtitle: "Mekisa mayele na mituna ya option na yo, zwá ba points XP mpe tondisa baninga ya kelasi na yo.",
+        statQ: "Mituna / tour",
+        statT: "Mpo na motuna",
+        statXp: "Bonus mbangu",
+        feat1: "Mituna 5 ya option na yo na tour moko na ndimbola ya polele.",
+        feat2: "Chronomètre ya ba secondes 25 na motuna moko mpe XP ya mbangu.",
+        feat3: "Tinda score na yo na WhatsApp mpo na kotondisa baninga na yo.",
+        goSetup: "Bandá komibongisa",
+        setupTitle: "Makambo ya candidat",
+        backHome: "Ebandeli",
+        labelPseudo: "Nkombo ya kombo (Pseudo)",
+        placeholderPseudo: "Ndakisa: Junior_K",
+        labelEcole: "Eteyelo (École)",
+        placeholderEcole: "Ndakisa: Collège Saint-Georges",
+        labelOption: "Option",
+        startBtn: "Bandá défi (Mituna 5 • 25s)",
+        questionPrefix: "Motuna",
+        resultBadge: "Tour esili",
+        scoreText: (s, t) => `${s} / ${t} biyano ya malamu`,
+        xpText: (xp) => `+${xp} XP ezwami`,
+        whatsappBtn: "Tondisa na WhatsApp",
+        replayBtn: "Zongela lisusu",
+        leaderboardTitle: "Classement (na téléphone oyo)",
+        emptyLeaderboard: "Score moko te ekomami naino.",
+        defaultPseudo: "Candidat",
+        defaultEcole: "4ème Humanités",
+        noSchool: "Eteyelo te",
+        goodAnswer: (xp, exp) => `Eyano ya malamu (+${xp} XP) : ${exp}`,
+        badAnswer: (ans, exp) => `Eyano : ${ans} — ${exp}`,
+        waMsg: (s, t, xp, opt, url) => `Nasali ${s}/${t} (${xp} XP) na quiz EXETAT 4ème Humanités (${opt}). Okoki koleka ngai ? ${url}`
+      },
+      en: {
+        brand: "EXETAT ARENA",
+        heroBadge: "Senior Secondary (4ème) • EXETAT Prep",
+        heroTitle: "Prepare for your EXETAT with speed and accuracy",
+        heroSubtitle: "Practice questions tailored to your track, earn XP points, and challenge classmates.",
+        statQ: "Questions / round",
+        statT: "Per question",
+        statXp: "Speed bonus",
+        feat1: "5 questions matched to your track each round with clear explanations.",
+        feat2: "25-second timer per question plus bonus XP for fast answers.",
+        feat3: "Share your score on WhatsApp to challenge your classmates.",
+        goSetup: "Start preparation",
+        setupTitle: "Candidate profile",
+        backHome: "Home",
+        labelPseudo: "Nickname",
+        placeholderPseudo: "Ex: Junior_K",
+        labelEcole: "School",
+        placeholderEcole: "Ex: Collège Saint-Georges",
+        labelOption: "Track / Option",
+        startBtn: "Start challenge (5 questions • 25s)",
+        questionPrefix: "Question",
+        resultBadge: "Round finished",
+        scoreText: (s, t) => `${s} / ${t} correct answers`,
+        xpText: (xp) => `+${xp} XP earned`,
+        whatsappBtn: "Challenge on WhatsApp",
+        replayBtn: "Play again",
+        leaderboardTitle: "Leaderboard (this device)",
+        emptyLeaderboard: "No scores recorded yet.",
+        defaultPseudo: "Candidate",
+        defaultEcole: "4ème Humanités",
+        noSchool: "No school",
+        goodAnswer: (xp, exp) => `Correct (+${xp} XP): ${exp}`,
+        badAnswer: (ans, exp) => `Answer: ${ans} — ${exp}`,
+        waMsg: (s, t, xp, opt, url) => `I just scored ${s}/${t} (${xp} XP) on the EXETAT 4ème Humanités quiz (${opt}). Can you beat me? ${url}`
+      }
+    };
+
     const QUESTIONS = [
+      // Scientifique (5 questions)
       {
         option: "Scientifique",
-        q: "En physique, quelle est l'unité SI de la force ?",
-        choices: ["Le Joule", "Le Newton", "Le Pascal", "Le Watt"],
+        q: {
+          fr: "En physique, quelle est l'unité SI de la force ?",
+          ln: "Na physique, unité SI ya force ezali nini ?",
+          en: "In physics, what is the SI unit of force?"
+        },
+        choices: {
+          fr: ["Le Joule", "Le Newton", "Le Pascal", "Le Watt"],
+          ln: ["Joule", "Newton", "Pascal", "Watt"],
+          en: ["Joule", "Newton", "Pascal", "Watt"]
+        },
         answer: 1,
-        explain: "La force s'exprime en Newton (N) dans le Système international."
+        explain: {
+          fr: "La force s'exprime en Newton (N) dans le Système international.",
+          ln: "Force emonisamaka na Newton (N) na Système international.",
+          en: "Force is measured in Newtons (N) in the International System."
+        }
+      },
+      {
+        option: "Scientifique",
+        q: {
+          fr: "Quelle est la dérivée de f(x) = x² par rapport à x ?",
+          ln: "Dérivée ya f(x) = x² na rapport na x ezali nini ?",
+          en: "What is the derivative of f(x) = x² with respect to x?"
+        },
+        choices: {
+          fr: ["x", "2x", "x³", "2"],
+          ln: ["x", "2x", "x³", "2"],
+          en: ["x", "2x", "x³", "2"]
+        },
+        answer: 1,
+        explain: {
+          fr: "La dérivée de x² est 2x.",
+          ln: "Dérivée ya x² ezali 2x.",
+          en: "The derivative of x² is 2x."
+        }
+      },
+      {
+        option: "Scientifique",
+        q: {
+          fr: "Quel organite cellulaire est le siège principal de la respiration cellulaire ?",
+          ln: "Organite nini ya cellule esalaka mingi respiration cellulaire ?",
+          en: "Which organelle is the main site of cellular respiration?"
+        },
+        choices: {
+          fr: ["Le ribosome", "La mitochondrie", "Le noyau", "L'appareil de Golgi"],
+          ln: ["Ribosome", "Mitochondrie", "Noyau", "Appareil de Golgi"],
+          en: ["Ribosome", "Mitochondrion", "Nucleus", "Golgi apparatus"]
+        },
+        answer: 1,
+        explain: {
+          fr: "La mitochondrie produit l'énergie (ATP) par respiration cellulaire.",
+          ln: "Mitochondrie ebimisaka énergie (ATP) na nzela ya respiration cellulaire.",
+          en: "The mitochondrion generates energy (ATP) through cellular respiration."
+        }
+      },
+      {
+        option: "Scientifique",
+        q: {
+          fr: "Quel est le numéro atomique du carbone ?",
+          ln: "Numéro atomique ya carbone ezali boni ?",
+          en: "What is the atomic number of carbon?"
+        },
+        choices: {
+          fr: ["4", "6", "8", "12"],
+          ln: ["4", "6", "8", "12"],
+          en: ["4", "6", "8", "12"]
+        },
+        answer: 1,
+        explain: {
+          fr: "L'atome de carbone possède 6 protons, son numéro atomique est donc 6.",
+          ln: "Atome ya carbone ezali na ba protons 6, yango numéro atomique na yango ezali 6.",
+          en: "A carbon atom has 6 protons, giving it an atomic number of 6."
+        }
+      },
+      {
+        option: "Scientifique",
+        q: {
+          fr: "Quelle grandeur physique mesure l'opposition au passage du courant électrique ?",
+          ln: "Grandeur nini emekaka kopekisa courant électrique ?",
+          en: "Which physical quantity measures opposition to electric current?"
+        },
+        choices: {
+          fr: ["La résistance électrique", "La tension", "La puissance", "La fréquence"],
+          ln: ["Résistance électrique", "Tension", "Puissance", "Fréquence"],
+          en: ["Electrical resistance", "Voltage", "Power", "Frequency"]
+        },
+        answer: 0,
+        explain: {
+          fr: "La résistance électrique (en ohms) s'oppose au passage du courant.",
+          ln: "Résistance électrique (na ohms) epekisaka koleka ya courant.",
+          en: "Electrical resistance (measured in ohms) opposes electric current."
+        }
+      },
+
+      // Pédagogie générale (5 questions)
+      {
+        option: "Pédagogie générale",
+        q: {
+          fr: "Quel principe pédagogique consiste à aller du simple au complexe ?",
+          ln: "Principe pédagogique nini elobaka kotambola uta na oyo ezali pɛtɛɛ kino na oyo ezali mpasi ?",
+          en: "Which teaching principle moves from simple to complex?"
+        },
+        choices: {
+          fr: ["La progression graduelle", "L'improvisation", "La mémorisation brute", "La dispersion"],
+          ln: ["Progression graduelle", "Improvisation", "Komikanga mpamba", "Kopanzana"],
+          en: ["Gradual progression", "Improvisation", "Rote memorization", "Dispersion"]
+        },
+        answer: 0,
+        explain: {
+          fr: "Une progression du simple au complexe facilite l'assimilation des notions.",
+          ln: "Kotambola uta na pɛtɛɛ kino na mpasi esalisaka moyekoli akanga malamu.",
+          en: "Moving from simple to complex helps learners grasp new concepts."
+        }
       },
       {
         option: "Pédagogie générale",
-        q: "Quel principe pédagogique consiste à aller du simple au complexe ?",
-        choices: ["La progression graduelle", "L'improvisation", "La mémorisation brute", "La dispersion"],
+        q: {
+          fr: "Quelle évaluation permet de repérer les difficultés d'apprentissage en cours de séquence ?",
+          ln: "Evaluation nini esalisaka komona mikakatano ya boyekoli na kati ya kelasi ?",
+          en: "Which assessment identifies learning difficulties during instruction?"
+        },
+        choices: {
+          fr: ["L'évaluation formative", "L'évaluation certificative", "La sélection", "L'exclusion"],
+          ln: ["Evaluation formative", "Evaluation certificative", "Kopona", "Kobimisa"],
+          en: ["Formative assessment", "Summative/certifying assessment", "Selection", "Exclusion"]
+        },
         answer: 0,
-        explain: "Une progression du simple au complexe facilite l'assimilation des notions."
+        explain: {
+          fr: "L'évaluation formative guide l'élève et l'enseignant pendant l'apprentissage.",
+          ln: "Evaluation formative etambwisaka moyekoli mpe molakisi tango boyekoli ezali kosalema.",
+          en: "Formative assessment guides both learners and teachers during learning."
+        }
+      },
+      {
+        option: "Pédagogie générale",
+        q: {
+          fr: "En psychologie de l'enfant, quel auteur a défini les stades du développement cognitif ?",
+          ln: "Na psychologie ya mwana, nani alobelaki ba stades ya développement cognitif ?",
+          en: "In child psychology, who defined the stages of cognitive development?"
+        },
+        choices: {
+          fr: ["Jean Piaget", "Ivan Pavlov", "B.F. Skinner", "Sigmund Freud"],
+          ln: ["Jean Piaget", "Ivan Pavlov", "B.F. Skinner", "Sigmund Freud"],
+          en: ["Jean Piaget", "Ivan Pavlov", "B.F. Skinner", "Sigmund Freud"]
+        },
+        answer: 0,
+        explain: {
+          fr: "Jean Piaget a élaboré la théorie des stades du développement cognitif.",
+          ln: "Jean Piaget akelaki théorie ya ba stades ya développement cognitif.",
+          en: "Jean Piaget formulated the theory of cognitive development stages."
+        }
+      },
+      {
+        option: "Pédagogie générale",
+        q: {
+          fr: "Qu'appelle-t-on la méthode active en pédagogie ?",
+          ln: "Méthode active na pédagogie elimboli nini ?",
+          en: "What is meant by the active method in pedagogy?"
+        },
+        choices: {
+          fr: ["L'élève est acteur principal de son apprentissage", "L'élève écoute uniquement sans agir", "L'absence d'objectifs", "La lecture sans explication"],
+          ln: ["Moyekoli azali mosali ya liboso na boyekoli na ye", "Moyekoli ayokaka kaka kozanga kosala", "Kozanga ba objectifs", "Kotanga kozanga ndimbola"],
+          en: ["The learner actively builds their own learning", "The learner only listens passively", "No learning objectives", "Reading without explanation"]
+        },
+        answer: 0,
+        explain: {
+          fr: "La méthode active place l'apprenant au centre par l'observation, la recherche et l'action.",
+          ln: "Méthode active etyaka moyekoli na kati na nzela ya komona, koluka mpe kosala.",
+          en: "Active learning engages students through inquiry, discussion, and practice."
+        }
+      },
+      {
+        option: "Pédagogie générale",
+        q: {
+          fr: "Quel document pédagogique détaille le déroulement précis d'une leçon ?",
+          ln: "Document pédagogique nini elakisaka ndenge leçon moko ekotambola ?",
+          en: "Which teaching document outlines the step-by-step plan of a lesson?"
+        },
+        choices: {
+          fr: ["La fiche de préparation (ou fiche de leçon)", "Le registre d'appel", "Le bulletin scolaire", "Le règlement intérieur"],
+          ln: ["Fiche ya préparation (fiche ya leçon)", "Registre ya appel", "Bulletin", "Mibeko ya ndako"],
+          en: ["Lesson plan", "Attendance register", "Report card", "School rules"]
+        },
+        answer: 0,
+        explain: {
+          fr: "La fiche de leçon organise les objectifs, les étapes et les activités de la classe.",
+          ln: "Fiche ya leçon ebongisaka ba objectifs, matambe mpe misala ya kelasi.",
+          en: "A lesson plan organizes objectives, steps, and classroom activities."
+        }
+      },
+
+      // Commerciale et gestion (5 questions)
+      {
+        option: "Commerciale et gestion",
+        q: {
+          fr: "Dans une entreprise, la différence entre les produits et les charges représente :",
+          ln: "Na entreprise, bokeseni kati na ba produits mpe ba charges emonisi nini ?",
+          en: "In a business, the difference between revenues and expenses represents:"
+        },
+        choices: {
+          fr: ["La trésorerie", "Le résultat net", "Le capital social", "L'amortissement"],
+          ln: ["Trésorerie", "Résultat net", "Capital social", "Amortissement"],
+          en: ["Cash flow", "Net income / net result", "Share capital", "Depreciation"]
+        },
+        answer: 1,
+        explain: {
+          fr: "Produits moins charges donnent le bénéfice (ou la perte) de l'exercice.",
+          ln: "Produits minus charges epesaka bénéfice to perte ya mbula ya mosala.",
+          en: "Revenues minus expenses equal net profit (or loss) for the period."
+        }
       },
       {
         option: "Commerciale et gestion",
-        q: "Dans une entreprise, la différence entre les produits et les charges représente :",
-        choices: ["La trésorerie", "Le résultat net", "Le capital social", "L'amortissement"],
-        answer: 1,
-        explain: "Produits moins charges donnent le bénéfice (ou la perte) de l'exercice."
+        q: {
+          fr: "Quel document comptable résume le patrimoine d'une entreprise à une date donnée ?",
+          ln: "Document comptable nini elakisaka bozwi mpe nyongo ya entreprise na mokolo moko ?",
+          en: "Which accounting statement summarizes a business's financial position on a given date?"
+        },
+        choices: {
+          fr: ["Le bilan", "Le bon de commande", "Le reçu de caisse", "L'inventaire physique"],
+          ln: ["Bilan", "Bon de commande", "Reçu ya caisse", "Inventaire physique"],
+          en: ["Balance sheet", "Purchase order", "Cash receipt", "Physical stock count"]
+        },
+        answer: 0,
+        explain: {
+          fr: "Le bilan présente l'actif et le passif de l'entreprise à un instant précis.",
+          ln: "Bilan elakisaka actif mpe passif ya entreprise na tango moko ya sikisiki.",
+          en: "The balance sheet shows assets, liabilities, and equity at a specific point in time."
+        }
+      },
+      {
+        option: "Commerciale et gestion",
+        q: {
+          fr: "Comment calcule-t-on la marge commerciale brute ?",
+          ln: "Ndenge nini batangelaka marge commerciale brute ?",
+          en: "How is gross commercial margin calculated?"
+        },
+        choices: {
+          fr: ["Ventes de marchandises − Coût d'achat des marchandises vendues", "Charges fixes + Charges variables", "Actif circulant − Dettes", "Capital + Réserves"],
+          ln: ["Boteki ya biloko − Ntalo ya kosomba biloko etekami", "Charges fixes + Charges variables", "Actif circulant − Nyongo", "Capital + Réserves"],
+          en: ["Sales of goods − Cost of goods sold", "Fixed costs + Variable costs", "Current assets − Liabilities", "Capital + Reserves"]
+        },
+        answer: 0,
+        explain: {
+          fr: "La marge commerciale est la différence entre les ventes et le coût d'achat des marchandises vendues.",
+          ln: "Marge commerciale ezali bokeseni kati na boteki mpe ntalo ya kosomba biloko etekami.",
+          en: "Commercial margin equals sales minus the purchase cost of the goods sold."
+        }
+      },
+      {
+        option: "Commerciale et gestion",
+        q: {
+          fr: "Quel outil budgétaire prévoit les encaissements et décaissements futurs ?",
+          ln: "Outil nini ya budget emonisaka mbongo ekokota mpe ekobima na mikolo ekoya ?",
+          en: "Which budgeting tool forecasts future cash inflows and outflows?"
+        },
+        choices: {
+          fr: ["Le budget de trésorerie", "Le journal des ventes", "Le bon de livraison", "La balance générale"],
+          ln: ["Budget ya trésorerie", "Journal ya boteki", "Bon de livraison", "Balance générale"],
+          en: ["Cash budget", "Sales journal", "Delivery note", "Trial balance"]
+        },
+        answer: 0,
+        explain: {
+          fr: "Le budget de trésorerie anticipe les entrées et sorties d'argent liquide.",
+          ln: "Budget ya trésorerie elakisaka liboso bokoti mpe bobimi ya mbongo.",
+          en: "A cash budget projects expected cash receipts and disbursements."
+        }
+      },
+      {
+        option: "Commerciale et gestion",
+        q: {
+          fr: "En marketing, quelles sont les 4P classiques du mix marketing ?",
+          ln: "Na marketing, ba 4P ya mix marketing ezali nini ?",
+          en: "In marketing, what are the classic 4 Ps of the marketing mix?"
+        },
+        choices: {
+          fr: ["Produit, Prix, Place (Distribution), Promotion", "Plan, Profit, Partage, Pouvoir", "Publicité, Presse, Poste, Paiement", "Production, Paie, Personnel, Patrimoine"],
+          ln: ["Produit, Prix, Place (Distribution), Promotion", "Plan, Profit, Partage, Pouvoir", "Publicité, Presse, Poste, Paiement", "Production, Paie, Personnel, Patrimoine"],
+          en: ["Product, Price, Place, Promotion", "Plan, Profit, Partnership, Power", "Advertising, Press, Post, Payment", "Production, Payroll, People, Property"]
+        },
+        answer: 0,
+        explain: {
+          fr: "Le mix marketing classique repose sur le Produit, le Prix, la Place (distribution) et la Promotion.",
+          ln: "Mix marketing etaleli Produit, Prix, Place (distribution) mpe Promotion.",
+          en: "The classic 4 Ps are Product, Price, Place (distribution), and Promotion."
+        }
+      },
+
+      // Littéraire (5 questions)
+      {
+        option: "Littéraire",
+        q: {
+          fr: "Quelle figure de style consiste à atténuer l'expression d'une réalité pour ne pas choquer ?",
+          ln: "Figure de style nini ekitisaka makasi ya maloba mpo etungisa te ?",
+          en: "Which figure of speech softens a harsh or direct statement?"
+        },
+        choices: {
+          fr: ["L'euphémisme", "L'hyperbole", "L'anaphore", "La métaphore"],
+          ln: ["Euphémisme", "Hyperbole", "Anaphore", "Métaphore"],
+          en: ["Euphemism", "Hyperbole", "Anaphora", "Metaphor"]
+        },
+        answer: 0,
+        explain: {
+          fr: "L'euphémisme adoucit une idée jugée rude ou déplaisante.",
+          ln: "Euphémisme ekitisaka likanisi oyo emonani makasi to ya mabe.",
+          en: "A euphemism replaces an unpleasant or blunt expression with a milder one."
+        }
+      },
+      {
+        option: "Littéraire",
+        q: {
+          fr: "Comment appelle-t-on un vers de douze syllabes dans la poésie classique ?",
+          ln: "Babengaka nini vers ya ba syllabes zomi na mibale na poésie classique ?",
+          en: "What is a twelve-syllable line called in classical verse?"
+        },
+        choices: {
+          fr: ["L'alexandrin", "L'octosyllabe", "Le décasyllabe", "L'heptasyllabe"],
+          ln: ["Alexandrin", "Octosyllabe", "Décasyllabe", "Heptasyllabe"],
+          en: ["Alexandrine", "Octosyllable", "Decasyllable", "Heptasyllable"]
+        },
+        answer: 0,
+        explain: {
+          fr: "Un vers de 12 syllabes est un alexandrin.",
+          ln: "Vers ya ba syllabes 12 ebengami alexandrin.",
+          en: "A 12-syllable line is called an alexandrine."
+        }
+      },
+      {
+        option: "Littéraire",
+        q: {
+          fr: "Dans une dissertation, quelle partie présente la problématique et annonce le plan ?",
+          ln: "Na dissertation, eteni nini elobelaka problématique mpe elakisaka plan ?",
+          en: "In an essay (dissertation), which section states the central question and outlines the plan?"
+        },
+        choices: {
+          fr: ["L'introduction", "La conclusion", "Le paragraphe argumentatif", "La transition"],
+          ln: ["Introduction", "Conclusion", "Paragraphe argumentatif", "Transition"],
+          en: ["Introduction", "Conclusion", "Body argument paragraph", "Transition"]
+        },
+        answer: 0,
+        explain: {
+          fr: "L'introduction amène le sujet, pose la problématique et annonce le plan.",
+          ln: "Introduction eyaka na motó ya likambo, etyaka problématique mpe elakisaka plan.",
+          en: "The introduction presents the topic, states the core question, and outlines the structure."
+        }
+      },
+      {
+        option: "Littéraire",
+        q: {
+          fr: "Qu'est-ce qu'une métaphore ?",
+          ln: "Métaphore ezali nini ?",
+          en: "What is a metaphor?"
+        },
+        choices: {
+          fr: ["Une comparaison implicite sans outil de comparaison", "Une exagération volontaire", "La répétition d'un mot en début de vers", "L'opposition de deux idées"],
+          ln: ["Kokokanisa kozanga liloba ya kokokanisa", "Kolekisa ndelo na nko", "Kozongela liloba na ebandeli ya vers", "Botemeli kati na makanisi mibale"],
+          en: ["An implied comparison without a comparative word", "Deliberate exaggeration", "Repeating a word at the start of lines", "Contrasting two opposites"]
+        },
+        answer: 0,
+        explain: {
+          fr: "La métaphore rapproche deux réalités sans mot de comparaison comme « comme » ou « tel ».",
+          ln: "Métaphore ekokanisaka biloko mibale kozanga maloba lokola « lokola ».",
+          en: "A metaphor compares two things directly without words like 'like' or 'as'."
+        }
+      },
+      {
+        option: "Littéraire",
+        q: {
+          fr: "Quel registre littéraire cherche à provoquer la pitié ou la tristesse chez le lecteur ?",
+          ln: "Registre littéraire nini elukaka kotinda motángi ayoka mawa to mawa mingi ?",
+          en: "Which literary tone aims to evoke pity or sadness in the reader?"
+        },
+        choices: {
+          fr: ["Le registre pathétique", "Le registre comique", "Le registre épique", "Le registre didactique"],
+          ln: ["Registre pathétique", "Registre comique", "Registre épique", "Registre didactique"],
+          en: ["Pathos / pathetic tone", "Comic tone", "Epic tone", "Didactic tone"]
+        },
+        answer: 0,
+        explain: {
+          fr: "Le registre pathétique suscite l'émotion, la compassion et la tristesse.",
+          ln: "Registre pathétique etindaka mayoki ya mawa mpe bolingo ya kosalisa.",
+          en: "The pathetic register stirs emotion, sorrow, and compassion."
+        }
       }
     ];
 
-    const STORAGE_KEY = "exetat_leaderboard_v1";
+    const STORAGE_KEY = "exetat_leaderboard_v2";
+    let currentLang = "fr";
+    let sessionQuestions = [];
     let currentIndex = 0;
     let score = 0;
     let xpSession = 0;
-    let timer = null;
-    let timeLeft = 15;
+    let timerId = null;
+    let nextQuestionTimeout = null;
+    let deadlineMs = 0;
+    let answeredCurrent = false;
     let currentProfile = { pseudo: "", ecole: "", option: "" };
 
+    const homeScreen = document.getElementById("home-screen");
     const setupScreen = document.getElementById("setup-screen");
     const quizScreen = document.getElementById("quiz-screen");
     const resultScreen = document.getElementById("result-screen");
     const leaderboardList = document.getElementById("leaderboard-list");
+    const startBtn = document.getElementById("start-btn");
+
+    function t() {
+      return I18N[currentLang] || I18N.fr;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "fr";
+      document.documentElement.lang = currentLang;
+      const tr = t();
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        const active = btn.dataset.lang === currentLang;
+        btn.className = active
+          ? "lang-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950 transition"
+          : "lang-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition";
+      });
+
+      document.getElementById("brand-name").textContent = tr.brand;
+      document.getElementById("hero-badge").textContent = tr.heroBadge;
+      document.getElementById("hero-title").textContent = tr.heroTitle;
+      document.getElementById("hero-subtitle").textContent = tr.heroSubtitle;
+      document.getElementById("stat-q").textContent = tr.statQ;
+      document.getElementById("stat-t").textContent = tr.statT;
+      document.getElementById("stat-xp").textContent = tr.statXp;
+      document.getElementById("feat-1").lastElementChild.textContent = tr.feat1;
+      document.getElementById("feat-2").lastElementChild.textContent = tr.feat2;
+      document.getElementById("feat-3").lastElementChild.textContent = tr.feat3;
+      document.getElementById("go-setup-btn").textContent = tr.goSetup;
+
+      document.getElementById("setup-title").textContent = tr.setupTitle;
+      document.getElementById("back-home-btn").textContent = tr.backHome;
+      document.getElementById("label-pseudo").textContent = tr.labelPseudo;
+      document.getElementById("pseudo-input").placeholder = tr.placeholderPseudo;
+      document.getElementById("label-ecole").textContent = tr.labelEcole;
+      document.getElementById("ecole-input").placeholder = tr.placeholderEcole;
+      document.getElementById("label-option").textContent = tr.labelOption;
+      startBtn.textContent = tr.startBtn;
+
+      document.getElementById("result-badge").textContent = tr.resultBadge;
+      document.getElementById("whatsapp-share").textContent = tr.whatsappBtn;
+      document.getElementById("replay-btn").textContent = tr.replayBtn;
+      document.getElementById("leaderboard-title").textContent = tr.leaderboardTitle;
+
+      renderLeaderboard();
+
+      if (!quizScreen.classList.contains("hidden") && sessionQuestions[currentIndex]) {
+        const item = sessionQuestions[currentIndex];
+        const total = sessionQuestions.length;
+        document.getElementById("question-counter").textContent = `${tr.questionPrefix} ${currentIndex + 1}/${total} • ${item.option}`;
+        document.getElementById("question-text").textContent = item.q[currentLang] || item.q.fr;
+        const choices = item.choices[currentLang] || item.choices.fr;
+        Array.from(document.getElementById("choices-container").children).forEach((btn, idx) => {
+          if (choices[idx] !== undefined) btn.textContent = choices[idx];
+        });
+      }
+
+      if (!resultScreen.classList.contains("hidden")) {
+        const total = sessionQuestions.length || QUESTIONS_PER_SESSION;
+        document.getElementById("score-summary").textContent = tr.scoreText(score, total);
+        document.getElementById("xp-earned").textContent = tr.xpText(xpSession);
+        const msg = tr.waMsg(score, total, xpSession, currentProfile.option, window.location.href);
+        document.getElementById("whatsapp-share").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      }
+    }
+
+    function clearAllTimers() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      if (nextQuestionTimeout !== null) {
+        clearTimeout(nextQuestionTimeout);
+        nextQuestionTimeout = null;
+      }
+    }
 
     function loadLeaderboard() {
       return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
@@ -125,9 +748,10 @@
     }
 
     function renderLeaderboard() {
+      const tr = t();
       const list = loadLeaderboard();
       if (!list.length) {
-        leaderboardList.innerHTML = '<li class="text-slate-500">Aucun score enregistré pour l\'instant.</li>';
+        leaderboardList.innerHTML = `<li class="text-slate-500">${escapeHtml(tr.emptyLeaderboard)}</li>`;
         return;
       }
       leaderboardList.innerHTML = list.map((item, idx) => `
@@ -135,7 +759,7 @@
           <div>
             <span class="font-bold text-emerald-400 mr-1">#${idx + 1}</span>
             <span class="font-semibold text-white">${escapeHtml(item.pseudo)}</span>
-            <span class="text-slate-400">(${escapeHtml(item.ecole || "Sans école")})</span>
+            <span class="text-slate-400">(${escapeHtml(item.ecole || tr.noSchool)})</span>
           </div>
           <span class="font-bold text-amber-300">${item.xp} XP</span>
         </li>
@@ -143,55 +767,88 @@
     }
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function getQuestionsForOption(option) {
+      const matching = QUESTIONS.filter(q => q.option === option);
+      const others = QUESTIONS.filter(q => q.option !== option);
+      return [...matching, ...others].slice(0, QUESTIONS_PER_SESSION);
+    }
+
+    function showSection(target) {
+      [homeScreen, setupScreen, quizScreen, resultScreen].forEach(sec => sec.classList.add("hidden"));
+      target.classList.remove("hidden");
     }
 
     function startQuiz() {
-      const pseudo = document.getElementById("pseudo-input").value.trim() || "Candidat";
-      const ecole = document.getElementById("ecole-input").value.trim() || "4ème Humanités";
+      clearAllTimers();
+      startBtn.disabled = true;
+      const tr = t();
+
+      const pseudo = document.getElementById("pseudo-input").value.trim() || tr.defaultPseudo;
+      const ecole = document.getElementById("ecole-input").value.trim() || tr.defaultEcole;
       const option = document.getElementById("option-select").value;
       currentProfile = { pseudo, ecole, option };
+      sessionQuestions = getQuestionsForOption(option);
       currentIndex = 0;
       score = 0;
       xpSession = 0;
 
-      setupScreen.classList.add("hidden");
-      resultScreen.classList.add("hidden");
-      quizScreen.classList.remove("hidden");
+      showSection(quizScreen);
       showQuestion();
+      startBtn.disabled = false;
+    }
+
+    function getRemainingSeconds() {
+      return Math.max(0, Math.ceil((deadlineMs - Date.now()) / 1000));
     }
 
     function showQuestion() {
-      clearInterval(timer);
-      timeLeft = 15;
-      const item = QUESTIONS[currentIndex % QUESTIONS.length];
-      document.getElementById("question-counter").textContent = `Question ${currentIndex + 1}/3 • ${item.option}`;
-      document.getElementById("timer-badge").textContent = `${timeLeft}s`;
-      document.getElementById("question-text").textContent = item.q;
+      clearAllTimers();
+      answeredCurrent = false;
+      const tr = t();
+      const total = sessionQuestions.length;
+      const item = sessionQuestions[currentIndex];
+      const questionText = item.q[currentLang] || item.q.fr;
+      const choices = item.choices[currentLang] || item.choices.fr;
+      deadlineMs = Date.now() + QUESTION_SECONDS * 1000;
+
+      document.getElementById("question-counter").textContent = `${tr.questionPrefix} ${currentIndex + 1}/${total} • ${item.option}`;
+      document.getElementById("timer-badge").textContent = `${QUESTION_SECONDS}s`;
+      document.getElementById("question-text").textContent = questionText;
       document.getElementById("feedback-text").textContent = "";
 
       const choicesEl = document.getElementById("choices-container");
       choicesEl.innerHTML = "";
-      item.choices.forEach((choice, idx) => {
+      choices.forEach((choice, idx) => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm text-white transition";
         btn.textContent = choice;
         btn.onclick = () => selectAnswer(idx, item, choicesEl);
         choicesEl.appendChild(btn);
       });
 
-      timer = setInterval(() => {
-        timeLeft -= 1;
-        document.getElementById("timer-badge").textContent = `${timeLeft}s`;
-        if (timeLeft <= 0) {
-          clearInterval(timer);
+      timerId = setInterval(() => {
+        const left = getRemainingSeconds();
+        document.getElementById("timer-badge").textContent = `${left}s`;
+        if (left <= 0) {
           selectAnswer(-1, item, choicesEl);
         }
-      }, 1000);
+      }, 250);
     }
 
     function selectAnswer(selectedIdx, item, choicesEl) {
-      clearInterval(timer);
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const remainingAtAnswer = getRemainingSeconds();
+      clearAllTimers();
+
+      const tr = t();
+      const choices = item.choices[currentLang] || item.choices.fr;
+      const explain = item.explain[currentLang] || item.explain.fr;
+
       Array.from(choicesEl.children).forEach((b, i) => {
         b.disabled = true;
         if (i === item.answer) b.classList.add("ring-2", "ring-emerald-400");
@@ -201,29 +858,31 @@
       const feedbackEl = document.getElementById("feedback-text");
       if (selectedIdx === item.answer) {
         score += 1;
-        const bonus = timeLeft > 7 ? 5 : 0;
+        const bonus = remainingAtAnswer >= 12 ? 5 : 0;
         const gained = 15 + bonus;
         xpSession += gained;
-        feedbackEl.textContent = `Bonne réponse (+${gained} XP) : ${item.explain}`;
+        feedbackEl.textContent = tr.goodAnswer(gained, explain);
       } else {
-        feedbackEl.textContent = `Réponse : ${item.choices[item.answer]} — ${item.explain}`;
+        feedbackEl.textContent = tr.badAnswer(choices[item.answer], explain);
       }
 
-      setTimeout(() => {
+      nextQuestionTimeout = setTimeout(() => {
         currentIndex += 1;
-        if (currentIndex < 3) {
+        if (currentIndex < sessionQuestions.length) {
           showQuestion();
         } else {
           finishQuiz();
         }
-      }, 1800);
+      }, 2000);
     }
 
     function finishQuiz() {
-      quizScreen.classList.add("hidden");
-      resultScreen.classList.remove("hidden");
-      document.getElementById("score-summary").textContent = `${score} / 3 bonnes réponses`;
-      document.getElementById("xp-earned").textContent = `+${xpSession} XP gagnés`;
+      clearAllTimers();
+      const tr = t();
+      const total = sessionQuestions.length;
+      showSection(resultScreen);
+      document.getElementById("score-summary").textContent = tr.scoreText(score, total);
+      document.getElementById("xp-earned").textContent = tr.xpText(xpSession);
 
       saveScore({
         pseudo: currentProfile.pseudo,
@@ -232,18 +891,26 @@
         xp: xpSession
       });
 
-      const siteUrl = window.location.href;
-      const msg = `Je viens de faire ${score}/3 (${xpSession} XP) sur le quiz EXETAT 4ème Humanités (${currentProfile.option}). Tu fais mieux ? ${siteUrl}`;
+      const msg = tr.waMsg(score, total, xpSession, currentProfile.option, window.location.href);
       document.getElementById("whatsapp-share").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
     }
 
-    document.getElementById("start-btn").addEventListener("click", startQuiz);
-    document.getElementById("replay-btn").addEventListener("click", () => {
-      resultScreen.classList.add("hidden");
-      setupScreen.classList.remove("hidden");
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
     });
 
-    renderLeaderboard();
+    document.getElementById("go-setup-btn").addEventListener("click", () => showSection(setupScreen));
+    document.getElementById("back-home-btn").addEventListener("click", () => {
+      clearAllTimers();
+      showSection(homeScreen);
+    });
+    startBtn.addEventListener("click", startQuiz);
+    document.getElementById("replay-btn").addEventListener("click", () => {
+      clearAllTimers();
+      showSection(setupScreen);
+    });
+
+    applyLanguage("fr");
   </script>
 </body>
 </html>
