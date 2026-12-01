@@ -3,873 +3,774 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="HAYATI — Chaque question te fait grandir. Plateforme internationale de quiz éducatifs, de culture générale et de compétitions en Français et Anglais." />
-  <meta property="og:title" content="HAYATI — Quiz & Compétitions Internationales" />
-  <meta property="og:description" content="Teste tes connaissances sur 20 thèmes, progresse dans le classement mondial et partage tes résultats." />
-  <meta property="og:type" content="website" />
-  <title>HAYATI — Chaque question te fait grandir</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>HAYATI.QUIZ</title>
   <style>
     :root {
-      --hayati-black: #0b0b0e;
-      --hayati-surface: #141419;
-      --hayati-gold: #d4af37;
-      --hayati-gold-bright: #f5d061;
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-2: #192232;
+      --border: #263248;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --accent: #eab308;
+      --accent-text: #111827;
+      --ok: #16a34a;
+      --ok-bg: rgba(22, 163, 74, 0.16);
+      --bad: #dc2626;
+      --bad-bg: rgba(220, 38, 38, 0.16);
     }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background-color: var(--hayati-black);
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      line-height: 1.45;
     }
-    .gold-border { border-color: rgba(212, 175, 55, 0.35); }
-    .gold-text {
-      background: linear-gradient(135deg, #f5d061 0%, #d4af37 55%, #a67c00 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
     }
-    .gold-btn {
-      background: linear-gradient(135deg, #f5d061 0%, #d4af37 60%, #b88914 100%);
-      color: #0b0b0e;
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
-    .gold-btn:hover { filter: brightness(1.06); }
-    @keyframes confettiFall {
-      0% { transform: translateY(-16px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(150px) rotate(320deg); opacity: 0; }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--accent);
     }
-    .confetti-piece {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
-      animation: confettiFall 2.4s ease-out infinite;
+
+    .lang-group {
+      display: flex;
+      gap: 6px;
+      background: var(--card);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    h1, h2 {
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    select, button.btn {
+      width: 100%;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+
+    select {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn {
+      border: none;
+      padding: 13px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.06s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+      opacity: 0.95;
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+    }
+
+    .opt-btn.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad);
+    }
+
+    .opt-key {
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 20px;
+    }
+
+    .feedback {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .score-box {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 10px 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-amber-400 selection:text-black">
-
-  <!-- Barre supérieure -->
-  <header class="border-b gold-border bg-[#111116]/95 sticky top-0 z-30 backdrop-blur">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <button onclick="goHome()" class="flex items-center gap-3 text-left group">
-        <div class="w-10 h-10 rounded-xl bg-black border border-amber-400/70 flex items-center justify-center shadow-md shadow-amber-500/10">
-          <span class="font-extrabold text-xl gold-text">H</span>
-        </div>
-        <div>
-          <div class="font-bold tracking-wider text-sm sm:text-base gold-text">HAYATI</div>
-          <div id="ui-slogan" class="text-[11px] text-slate-400">Chaque question te fait grandir.</div>
-        </div>
-      </button>
-
-      <div class="flex items-center gap-2">
-        <button onclick="openLeaderboard()" class="px-3 py-1.5 rounded-lg border gold-border text-xs sm:text-sm text-amber-300 hover:bg-amber-400/10 transition">
-          <span id="ui-nav-rank">Classement</span>
-        </button>
-        <div class="flex rounded-lg border gold-border overflow-hidden text-xs">
-          <button id="lang-fr" onclick="setLang('fr')" class="px-2.5 py-1.5 font-semibold bg-amber-400 text-black">FR</button>
-          <button id="lang-en" onclick="setLang('en')" class="px-2.5 py-1.5 font-semibold text-slate-300 hover:text-white">EN</button>
-        </div>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">HAYATI.QUIZ</div>
+      <div class="lang-group" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="ln">LN</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- Conteneur principal -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
-
-    <!-- ÉCRAN 1 : ACCUEIL & CONFIGURATION -->
-    <section id="screen-setup" class="space-y-6">
-      <div class="rounded-2xl border gold-border bg-[#141419] p-6 text-center space-y-3 shadow-xl">
-        <div class="w-20 h-20 mx-auto rounded-2xl bg-black border-2 border-amber-400 flex flex-col items-center justify-center shadow-lg shadow-amber-500/20">
-          <span class="text-3xl font-black gold-text leading-none">H</span>
-          <span class="text-[9px] tracking-[0.2em] font-bold text-amber-300 mt-1">HAYATI</span>
-        </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold gold-text">HAYATI</h1>
-        <p id="ui-hero-sub" class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-          Plateforme internationale de quiz éducatifs et de compétitions. Chaque question te fait grandir.
+    <!-- ÉCRAN 1 : CONFIGURATION -->
+    <section id="screen-setup" class="screen active">
+      <div class="card">
+        <h1 id="t-title">Préparez votre session</h1>
+        <p id="t-subtitle" class="subtitle">
+          Choisissez un thème, une série et un niveau pour démarrer.
         </p>
-      </div>
 
-      <!-- Profil joueur (Nom + Ville + Pays) -->
-      <div class="rounded-2xl border gold-border bg-[#141419] p-5 space-y-4">
-        <h2 id="ui-profile-title" class="text-base font-bold text-amber-300">1. Profil du joueur</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label id="ui-lbl-name" class="block text-xs text-slate-400 mb-1">Nom ou pseudonyme *</label>
-            <input id="input-name" type="text" placeholder="Ex. Exauce KM" class="w-full rounded-xl bg-black/70 border border-slate-700 focus:border-amber-400 px-3.5 py-2.5 text-sm outline-none" />
-          </div>
-          <div>
-            <label id="ui-lbl-city" class="block text-xs text-slate-400 mb-1">Ville *</label>
-            <input id="input-city" type="text" placeholder="Ex. Kinshasa" class="w-full rounded-xl bg-black/70 border border-slate-700 focus:border-amber-400 px-3.5 py-2.5 text-sm outline-none" />
-          </div>
-          <div>
-            <label id="ui-lbl-country" class="block text-xs text-slate-400 mb-1">Pays</label>
-            <input id="input-country" type="text" placeholder="Ex. RD Congo" class="w-full rounded-xl bg-black/70 border border-slate-700 focus:border-amber-400 px-3.5 py-2.5 text-sm outline-none" />
-          </div>
+        <div class="field">
+          <label id="t-label-theme" for="themeSelect">Thème</label>
+          <select id="themeSelect"></select>
         </div>
-      </div>
 
-      <!-- Thème, Série, Niveau & Format -->
-      <div class="rounded-2xl border gold-border bg-[#141419] p-5 space-y-5">
-        <h2 id="ui-config-title" class="text-base font-bold text-amber-300">2. Choisir le thème, la série, le niveau et le format</h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label id="ui-lbl-theme" class="block text-xs text-slate-400 mb-1">Thème (20 thèmes)</label>
-            <select id="select-theme" class="w-full rounded-xl bg-black/70 border border-slate-700 focus:border-amber-400 px-3 py-2.5 text-sm outline-none"></select>
-          </div>
-          <div>
-            <label id="ui-lbl-series" class="block text-xs text-slate-400 mb-1">Série (3 séries)</label>
-            <select id="select-series" class="w-full rounded-xl bg-black/70 border border-slate-700 focus:border-amber-400 px-3 py-2.5 text-sm outline-none">
-              <option value="1">Série 1</option>
-              <option value="2">Série 2</option>
-              <option value="3">Série 3</option>
+        <div class="row-2">
+          <div class="field">
+            <label id="t-label-serie" for="serieSelect">Série</label>
+            <select id="serieSelect">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
             </select>
           </div>
-          <div>
-            <label id="ui-lbl-level" class="block text-xs text-slate-400 mb-1">Niveau (2 niveaux)</label>
-            <select id="select-level" class="w-full rounded-xl bg-black/70 border border-slate-700 focus:border-amber-400 px-3 py-2.5 text-sm outline-none">
-              <option value="easy">Facile (20 Q · 1 000 pts)</option>
-              <option value="hard">Difficile (20 Q · 1 000 pts)</option>
+
+          <div class="field">
+            <label id="t-label-niveau" for="niveauSelect">Niveau</label>
+            <select id="niveauSelect">
+              <option value="Facile" id="opt-easy">Facile</option>
+              <option value="Difficile" id="opt-hard">Difficile</option>
             </select>
           </div>
         </div>
 
-        <div>
-          <label id="ui-lbl-format" class="block text-xs text-slate-400 mb-2">Mode / Nombre de questions</label>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="format-options">
-            <button type="button" data-format="level20" onclick="selectFormat('level20')" class="format-btn rounded-xl border border-amber-400 bg-amber-400/15 p-3 text-left transition">
-              <div class="text-xs font-bold text-amber-300">Niveau fixe</div>
-              <div class="text-sm font-extrabold">20 Q</div>
-              <div class="text-[11px] text-slate-400">1 000 pts max</div>
-            </button>
-            <button type="button" data-format="5" onclick="selectFormat('5')" class="format-btn rounded-xl border border-slate-700 bg-black/50 p-3 text-left transition">
-              <div class="text-xs font-semibold text-slate-300">Format 5</div>
-              <div class="text-sm font-extrabold">5 Q</div>
-              <div class="text-[11px] text-slate-400">100 pts (20/Q)</div>
-            </button>
-            <button type="button" data-format="10" onclick="selectFormat('10')" class="format-btn rounded-xl border border-slate-700 bg-black/50 p-3 text-left transition">
-              <div class="text-xs font-semibold text-slate-300">Format 10</div>
-              <div class="text-sm font-extrabold">10 Q</div>
-              <div class="text-[11px] text-slate-400">1 000 pts (100/Q)</div>
-            </button>
-            <button type="button" data-format="15" onclick="selectFormat('15')" class="format-btn rounded-xl border border-slate-700 bg-black/50 p-3 text-left transition">
-              <div class="text-xs font-semibold text-slate-300">Format 15</div>
-              <div class="text-sm font-extrabold">15 Q</div>
-              <div class="text-[11px] text-slate-400">10 000 pts (667/666)</div>
-            </button>
-            <button type="button" data-format="20" onclick="selectFormat('20')" class="format-btn rounded-xl border border-slate-700 bg-black/50 p-3 text-left transition">
-              <div class="text-xs font-semibold text-slate-300">Format 20</div>
-              <div class="text-sm font-extrabold">20 Q</div>
-              <div class="text-[11px] text-slate-400">100 000 pts (5k/Q)</div>
-            </button>
-          </div>
-        </div>
-
-        <p id="setup-error" class="text-xs text-rose-400 hidden"></p>
-
-        <button onclick="startQuiz()" class="w-full py-3.5 rounded-xl font-extrabold text-sm sm:text-base gold-btn shadow-lg shadow-amber-500/20 transition">
-          <span id="ui-btn-start">COMMENCER LE QUIZ</span>
-        </button>
+        <button type="button" id="startBtn" class="btn btn-primary">Commencer</button>
+        <p id="bankStatus" class="status-msg"></p>
       </div>
     </section>
 
-    <!-- ÉCRAN 2 : JEU (CYCLE 30s : 25s RÉPONSE + 5s EXPLICATION) -->
-    <section id="screen-quiz" class="hidden space-y-5">
-      <div class="rounded-2xl border gold-border bg-[#141419] p-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div id="quiz-meta" class="text-xs text-amber-300 font-semibold"></div>
-          <div id="quiz-progress" class="text-sm font-bold text-white"></div>
+    <!-- ÉCRAN 2 : QUIZ -->
+    <section id="screen-quiz" class="screen">
+      <div class="card">
+        <div class="quiz-meta">
+          <span id="metaTheme" class="badge"></span>
+          <span id="metaProgress" class="badge"></span>
+          <span id="metaId" class="badge"></span>
         </div>
-        <div class="flex items-center gap-3">
-          <span id="phase-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-            Réponse (25s)
-          </span>
-          <div id="timer-box" class="w-12 h-12 rounded-full border-2 border-amber-400 flex items-center justify-center font-extrabold text-base text-amber-300">
-            25
-          </div>
+
+        <div id="questionText" class="question-text"></div>
+        <div id="optionsList" class="options"></div>
+
+        <div id="feedbackBox" class="feedback">
+          <strong id="feedbackTitle"></strong>
+          <p id="feedbackDetail"></p>
         </div>
-      </div>
 
-      <div class="rounded-2xl border gold-border bg-[#141419] p-6 space-y-5">
-        <h2 id="question-text" class="text-lg sm:text-xl font-bold leading-snug text-white"></h2>
-
-        <div id="options-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-
-        <!-- Zone d'explication (5s dédiées + bouton Question suivante) -->
-        <div id="explanation-panel" class="hidden rounded-xl border border-amber-400/40 bg-amber-400/10 p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span id="explanation-status" class="text-xs font-bold uppercase tracking-wide text-amber-300"></span>
-            <span id="explanation-countdown" class="text-xs text-slate-300"></span>
-          </div>
-          <p id="explanation-text" class="text-sm text-slate-100 leading-relaxed"></p>
-          <div class="pt-1 flex justify-end">
-            <button id="btn-next-question" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl font-bold text-sm gold-btn">
-              Question suivante →
-            </button>
-          </div>
+        <div class="actions">
+          <button type="button" id="nextBtn" class="btn btn-primary" style="display:none;">
+            Question suivante
+          </button>
+          <button type="button" id="quitBtn" class="btn btn-secondary">Accueil</button>
         </div>
       </div>
     </section>
 
-    <!-- ÉCRAN 3 : RÉSULTATS (LOGO DORÉ HAYATI AU CENTRE + POURCENTAGE + 4 BOUTONS) -->
-    <section id="screen-results" class="hidden space-y-6">
-      <div class="relative overflow-hidden rounded-2xl border gold-border bg-[#141419] p-6 sm:p-8 text-center space-y-4 shadow-2xl">
-        <div id="confetti-container" class="pointer-events-none inset-0 absolute"></div>
+    <!-- ÉCRAN 3 : RÉSULTAT -->
+    <section id="screen-result" class="screen">
+      <div class="card">
+        <h2 id="t-result-title">Résultat de la session</h2>
+        <div id="scoreDisplay" class="score-box"></div>
+        <p id="bestScoreDisplay" class="subtitle"></p>
 
-        <!-- Logo doré HAYATI au centre -->
-        <div class="relative z-10 w-24 h-24 mx-auto rounded-3xl bg-black border-2 border-amber-400 flex flex-col items-center justify-center shadow-xl shadow-amber-500/25">
-          <span class="text-4xl font-black gold-text leading-none">H</span>
-          <span class="text-[10px] tracking-[0.22em] font-bold text-amber-300 mt-1">HAYATI</span>
-        </div>
-
-        <div class="relative z-10 space-y-1">
-          <div id="res-player-name" class="text-sm text-amber-300 font-semibold"></div>
-          <h2 id="res-title" class="text-2xl sm:text-3xl font-extrabold text-white">Session terminée !</h2>
-          <p id="res-date" class="text-xs text-slate-400"></p>
-        </div>
-
-        <!-- Pourcentage mis en avant (conformément à la règle d'affichage joueur) -->
-        <div class="relative z-10 py-2">
-          <div id="res-percentage" class="text-5xl sm:text-6xl font-black gold-text">0%</div>
-          <div id="res-pct-label" class="text-xs uppercase tracking-widest text-slate-400 mt-1">Pourcentage de réussite</div>
-        </div>
-
-        <!-- Indicateurs complémentaires -->
-        <div class="relative z-10 grid grid-cols-3 gap-2.5 max-w-md mx-auto text-center">
-          <div class="rounded-xl bg-black/60 border border-slate-800 p-3">
-            <div class="text-[11px] text-slate-400">Place mondiale</div>
-            <div id="res-rank" class="text-base font-extrabold text-amber-300 mt-0.5">#1</div>
-          </div>
-          <div class="rounded-xl bg-black/60 border border-slate-800 p-3">
-            <div class="text-[11px] text-slate-400">XP gagnés</div>
-            <div id="res-xp" class="text-base font-extrabold text-emerald-400 mt-0.5">+0 XP</div>
-          </div>
-          <div class="rounded-xl bg-black/60 border border-slate-800 p-3">
-            <div class="text-[11px] text-slate-400">Score</div>
-            <div id="res-score" class="text-base font-extrabold text-slate-200 mt-0.5">0</div>
-          </div>
-        </div>
-
-        <!-- 4 boutons obligatoires -->
-        <div class="relative z-10 pt-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <button onclick="openLeaderboard()" class="py-3 px-3 rounded-xl border gold-border bg-black/60 hover:bg-amber-400/10 text-xs sm:text-sm font-bold text-amber-300 transition">
-            Voir le classement
-          </button>
-          <button onclick="toggleShareBox()" class="py-3 px-3 rounded-xl border gold-border bg-black/60 hover:bg-amber-400/10 text-xs sm:text-sm font-bold text-white transition">
-            Partager
-          </button>
-          <button onclick="replayQuiz()" class="py-3 px-3 rounded-xl gold-btn text-xs sm:text-sm font-extrabold transition">
-            Rejouer
-          </button>
-          <button onclick="goHome()" class="py-3 px-3 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs sm:text-sm font-bold text-slate-200 transition">
-            Continuer
-          </button>
-        </div>
-
-        <!-- Options de partage : WhatsApp, WhatsApp Business, Facebook -->
-        <div id="share-box" class="hidden relative z-10 pt-3 border-t border-slate-800 flex flex-wrap justify-center gap-2.5">
-          <a id="share-wa" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">
-            WhatsApp
-          </a>
-          <a id="share-wab" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-xs font-bold text-white">
-            WhatsApp Business
-          </a>
-          <a id="share-fb" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white">
-            Facebook
-          </a>
-        </div>
-      </div>
-
-      <!-- Bilan des explications -->
-      <div class="rounded-2xl border gold-border bg-[#141419] p-5 space-y-3">
-        <h3 id="ui-review-title" class="text-base font-bold text-amber-300">Bilan et explications de la partie</h3>
-        <div id="review-list" class="space-y-3"></div>
-      </div>
-    </section>
-
-    <!-- ÉCRAN 4 : CLASSEMENT MONDIAL (PLACE · NOM DU JOUEUR · VILLE · POURCENTAGE) -->
-    <section id="screen-leaderboard" class="hidden space-y-5">
-      <div class="rounded-2xl border gold-border bg-[#141419] p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 id="ui-lb-title" class="text-xl font-extrabold gold-text">Classement Mondial HAYATI</h2>
-            <p id="ui-lb-sub" class="text-xs text-slate-400">Calculé selon les points cumulés · Affiché en pourcentage aux joueurs</p>
-          </div>
-          <button onclick="goHome()" class="px-4 py-2 rounded-xl border gold-border text-xs font-bold text-amber-300 hover:bg-amber-400/10">
-            ← Retour
-          </button>
-        </div>
-
-        <!-- Filtres par Ville, Pays et Période -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input id="filter-city" oninput="renderLeaderboard()" type="text" placeholder="Filtrer par ville..." class="rounded-xl bg-black/70 border border-slate-700 focus:border-amber-400 px-3.5 py-2 text-xs outline-none" />
-          <input id="filter-country" oninput="renderLeaderboard()" type="text" placeholder="Filtrer par pays..." class="rounded-xl bg-black/70 border border-slate-700 focus:border-amber-400 px-3.5 py-2 text-xs outline-none" />
-          <select id="filter-period" onchange="renderLeaderboard()" class="rounded-xl bg-black/70 border border-slate-700 focus:border-amber-400 px-3.5 py-2 text-xs outline-none">
-            <option value="all">Toutes les périodes</option>
-            <option value="today">Aujourd'hui</option>
-            <option value="week">7 derniers jours</option>
-          </select>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b gold-border text-xs uppercase text-amber-300">
-                <th class="py-3 px-3">Place</th>
-                <th class="py-3 px-3">Nom du joueur</th>
-                <th class="py-3 px-3">Ville</th>
-                <th class="py-3 px-3 text-right">Pourcentage de réussite</th>
-              </tr>
-            </thead>
-            <tbody id="leaderboard-body" class="divide-y divide-slate-800/80 text-sm"></tbody>
-          </table>
+        <div class="actions">
+          <button type="button" id="replayBtn" class="btn btn-primary">Rejouer</button>
+          <button type="button" id="homeBtn" class="btn btn-secondary">Choisir un autre thème</button>
         </div>
       </div>
     </section>
+  </div>
 
-  </main>
-
+  <!-- La Partie 2 (le script complet) viendra juste ici -->
+</body>
+</html>
   <script>
-    const THEMES_20 = [
-      { id: "life", fr: "La vie", en: "Life" },
-      { id: "love", fr: "L’amour", en: "Love" },
-      { id: "friendship", fr: "L’amitié", en: "Friendship" },
-      { id: "education", fr: "L’éducation", en: "Education" },
-      { id: "health", fr: "La santé", en: "Health" },
-      { id: "science", fr: "La science", en: "Science" },
-      { id: "equality", fr: "L’égalité", en: "Equality" },
-      { id: "respect", fr: "Le respect", en: "Respect" },
-      { id: "relations", fr: "Les relations", en: "Relationships" },
-      { id: "work", fr: "Le travail", en: "Work" },
-      { id: "it", fr: "L’informatique", en: "IT" },
-      { id: "history", fr: "L’histoire", en: "History" },
-      { id: "geography", fr: "La géographie", en: "Geography" },
-      { id: "culture", fr: "La culture générale", en: "General Culture" },
-      { id: "math", fr: "Les mathématiques", en: "Mathematics" },
-      { id: "tech", fr: "La technologie", en: "Technology" },
-      { id: "environment", fr: "L’environnement", en: "Environment" },
-      { id: "sport", fr: "Le sport", en: "Sport" },
-      { id: "logic", fr: "La logique", en: "Logic" },
-      { id: "literature", fr: "La littérature", en: "Literature" }
+    const BANK_URL = "./questions.json";
+    const LANG_KEY = "hayati_quiz_lang_v1";
+    const SCORE_KEY = "hayati_quiz_scores_v1";
+
+    const I18N = {
+      fr: {
+        title: "Préparez votre session",
+        subtitle: "Choisissez un thème, une série et un niveau pour démarrer.",
+        labelTheme: "Thème",
+        labelSerie: "Série",
+        labelNiveau: "Niveau",
+        easy: "Facile",
+        hard: "Difficile",
+        start: "Commencer",
+        loadingBank: "Chargement de questions.json...",
+        bankLoaded: (count, themes) => `${count} questions chargées sur ${themes} thèmes.`,
+        bankFallback: (count) => `Mode secours actif (${count} questions de démonstration). Vérifiez questions.json.`,
+        noQuestions: "Aucune question trouvée pour cette sélection.",
+        serieShort: (s) => `Série ${s}`,
+        progress: (curr, total) => `Question ${curr} / ${total}`,
+        correctTitle: "Bonne réponse !",
+        wrongTitle: "Mauvaise réponse.",
+        expectedAnswer: (ans) => `Réponse attendue : ${ans}`,
+        next: "Question suivante",
+        quit: "Accueil",
+        resultTitle: "Résultat de la session",
+        scoreText: (score, total) => `${score} / ${total}`,
+        bestText: (best, total, attempts) =>
+          `Meilleur score : ${best} / ${total} • Tentatives : ${attempts}`,
+        replay: "Rejouer",
+        otherTheme: "Choisir un autre thème"
+      },
+      ln: {
+        title: "Bongisa session na yo",
+        subtitle: "Pona motó ya likambo, série mpe niveau mpo na kobanda.",
+        labelTheme: "Motó ya likambo",
+        labelSerie: "Série",
+        labelNiveau: "Niveau",
+        easy: "Pɛtɛɛ",
+        hard: "Makasi",
+        start: "Banda",
+        loadingBank: "Ezali kokɔtisa questions.json...",
+        bankLoaded: (count, themes) => `Mituna ${count} ekɔti na ba thèmes ${themes}.`,
+        bankFallback: (count) => `Mode ya lisungi ezali kosala (mituna ${count}). Tala questions.json.`,
+        noQuestions: "Mona mituna te mpo na likambo oyo oponi.",
+        serieShort: (s) => `Série ${s}`,
+        progress: (curr, total) => `Motuna ${curr} / ${total}`,
+        correctTitle: "Eyano ya malamu !",
+        wrongTitle: "Eyano ya mabe te — kasi ezali ya solo te.",
+        expectedAnswer: (ans) => `Eyano oyo esengeli : ${ans}`,
+        next: "Motuna oyo elandi",
+        quit: "Ebandeli",
+        resultTitle: "Matomba ya session",
+        scoreText: (score, total) => `${score} / ${total}`,
+        bestText: (best, total, attempts) =>
+          `Nɔ́ti eleki malamu : ${best} / ${total} • Mbala : ${attempts}`,
+        replay: "Zongela lisusu",
+        otherTheme: "Pona motó mosusu"
+      },
+      en: {
+        title: "Prepare your session",
+        subtitle: "Choose a topic, series, and difficulty level to start.",
+        labelTheme: "Topic",
+        labelSerie: "Series",
+        labelNiveau: "Level",
+        easy: "Easy",
+        hard: "Hard",
+        start: "Start",
+        loadingBank: "Loading questions.json...",
+        bankLoaded: (count, themes) => `${count} questions loaded across ${themes} topics.`,
+        bankFallback: (count) => `Fallback mode active (${count} sample questions). Check questions.json.`,
+        noQuestions: "No questions found for this selection.",
+        serieShort: (s) => `Series ${s}`,
+        progress: (curr, total) => `Question ${curr} / ${total}`,
+        correctTitle: "Correct answer!",
+        wrongTitle: "Incorrect answer.",
+        expectedAnswer: (ans) => `Expected answer: ${ans}`,
+        next: "Next question",
+        quit: "Home",
+        resultTitle: "Session results",
+        scoreText: (score, total) => `${score} / ${total}`,
+        bestText: (best, total, attempts) =>
+          `Best score: ${best} / ${total} • Attempts: ${attempts}`,
+        replay: "Play again",
+        otherTheme: "Choose another topic"
+      }
+    };
+
+    const FALLBACK_BANK = [
+      {
+        id: "T01_S1_F_01",
+        theme_id: 1,
+        theme: "La vie",
+        serie: 1,
+        niveau: "Facile",
+        question: "Quelle habitude aide le plus à avancer au quotidien ?",
+        options: {
+          A: "La régularité et l'apprentissage",
+          B: "L'improvisation permanente",
+          C: "L'abandon dès le premier obstacle",
+          D: "L'isolement complet"
+        },
+        reponse: "A"
+      }
     ];
 
-    const STORAGE_KEY = "hayati_global_players_v1";
-    const HISTORY_KEY = "hayati_seen_questions_v1";
+    let currentLang = localStorage.getItem(LANG_KEY) || "fr";
+    if (!I18N[currentLang]) currentLang = "fr";
 
-    let currentLang = "fr";
-    let selectedFormat = "level20";
-    let session = null;
-    let answerTimer = null;
-    let explainTimer = null;
+    let bank = [];
+    let usingFallback = false;
+    let sessionQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let lastSelected = { themeId: 1, serie: 1, niveau: "Facile" };
 
-    function init() {
-      const sel = document.getElementById("select-theme");
-      THEMES_20.forEach(t => {
-        const opt = document.createElement("option");
-        opt.value = t.id;
-        opt.textContent = t[currentLang];
-        sel.appendChild(opt);
-      });
-      if (!localStorage.getItem(STORAGE_KEY)) {
-        const seed = [
-          { id: "seed_1", name: "Exauce KM", norm: "exauce km", city: "Kinshasa", country: "RD Congo", points: 1000, bestPct: 100, updatedAt: Date.now() },
-          { id: "seed_2", name: "Amélie N.", norm: "amelie n.", city: "Bruxelles", country: "Belgique", points: 800, bestPct: 80, updatedAt: Date.now() - 3600000 }
-        ];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
-      }
-      renderLeaderboard();
+    const el = {
+      langBtns: document.querySelectorAll(".lang-btn"),
+      screens: {
+        setup: document.getElementById("screen-setup"),
+        quiz: document.getElementById("screen-quiz"),
+        result: document.getElementById("screen-result")
+      },
+      title: document.getElementById("t-title"),
+      subtitle: document.getElementById("t-subtitle"),
+      labelTheme: document.getElementById("t-label-theme"),
+      labelSerie: document.getElementById("t-label-serie"),
+      labelNiveau: document.getElementById("t-label-niveau"),
+      optEasy: document.getElementById("opt-easy"),
+      optHard: document.getElementById("opt-hard"),
+      themeSelect: document.getElementById("themeSelect"),
+      serieSelect: document.getElementById("serieSelect"),
+      niveauSelect: document.getElementById("niveauSelect"),
+      startBtn: document.getElementById("startBtn"),
+      bankStatus: document.getElementById("bankStatus"),
+      metaTheme: document.getElementById("metaTheme"),
+      metaProgress: document.getElementById("metaProgress"),
+      metaId: document.getElementById("metaId"),
+      questionText: document.getElementById("questionText"),
+      optionsList: document.getElementById("optionsList"),
+      feedbackBox: document.getElementById("feedbackBox"),
+      feedbackTitle: document.getElementById("feedbackTitle"),
+      feedbackDetail: document.getElementById("feedbackDetail"),
+      nextBtn: document.getElementById("nextBtn"),
+      quitBtn: document.getElementById("quitBtn"),
+      resultTitle: document.getElementById("t-result-title"),
+      scoreDisplay: document.getElementById("scoreDisplay"),
+      bestScoreDisplay: document.getElementById("bestScoreDisplay"),
+      replayBtn: document.getElementById("replayBtn"),
+      homeBtn: document.getElementById("homeBtn")
+    };
+
+    function t(key, ...args) {
+      const val = I18N[currentLang][key] ?? I18N.fr[key];
+      return typeof val === "function" ? val(...args) : val;
     }
 
-    function setLang(lang) {
-      currentLang = lang;
-      document.getElementById("lang-fr").className = lang === "fr"
-        ? "px-2.5 py-1.5 font-semibold bg-amber-400 text-black"
-        : "px-2.5 py-1.5 font-semibold text-slate-300 hover:text-white";
-      document.getElementById("lang-en").className = lang === "en"
-        ? "px-2.5 py-1.5 font-semibold bg-amber-400 text-black"
-        : "px-2.5 py-1.5 font-semibold text-slate-300 hover:text-white";
-
-      const sel = document.getElementById("select-theme");
-      const currentVal = sel.value;
-      sel.innerHTML = "";
-      THEMES_20.forEach(t => {
-        const opt = document.createElement("option");
-        opt.value = t.id;
-        opt.textContent = t[lang];
-        sel.appendChild(opt);
-      });
-      sel.value = currentVal || "life";
-    }
-
-    function selectFormat(fmt) {
-      selectedFormat = fmt;
-      document.querySelectorAll(".format-btn").forEach(btn => {
-        const active = btn.dataset.format === fmt;
-        btn.className = active
-          ? "format-btn rounded-xl border border-amber-400 bg-amber-400/15 p-3 text-left transition"
-          : "format-btn rounded-xl border border-slate-700 bg-black/50 p-3 text-left transition";
-      });
-    }
-
-    function getQuestionCount() {
-      if (selectedFormat === "level20") return 20;
-      return parseInt(selectedFormat, 10);
-    }
-
-    function computePointsForCorrectIndex(idx) {
-      if (selectedFormat === "level20") return 50; // 20 x 50 = 1 000 pts
-      if (selectedFormat === "5") return 20;       // 5 x 20 = 100 pts
-      if (selectedFormat === "10") return 100;     // 10 x 100 = 1 000 pts
-      if (selectedFormat === "15") return idx < 10 ? 667 : 666; // 10*667 + 5*666 = 10 000 pts
-      if (selectedFormat === "20") return 5000;    // 20 x 5 000 = 100 000 pts
-      return 50;
-    }
-
-    function getMaxPoints() {
-      if (selectedFormat === "level20") return 1000;
-      if (selectedFormat === "5") return 100;
-      if (selectedFormat === "10") return 1000;
-      if (selectedFormat === "15") return 10000;
-      if (selectedFormat === "20") return 100000;
-      return 1000;
-    }
-
-    function buildQuestionsForSession(themeId, series, level, count) {
-      const themeObj = THEMES_20.find(t => t.id === themeId) || THEMES_20[0];
-      const seen = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-      const pool = [];
-
-      for (let i = 1; i <= 120; i++) {
-        const qId = `${themeId}_s${series}_${level}_q${i}`;
-        const isCorrectA = i % 4 === 1;
-        const isCorrectB = i % 4 === 2;
-        const isCorrectC = i % 4 === 3;
-        const correctIdx = isCorrectA ? 0 : isCorrectB ? 1 : isCorrectC ? 2 : 3;
-
-        const frOpts = [
-          `Option A (${themeObj.fr} · S${series} #${i})`,
-          `Option B (${themeObj.fr} · S${series} #${i})`,
-          `Option C (${themeObj.fr} · S${series} #${i})`,
-          `Option D (${themeObj.fr} · S${series} #${i})`
-        ];
-        const enOpts = [
-          `Choice A (${themeObj.en} · S${series} #${i})`,
-          `Choice B (${themeObj.en} · S${series} #${i})`,
-          `Choice C (${themeObj.en} · S${series} #${i})`,
-          `Choice D (${themeObj.en} · S${series} #${i})`
-        ];
-
-        pool.push({
-          id: qId,
-          prompt: {
-            fr: `[${themeObj.fr} · Série ${series} · ${level === "easy" ? "Facile" : "Difficile"}] Question #${i} : Quel principe illustre le mieux ce thème ?`,
-            en: `[${themeObj.en} · Series ${series} · ${level === "easy" ? "Easy" : "Hard"}] Question #${i}: Which principle best illustrates this theme?`
-          },
-          options: { fr: frOpts, en: enOpts },
-          correctIndex: correctIdx,
-          explanation: {
-            fr: `La bonne réponse est ${["A", "B", "C", "D"][correctIdx]} : elle permet de consolider la maîtrise de "${themeObj.fr}" en Série ${series}.`,
-            en: `The correct answer is ${["A", "B", "C", "D"][correctIdx]}: it helps reinforce mastery of "${themeObj.en}" in Series ${series}.`
-          }
-        });
-      }
-
-      const unseen = pool.filter(q => !seen.includes(q.id));
-      const candidates = unseen.length >= count ? unseen : pool;
-      const shuffled = [...candidates].sort(() => Math.random() - 0.5).slice(0, count);
-
-      const updatedSeen = [...new Set([...seen, ...shuffled.map(q => q.id)])].slice(-600);
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(updatedSeen));
-      return shuffled;
-    }
-
-    function startQuiz() {
-      clearTimers();
-      const name = document.getElementById("input-name").value.trim();
-      const city = document.getElementById("input-city").value.trim();
-      const country = document.getElementById("input-country").value.trim() || "International";
-      const errEl = document.getElementById("setup-error");
-
-      if (!name || !city) {
-        errEl.textContent = currentLang === "fr"
-          ? "Veuillez renseigner votre nom/pseudonyme et votre ville avant de commencer."
-          : "Please enter your name/username and city before starting.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      errEl.classList.add("hidden");
-
-      const theme = document.getElementById("select-theme").value;
-      const series = document.getElementById("select-series").value;
-      const level = document.getElementById("select-level").value;
-      const count = getQuestionCount();
-      const questions = buildQuestionsForSession(theme, series, level, count);
-
-      session = {
-        name,
-        normName: name.toLowerCase().replace(/\s+/g, " "),
-        city,
-        country,
-        theme,
-        series,
-        level,
-        format: selectedFormat,
-        questions,
-        index: 0,
-        correctCount: 0,
-        score: 0,
-        maxPoints: getMaxPoints(),
-        answersLog: [],
-        answeredCurrent: false
-      };
-
-      showScreen("screen-quiz");
-      renderQuestion();
-    }
-
-    function renderQuestion() {
-      clearTimers();
-      session.answeredCurrent = false;
-      const q = session.questions[session.index];
-      const total = session.questions.length;
-      const themeObj = THEMES_20.find(t => t.id === session.theme) || THEMES_20[0];
-
-      document.getElementById("quiz-meta").textContent = `${themeObj[currentLang]} · S${session.series} · ${session.level.toUpperCase()}`;
-      document.getElementById("quiz-progress").textContent = `Question ${session.index + 1} / ${total}`;
-      document.getElementById("question-text").textContent = q.prompt[currentLang];
-      document.getElementById("explanation-panel").classList.add("hidden");
-
-      const badge = document.getElementById("phase-badge");
-      badge.textContent = currentLang === "fr" ? "Réponse (25s)" : "Answer (25s)";
-      badge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
-
-      const list = document.getElementById("options-list");
-      list.innerHTML = "";
-      q.options[currentLang].forEach((optText, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-700 bg-black/60 hover:border-amber-400 transition text-sm font-medium";
-        btn.textContent = optText;
-        btn.onclick = () => submitAnswer(idx);
-        list.appendChild(btn);
-      });
-
-      let remaining = 25;
-      const timerBox = document.getElementById("timer-box");
-      timerBox.textContent = remaining;
-      timerBox.className = "w-12 h-12 rounded-full border-2 border-amber-400 flex items-center justify-center font-extrabold text-base text-amber-300";
-
-      answerTimer = setInterval(() => {
-        remaining -= 1;
-        timerBox.textContent = Math.max(0, remaining);
-        if (remaining <= 5 && remaining > 0) {
-          timerBox.className = "w-12 h-12 rounded-full border-2 border-rose-500 animate-pulse flex items-center justify-center font-extrabold text-base text-rose-400";
-        }
-        if (remaining <= 0) {
-          clearInterval(answerTimer);
-          submitAnswer(-1);
-        }
-      }, 1000);
-    }
-
-    function submitAnswer(selectedIdx) {
-      if (session.answeredCurrent) return;
-      session.answeredCurrent = true;
-      clearInterval(answerTimer);
-
-      const q = session.questions[session.index];
-      const isCorrect = selectedIdx === q.correctIndex;
-      const ptsEarned = isCorrect ? computePointsForCorrectIndex(session.index) : 0;
-
-      if (isCorrect) {
-        session.correctCount += 1;
-        session.score += ptsEarned;
-      }
-
-      session.answersLog.push({
-        prompt: q.prompt[currentLang],
-        isCorrect,
-        explanation: q.explanation[currentLang]
-      });
-
-      const buttons = document.getElementById("options-list").querySelectorAll("button");
-      buttons.forEach((b, idx) => {
-        b.disabled = true;
-        if (idx === q.correctIndex) {
-          b.className = "w-full text-left p-3.5 rounded-xl border border-emerald-400 bg-emerald-500/20 text-sm font-bold text-emerald-200";
-        } else if (idx === selectedIdx && !isCorrect) {
-          b.className = "w-full text-left p-3.5 rounded-xl border border-rose-500 bg-rose-500/20 text-sm font-bold text-rose-200";
-        }
-      });
-
-      const badge = document.getElementById("phase-badge");
-      badge.textContent = currentLang === "fr" ? "Explication (5s)" : "Explanation (5s)";
-      badge.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/40";
-
-      document.getElementById("explanation-status").textContent = isCorrect
-        ? (currentLang === "fr" ? "Bonne réponse" : "Correct answer")
-        : (currentLang === "fr" ? "Explication" : "Explanation");
-      document.getElementById("explanation-text").textContent = q.explanation[currentLang];
-      document.getElementById("explanation-panel").classList.remove("hidden");
-
-      let expLeft = 5;
-      document.getElementById("explanation-countdown").textContent = `${expLeft}s`;
-      explainTimer = setInterval(() => {
-        expLeft -= 1;
-        document.getElementById("explanation-countdown").textContent = `${Math.max(0, expLeft)}s`;
-        if (expLeft <= 0) {
-          clearInterval(explainTimer);
-        }
-      }, 1000);
-    }
-
-    function nextQuestion() {
-      clearTimers();
-      if (session.index + 1 < session.questions.length) {
-        session.index += 1;
-        renderQuestion();
-      } else {
-        finishQuiz();
-      }
-    }
-
-    function finishQuiz() {
-      clearTimers();
-      const pct = Math.round((session.correctCount / session.questions.length) * 100);
-      const xpEarned = session.correctCount * 25 + (pct >= 80 ? 50 : 0);
-      const now = Date.now();
-
-      const players = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      const existingIdx = players.findIndex(p => p.norm === session.normName);
-
-      if (existingIdx >= 0) {
-        players[existingIdx].name = session.name;
-        players[existingIdx].city = session.city;
-        players[existingIdx].country = session.country;
-        players[existingIdx].points += session.score;
-        players[existingIdx].bestPct = Math.max(players[existingIdx].bestPct || 0, pct);
-        players[existingIdx].updatedAt = now;
-      } else {
-        players.push({
-          id: "p_" + now,
-          name: session.name,
-          norm: session.normName,
-          city: session.city,
-          country: session.country,
-          points: session.score,
-          bestPct: pct,
-          updatedAt: now
-        });
-      }
-
-      players.sort((a, b) => b.points - a.points);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
-
-      const rankPos = players.findIndex(p => p.norm === session.normName) + 1;
-
-      document.getElementById("res-player-name").textContent = `${session.name} · ${session.city}`;
-      document.getElementById("res-date").textContent = new Date(now).toLocaleString(currentLang === "fr" ? "fr-FR" : "en-US");
-      document.getElementById("res-percentage").textContent = `${pct}%`;
-      document.getElementById("res-rank").textContent = `#${rankPos}`;
-      document.getElementById("res-xp").textContent = `+${xpEarned} XP`;
-      document.getElementById("res-score").textContent = `${session.score.toLocaleString()} / ${session.maxPoints.toLocaleString()}`;
-
-      const confettiEl = document.getElementById("confetti-container");
-      confettiEl.innerHTML = "";
-      if (pct >= 50) {
-        const colors = ["#f5d061", "#d4af37", "#34d399", "#60a5fa", "#f472b6"];
-        for (let i = 0; i < 16; i++) {
-          const piece = document.createElement("span");
-          piece.className = "confetti-piece";
-          piece.style.left = `${(i * 6.5) % 95}%`;
-          piece.style.backgroundColor = colors[i % colors.length];
-          piece.style.animationDelay = `${(i % 5) * 0.25}s`;
-          confettiEl.appendChild(piece);
-        }
-      }
-
-      const shareMsg = encodeURIComponent(
-        `HAYATI ("Chaque question te fait grandir.") — ${session.name} (${session.city}) a obtenu ${pct}% de réussite !`
-      );
-      const shareUrl = encodeURIComponent(window.location.href);
-      document.getElementById("share-wa").href = `https://wa.me/?text=${shareMsg}%20${shareUrl}`;
-      document.getElementById("share-wab").href = `https://api.whatsapp.com/send?text=${shareMsg}%20${shareUrl}`;
-      document.getElementById("share-fb").href = `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}&quote=${shareMsg}`;
-      document.getElementById("share-box").classList.add("hidden");
-
-      const revList = document.getElementById("review-list");
-      revList.innerHTML = "";
-      session.answersLog.forEach((item, idx) => {
-        const card = document.createElement("div");
-        card.className = "rounded-xl bg-black/50 border border-slate-800 p-3.5 space-y-1";
-        card.innerHTML = `
-          <div class="text-xs font-bold ${item.isCorrect ? "text-emerald-400" : "text-rose-400"}">
-            #${idx + 1} · ${item.isCorrect ? "Correct" : "À revoir"}
-          </div>
-          <div class="text-sm font-medium text-white">${item.prompt}</div>
-          <div class="text-xs text-slate-300">${item.explanation}</div>
-        `;
-        revList.appendChild(card);
-      });
-
-      renderLeaderboard();
-      showScreen("screen-results");
-    }
-
-    function toggleShareBox() {
-      document.getElementById("share-box").classList.toggle("hidden");
-    }
-
-    function replayQuiz() {
-      startQuiz();
-    }
-
-    function openLeaderboard() {
-      renderLeaderboard();
-      showScreen("screen-leaderboard");
-    }
-
-    function renderLeaderboard() {
-      const cityFilter = (document.getElementById("filter-city")?.value || "").trim().toLowerCase();
-      const countryFilter = (document.getElementById("filter-country")?.value || "").trim().toLowerCase();
-      const periodFilter = document.getElementById("filter-period")?.value || "all";
-      const now = Date.now();
-
-      let players = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      players.sort((a, b) => b.points - a.points);
-
-      const filtered = players.filter(p => {
-        if (cityFilter && !(p.city || "").toLowerCase().includes(cityFilter)) return false;
-        if (countryFilter && !(p.country || "").toLowerCase().includes(countryFilter)) return false;
-        if (periodFilter === "today" && now - (p.updatedAt || 0) > 86400000) return false;
-        if (periodFilter === "week" && now - (p.updatedAt || 0) > 7 * 86400000) return false;
-        return true;
-      });
-
-      const tbody = document.getElementById("leaderboard-body");
-      tbody.innerHTML = "";
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400 text-xs">Aucun joueur trouvé pour ce filtre.</td></tr>`;
-        return;
-      }
-
-      filtered.forEach((p, idx) => {
-        const tr = document.createElement("tr");
-        tr.className = "hover:bg-amber-400/5";
-        tr.innerHTML = `
-          <td class="py-3 px-3 font-extrabold text-amber-300">#${idx + 1}</td>
-          <td class="py-3 px-3 font-semibold text-white">${escapeHtml(p.name)}</td>
-          <td class="py-3 px-3 text-slate-300">${escapeHtml(p.city || "-")}</td>
-          <td class="py-3 px-3 text-right font-extrabold text-emerald-400">${p.bestPct ?? 0}%</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function showScreen(id) {
-      ["screen-setup", "screen-quiz", "screen-results", "screen-leaderboard"].forEach(s => {
-        document.getElementById(s).classList.toggle("hidden", s !== id);
-      });
+    function showScreen(name) {
+      Object.values(el.screens).forEach((s) => s.classList.remove("active"));
+      if (el.screens[name]) el.screens[name].classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function goHome() {
-      clearTimers();
-      showScreen("screen-setup");
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
     }
 
-    function clearTimers() {
-      if (answerTimer) clearInterval(answerTimer);
-      if (explainTimer) clearInterval(explainTimer);
+    function shuffleOptions(q) {
+      const letters = ["A", "B", "C", "D"];
+      const entries = letters.map((k) => ({
+        text: q.options[k],
+        isCorrect: k === q.reponse
+      }));
+      const shuffled = shuffleArray(entries);
+      const options = {};
+      let reponse = q.reponse;
+      letters.forEach((k, idx) => {
+        options[k] = shuffled[idx].text;
+        if (shuffled[idx].isCorrect) reponse = k;
+      });
+      return { ...q, options, reponse };
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    function getThemes() {
+      const map = new Map();
+      for (const q of bank) {
+        const tid = Number(q.theme_id);
+        if (!map.has(tid)) {
+          map.set(tid, { theme_id: tid, theme: q.theme, count: 0 });
+        }
+        map.get(tid).count += 1;
+      }
+      return Array.from(map.values()).sort((a, b) => a.theme_id - b.theme_id);
     }
-/* === Adaptateur HAYATI questions.json (à placer juste avant init();) === */
-const HAYATI_STORAGE_KEY = "hayati_quiz_progress_v1";
-window.HAYATI_BANK = [];
 
-async function hayatiLoadBank(url = "./questions.json") {
-  const res = await fetch(url, { cache: "no-cache" });
-  if (!res.ok) throw new Error(`HTTP ${res.status} sur ${url}`);
-  const data = await res.json();
-  if (!Array.isArray(data)) throw new Error("questions.json doit être un tableau");
-  window.HAYATI_BANK = data;
-  return data;
-}
-
-function hayatiGetThemes() {
-  const map = new Map();
-  for (const q of window.HAYATI_BANK) {
-    if (!map.has(q.theme_id)) {
-      map.set(q.theme_id, { theme_id: q.theme_id, theme: q.theme, total: 0 });
+    function populateThemes() {
+      const prevVal = el.themeSelect.value;
+      const themes = getThemes();
+      el.themeSelect.innerHTML = themes
+        .map((th) => `<option value="${th.theme_id}">${th.theme_id}. ${th.theme}</option>`)
+        .join("");
+      if (prevVal && themes.some((th) => String(th.theme_id) === String(prevVal))) {
+        el.themeSelect.value = prevVal;
+      }
     }
-    map.get(q.theme_id).total += 1;
-  }
-  return Array.from(map.values()).sort((a, b) => a.theme_id - b.theme_id);
-}
 
-function hayatiShuffle(arr) {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
+    function applyLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      try {
+        localStorage.setItem(LANG_KEY, lang);
+      } catch (_) {}
 
-function hayatiShuffleOptions(q) {
-  const letters = ["A", "B", "C", "D"];
-  const items = letters.map((k) => ({ text: q.options[k], ok: k === q.reponse }));
-  const mixed = hayatiShuffle(items);
-  const options = {};
-  let reponse = q.reponse;
-  letters.forEach((k, i) => {
-    options[k] = mixed[i].text;
-    if (mixed[i].ok) reponse = k;
-  });
-  return { ...q, options, reponse };
-}
+      el.langBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
 
-function hayatiGetQuestions(themeId, serie, niveau, opts = {}) {
-  const { shuffleQ = true, shuffleOpts = true } = opts;
-  let list = window.HAYATI_BANK.filter(
-    (q) =>
-      Number(q.theme_id) === Number(themeId) &&
-      Number(q.serie) === Number(serie) &&
-      q.niveau === niveau
-  );
-  if (shuffleQ) list = hayatiShuffle(list);
-  return list.map((q) => (shuffleOpts ? hayatiShuffleOptions(q) : { ...q }));
-}
+      el.title.textContent = t("title");
+      el.subtitle.textContent = t("subtitle");
+      el.labelTheme.textContent = t("labelTheme");
+      el.labelSerie.textContent = t("labelSerie");
+      el.labelNiveau.textContent = t("labelNiveau");
+      el.optEasy.textContent = t("easy");
+      el.optHard.textContent = t("hard");
+      el.startBtn.textContent = t("start");
+      el.nextBtn.textContent = t("next");
+      el.quitBtn.textContent = t("quit");
+      el.resultTitle.textContent = t("resultTitle");
+      el.replayBtn.textContent = t("replay");
+      el.homeBtn.textContent = t("otherTheme");
 
-function hayatiGetProgress() {
-  try {
-    return JSON.parse(localStorage.getItem(HAYATI_STORAGE_KEY) || "{}");
-  } catch (_) {
-    return {};
-  }
-}
+      if (bank.length > 0) {
+        updateBankStatusMessage();
+      }
+      if (el.screens.quiz.classList.contains("active") && sessionQuestions[currentIndex]) {
+        renderQuestion(false);
+      }
+    }
 
-function hayatiSaveScore(themeId, serie, niveau, score, total) {
-  const lvl = niveau === "Facile" ? "F" : "D";
-  const key = `T${String(themeId).padStart(2, "0")}_S${serie}_${lvl}`;
-  const prog = hayatiGetProgress();
-  const prev = prog[key] || { bestScore: 0, attempts: 0, total };
-  prog[key] = {
-    bestScore: Math.max(prev.bestScore, score),
-    lastScore: score,
-    total,
-    attempts: prev.attempts + 1,
-    updatedAt: new Date().toISOString()
-  };
-  try {
-    localStorage.setItem(HAYATI_STORAGE_KEY, JSON.stringify(prog));
-  } catch (_) {}
-  return prog[key];
-}
-    
-    init();
+    function updateBankStatusMessage() {
+      const themeCount = getThemes().length;
+      el.bankStatus.textContent = usingFallback
+        ? t("bankFallback", bank.length)
+        : t("bankLoaded", bank.length, themeCount);
+    }
+
+    async function loadBank() {
+      el.bankStatus.textContent = t("loadingBank");
+      try {
+        const res = await fetch(BANK_URL, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) {
+          throw new Error("Empty or invalid JSON array");
+        }
+        bank = data;
+        usingFallback = false;
+      } catch (err) {
+        console.warn("Fallback activé :", err);
+        bank = FALLBACK_BANK;
+        usingFallback = true;
+      }
+      populateThemes();
+      updateBankStatusMessage();
+    }
+
+    function startSession(themeId, serie, niveau) {
+      lastSelected = {
+        themeId: Number(themeId),
+        serie: Number(serie),
+        niveau
+      };
+
+      const filtered = bank.filter(
+        (q) =>
+          Number(q.theme_id) === lastSelected.themeId &&
+          Number(q.serie) === lastSelected.serie &&
+          q.niveau === lastSelected.niveau
+      );
+
+      if (filtered.length === 0) {
+        alert(t("noQuestions"));
+        return;
+      }
+
+      sessionQuestions = shuffleArray(filtered).map((q) => shuffleOptions(q));
+      currentIndex = 0;
+      score = 0;
+      showScreen("quiz");
+      renderQuestion(true);
+    }
+
+    function renderQuestion(resetState = true) {
+      const q = sessionQuestions[currentIndex];
+      const levelLabel = q.niveau === "Facile" ? t("easy") : t("hard");
+
+      el.metaTheme.textContent = `${q.theme} • ${t("serieShort", q.serie)} • ${levelLabel}`;
+      el.metaProgress.textContent = t("progress", currentIndex + 1, sessionQuestions.length);
+      el.metaId.textContent = q.id || "";
+      el.questionText.textContent = q.question;
+
+      if (resetState) {
+        el.feedbackBox.classList.remove("show");
+        el.feedbackTitle.textContent = "";
+        el.feedbackDetail.textContent = "";
+        el.nextBtn.style.display = "none";
+      }
+
+      const alreadyAnswered = el.feedbackBox.classList.contains("show");
+
+      el.optionsList.innerHTML = ["A", "B", "C", "D"]
+        .map(
+          (key) => `
+          <button type="button" class="opt-btn" data-key="${key}" ${alreadyAnswered ? "disabled" : ""}>
+            <span class="opt-key">${key}.</span>
+            <span>${q.options[key] ?? ""}</span>
+          </button>
+        `
+        )
+        .join("");
+
+      if (!alreadyAnswered) {
+        el.optionsList.querySelectorAll(".opt-btn").forEach((btn) => {
+          btn.addEventListener("click", () => handleAnswer(btn.dataset.key, q.reponse));
+        });
+      }
+    }
+
+    function handleAnswer(choice, correctKey) {
+      const btns = el.optionsList.querySelectorAll(".opt-btn");
+      btns.forEach((b) => {
+        b.disabled = true;
+        if (b.dataset.key === correctKey) b.classList.add("correct");
+        if (b.dataset.key === choice && choice !== correctKey) b.classList.add("wrong");
+      });
+
+      const isCorrect = choice === correctKey;
+      if (isCorrect) score += 1;
+
+      el.feedbackTitle.textContent = isCorrect ? t("correctTitle") : t("wrongTitle");
+      el.feedbackDetail.textContent = t("expectedAnswer", correctKey);
+      el.feedbackBox.classList.add("show");
+      el.nextBtn.style.display = "block";
+    }
+
+    function saveScore(themeId, serie, niveau, finalScore, total) {
+      const lvlCode = niveau === "Facile" ? "F" : "D";
+      const key = `T${String(themeId).padStart(2, "0")}_S${serie}_${lvlCode}`;
+      let store = {};
+      try {
+        store = JSON.parse(localStorage.getItem(SCORE_KEY) || "{}");
+      } catch (_) {}
+
+      const prev = store[key] || { best: 0, attempts: 0, total };
+      store[key] = {
+        best: Math.max(prev.best, finalScore),
+        last: finalScore,
+        total,
+        attempts: prev.attempts + 1
+      };
+
+      try {
+        localStorage.setItem(SCORE_KEY, JSON.stringify(store));
+      } catch (_) {}
+
+      return store[key];
+    }
+
+    function finishSession() {
+      const rec = saveScore(
+        lastSelected.themeId,
+        lastSelected.serie,
+        lastSelected.niveau,
+        score,
+        sessionQuestions.length
+      );
+      el.scoreDisplay.textContent = t("scoreText", score, sessionQuestions.length);
+      el.bestScoreDisplay.textContent = t("bestText", rec.best, rec.total, rec.attempts);
+      showScreen("result");
+    }
+
+    el.langBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    el.startBtn.addEventListener("click", () => {
+      startSession(el.themeSelect.value, el.serieSelect.value, el.niveauSelect.value);
+    });
+
+    el.nextBtn.addEventListener("click", () => {
+      currentIndex += 1;
+      if (currentIndex < sessionQuestions.length) {
+        renderQuestion(true);
+      } else {
+        finishSession();
+      }
+    });
+
+    el.quitBtn.addEventListener("click", () => showScreen("setup"));
+    el.homeBtn.addEventListener("click", () => showScreen("setup"));
+    el.replayBtn.addEventListener("click", () => {
+      startSession(lastSelected.themeId, lastSelected.serie, lastSelected.niveau);
+    });
+
+    (async function init() {
+      applyLanguage(currentLang);
+      await loadBank();
+    })();
   </script>
 </body>
 </html>
