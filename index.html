@@ -6,518 +6,259 @@
   <title>HAYATI.QUIZ</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --card-2: #192232;
-      --border: #263248;
-      --text: #f3f6fb;
-      --muted: #9aa7bd;
-      --accent: #eab308;
-      --accent-text: #111827;
-      --ok: #16a34a;
-      --ok-bg: rgba(22, 163, 74, 0.16);
-      --bad: #dc2626;
-      --bad-bg: rgba(220, 38, 38, 0.16);
+      --bg: #0b0d12;
+      --card: #141821;
+      --card-2: #1b2130;
+      --border: #2a3246;
+      --text: #f3f5f8;
+      --muted: #9aa4b8;
+      --gold: #eab308;
+      --ok-bg: #133829;
+      --ok-bd: #1ea86e;
+      --bad-bg: #3b1620;
+      --bad-bd: #d64565;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; }
     body {
+      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding: 16px;
-      line-height: 1.45;
     }
-
-    .container {
-      max-width: 720px;
+    .app {
+      max-width: 640px;
       margin: 0 auto;
     }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .brand {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--accent);
-    }
-
-    .lang-group {
-      display: flex;
-      gap: 6px;
-      background: var(--card);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 10px;
-      border-radius: 7px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .lang-btn.active {
-      background: var(--accent);
-      color: var(--accent-text);
-    }
-
+    .screen { display: none; }
+    .screen.active { display: block; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-    }
-
-    .screen {
-      display: none;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    h1, h2 {
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-    }
-
-    .field {
+      padding: 18px;
       margin-bottom: 14px;
     }
-
+    h1, h2, h3 { margin: 0 0 10px; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
     label {
       display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.85rem;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin: 12px 0 6px;
     }
-
-    select, button.btn {
+    select, button {
       width: 100%;
       border-radius: 12px;
       font-size: 1rem;
+      font-family: inherit;
     }
-
     select {
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 12px;
     }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .btn {
-      border: none;
-      padding: 13px 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.06s ease, opacity 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.99);
-    }
-
     .btn-primary {
-      background: var(--accent);
-      color: var(--accent-text);
+      margin-top: 16px;
+      background: var(--gold);
+      color: #111;
+      font-weight: 700;
+      border: none;
+      padding: 14px;
+      cursor: pointer;
     }
-
     .btn-secondary {
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
+      padding: 12px;
+      cursor: pointer;
+      margin-top: 10px;
     }
-
-    .quiz-meta {
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 0.86rem;
       margin-bottom: 12px;
     }
-
-    .badge {
+    .pill {
       background: var(--card-2);
       border: 1px solid var(--border);
-      padding: 4px 10px;
       border-radius: 999px;
-      color: var(--text);
+      padding: 6px 12px;
+      font-size: 0.85rem;
       font-weight: 600;
     }
-
-    .question-text {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 16px;
+    .timer-pill {
+      border-color: var(--gold);
+      color: var(--gold);
     }
-
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
     .opt-btn {
-      width: 100%;
       text-align: left;
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 14px;
-      font-size: 0.98rem;
+      padding: 14px;
+      margin-top: 10px;
       cursor: pointer;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
+      line-height: 1.4;
     }
-
-    .opt-btn:disabled {
-      cursor: default;
-      opacity: 0.95;
+    .opt-btn:disabled { cursor: default; opacity: 0.95; }
+    .opt-correct { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .opt-wrong { background: var(--bad-bg); border-color: var(--bad-bd); }
+    .explain-box {
+      display: none;
+      margin-top: 14px;
+      background: #231e0e;
+      border: 1px solid #8a6d18;
+      border-radius: 14px;
+      padding: 14px;
     }
-
-    .opt-btn.correct {
-      background: var(--ok-bg);
-      border-color: var(--ok);
-    }
-
-    .opt-btn.wrong {
-      background: var(--bad-bg);
-      border-color: var(--bad);
-    }
-
-    .opt-key {
-      font-weight: 800;
-      color: var(--accent);
-      min-width: 20px;
-    }
-
-    .feedback {
+    .explain-box.show { display: block; }
+    .status-banner {
+      padding: 10px 12px;
+      border-radius: 10px;
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      display: none;
-    }
-
-    .feedback.show {
-      display: block;
-    }
-
-    .status-msg {
-      margin-top: 10px;
       font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .score-box {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin: 10px 0;
-    }
-
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
+      margin-bottom: 12px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <div class="brand">HAYATI.QUIZ</div>
-      <div class="lang-group" role="group" aria-label="Language">
-        <button type="button" class="lang-btn active" data-lang="fr">FR</button>
-        <button type="button" class="lang-btn" data-lang="ln">LN</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-      </div>
-    </header>
-
-    <!-- ÉCRAN 1 : CONFIGURATION -->
+  <div class="app">
     <section id="screen-setup" class="screen active">
       <div class="card">
-        <h1 id="t-title">Préparez votre session</h1>
-        <p id="t-subtitle" class="subtitle">
-          Choisissez un thème, une série et un niveau pour démarrer.
-        </p>
+        <h1>HAYATI.QUIZ</h1>
+        <p class="muted">Sélectionnez un thème, une série et un niveau pour lancer la session.</p>
+        <div id="bankStatus" class="status-banner">Chargement de questions.json...</div>
 
-        <div class="field">
-          <label id="t-label-theme" for="themeSelect">Thème</label>
-          <select id="themeSelect"></select>
-        </div>
+        <label for="sel-theme">Thème</label>
+        <select id="sel-theme"></select>
 
-        <div class="row-2">
-          <div class="field">
-            <label id="t-label-serie" for="serieSelect">Série</label>
-            <select id="serieSelect">
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-            </select>
-          </div>
+        <label for="sel-serie">Série</label>
+        <select id="sel-serie">
+          <option value="1">Série 1</option>
+          <option value="2">Série 2</option>
+          <option value="3">Série 3</option>
+        </select>
 
-          <div class="field">
-            <label id="t-label-niveau" for="niveauSelect">Niveau</label>
-            <select id="niveauSelect">
-              <option value="Facile" id="opt-easy">Facile</option>
-              <option value="Difficile" id="opt-hard">Difficile</option>
-            </select>
-          </div>
-        </div>
+        <label for="sel-niveau">Niveau</label>
+        <select id="sel-niveau">
+          <option value="Facile">Facile</option>
+          <option value="Difficile">Difficile</option>
+        </select>
 
-        <button type="button" id="startBtn" class="btn btn-primary">Commencer</button>
-        <p id="bankStatus" class="status-msg"></p>
+        <button id="btn-start" class="btn-primary" disabled>Démarrer le quiz</button>
       </div>
     </section>
 
-    <!-- ÉCRAN 2 : QUIZ -->
     <section id="screen-quiz" class="screen">
       <div class="card">
-        <div class="quiz-meta">
-          <span id="metaTheme" class="badge"></span>
-          <span id="metaProgress" class="badge"></span>
-          <span id="metaId" class="badge"></span>
+        <div class="topbar">
+          <div>
+            <div id="quiz-meta" class="muted"></div>
+            <strong id="quiz-progress">Question 1 / 15</strong>
+          </div>
+          <div id="quiz-timer" class="pill timer-pill">20s</div>
+        </div>
+        <h2 id="quiz-question"></h2>
+        <div id="quiz-options"></div>
+
+        <div id="explain-box" class="explain-box">
+          <div class="topbar">
+            <strong style="color: var(--gold);">EXPLICATION</strong>
+            <span id="explain-countdown" class="muted">5s</span>
+          </div>
+          <p id="explain-text" style="margin: 6px 0 12px;"></p>
+          <button id="btn-next" class="btn-primary" style="margin-top: 0;">Question suivante →</button>
         </div>
 
-        <div id="questionText" class="question-text"></div>
-        <div id="optionsList" class="options"></div>
-
-        <div id="feedbackBox" class="feedback">
-          <strong id="feedbackTitle"></strong>
-          <p id="feedbackDetail"></p>
-        </div>
-
-        <div class="actions">
-          <button type="button" id="nextBtn" class="btn btn-primary" style="display:none;">
-            Question suivante
-          </button>
-          <button type="button" id="quitBtn" class="btn btn-secondary">Accueil</button>
-        </div>
+        <button id="btn-quit" class="btn-secondary">Retour à l'accueil</button>
       </div>
     </section>
 
-    <!-- ÉCRAN 3 : RÉSULTAT -->
     <section id="screen-result" class="screen">
       <div class="card">
-        <h2 id="t-result-title">Résultat de la session</h2>
-        <div id="scoreDisplay" class="score-box"></div>
-        <p id="bestScoreDisplay" class="subtitle"></p>
-
-        <div class="actions">
-          <button type="button" id="replayBtn" class="btn btn-primary">Rejouer</button>
-          <button type="button" id="homeBtn" class="btn btn-secondary">Choisir un autre thème</button>
-        </div>
+        <h2>Résultat de la session</h2>
+        <p id="result-summary" style="font-size: 1.1rem;"></p>
+        <p id="result-best" class="muted"></p>
+        <button id="btn-replay" class="btn-primary">Rejouer cette série</button>
+        <button id="btn-home" class="btn-secondary">Choisir un autre thème</button>
       </div>
     </section>
   </div>
 
-  <!-- La Partie 2 (le script complet) viendra juste ici -->
-</body>
-</html>
-  <script>
-    const BANK_URL = "./questions.json";
-    const LANG_KEY = "hayati_quiz_lang_v1";
-    const SCORE_KEY = "hayati_quiz_scores_v1";
-
-    const I18N = {
-      fr: {
-        title: "Préparez votre session",
-        subtitle: "Choisissez un thème, une série et un niveau pour démarrer.",
-        labelTheme: "Thème",
-        labelSerie: "Série",
-        labelNiveau: "Niveau",
-        easy: "Facile",
-        hard: "Difficile",
-        start: "Commencer",
-        loadingBank: "Chargement de questions.json...",
-        bankLoaded: (count, themes) => `${count} questions chargées sur ${themes} thèmes.`,
-        bankFallback: (count) => `Mode secours actif (${count} questions de démonstration). Vérifiez questions.json.`,
-        noQuestions: "Aucune question trouvée pour cette sélection.",
-        serieShort: (s) => `Série ${s}`,
-        progress: (curr, total) => `Question ${curr} / ${total}`,
-        correctTitle: "Bonne réponse !",
-        wrongTitle: "Mauvaise réponse.",
-        expectedAnswer: (ans) => `Réponse attendue : ${ans}`,
-        next: "Question suivante",
-        quit: "Accueil",
-        resultTitle: "Résultat de la session",
-        scoreText: (score, total) => `${score} / ${total}`,
-        bestText: (best, total, attempts) =>
-          `Meilleur score : ${best} / ${total} • Tentatives : ${attempts}`,
-        replay: "Rejouer",
-        otherTheme: "Choisir un autre thème"
-      },
-      ln: {
-        title: "Bongisa session na yo",
-        subtitle: "Pona motó ya likambo, série mpe niveau mpo na kobanda.",
-        labelTheme: "Motó ya likambo",
-        labelSerie: "Série",
-        labelNiveau: "Niveau",
-        easy: "Pɛtɛɛ",
-        hard: "Makasi",
-        start: "Banda",
-        loadingBank: "Ezali kokɔtisa questions.json...",
-        bankLoaded: (count, themes) => `Mituna ${count} ekɔti na ba thèmes ${themes}.`,
-        bankFallback: (count) => `Mode ya lisungi ezali kosala (mituna ${count}). Tala questions.json.`,
-        noQuestions: "Mona mituna te mpo na likambo oyo oponi.",
-        serieShort: (s) => `Série ${s}`,
-        progress: (curr, total) => `Motuna ${curr} / ${total}`,
-        correctTitle: "Eyano ya malamu !",
-        wrongTitle: "Eyano ya mabe te — kasi ezali ya solo te.",
-        expectedAnswer: (ans) => `Eyano oyo esengeli : ${ans}`,
-        next: "Motuna oyo elandi",
-        quit: "Ebandeli",
-        resultTitle: "Matomba ya session",
-        scoreText: (score, total) => `${score} / ${total}`,
-        bestText: (best, total, attempts) =>
-          `Nɔ́ti eleki malamu : ${best} / ${total} • Mbala : ${attempts}`,
-        replay: "Zongela lisusu",
-        otherTheme: "Pona motó mosusu"
-      },
-      en: {
-        title: "Prepare your session",
-        subtitle: "Choose a topic, series, and difficulty level to start.",
-        labelTheme: "Topic",
-        labelSerie: "Series",
-        labelNiveau: "Level",
-        easy: "Easy",
-        hard: "Hard",
-        start: "Start",
-        loadingBank: "Loading questions.json...",
-        bankLoaded: (count, themes) => `${count} questions loaded across ${themes} topics.`,
-        bankFallback: (count) => `Fallback mode active (${count} sample questions). Check questions.json.`,
-        noQuestions: "No questions found for this selection.",
-        serieShort: (s) => `Series ${s}`,
-        progress: (curr, total) => `Question ${curr} / ${total}`,
-        correctTitle: "Correct answer!",
-        wrongTitle: "Incorrect answer.",
-        expectedAnswer: (ans) => `Expected answer: ${ans}`,
-        next: "Next question",
-        quit: "Home",
-        resultTitle: "Session results",
-        scoreText: (score, total) => `${score} / ${total}`,
-        bestText: (best, total, attempts) =>
-          `Best score: ${best} / ${total} • Attempts: ${attempts}`,
-        replay: "Play again",
-        otherTheme: "Choose another topic"
-      }
-    };
-
-    const FALLBACK_BANK = [
-      {
-        id: "T01_S1_F_01",
-        theme_id: 1,
-        theme: "La vie",
-        serie: 1,
-        niveau: "Facile",
-        question: "Quelle habitude aide le plus à avancer au quotidien ?",
-        options: {
-          A: "La régularité et l'apprentissage",
-          B: "L'improvisation permanente",
-          C: "L'abandon dès le premier obstacle",
-          D: "L'isolement complet"
-        },
-        reponse: "A"
-      }
-    ];
-
-    let currentLang = localStorage.getItem(LANG_KEY) || "fr";
-    if (!I18N[currentLang]) currentLang = "fr";
+    <script>
+    const HAYATI_STORAGE_KEY = "hayati_quiz_progress_v1";
+    const QUESTION_SECONDS = 20;
+    const EXPLAIN_SECONDS = 5;
 
     let bank = [];
-    let usingFallback = false;
-    let sessionQuestions = [];
+    let currentSession = [];
     let currentIndex = 0;
     let score = 0;
-    let lastSelected = { themeId: 1, serie: 1, niveau: "Facile" };
+    let answered = false;
+    let answerTimer = null;
+    let explainTimer = null;
 
     const el = {
-      langBtns: document.querySelectorAll(".lang-btn"),
-      screens: {
-        setup: document.getElementById("screen-setup"),
-        quiz: document.getElementById("screen-quiz"),
-        result: document.getElementById("screen-result")
-      },
-      title: document.getElementById("t-title"),
-      subtitle: document.getElementById("t-subtitle"),
-      labelTheme: document.getElementById("t-label-theme"),
-      labelSerie: document.getElementById("t-label-serie"),
-      labelNiveau: document.getElementById("t-label-niveau"),
-      optEasy: document.getElementById("opt-easy"),
-      optHard: document.getElementById("opt-hard"),
-      themeSelect: document.getElementById("themeSelect"),
-      serieSelect: document.getElementById("serieSelect"),
-      niveauSelect: document.getElementById("niveauSelect"),
-      startBtn: document.getElementById("startBtn"),
       bankStatus: document.getElementById("bankStatus"),
-      metaTheme: document.getElementById("metaTheme"),
-      metaProgress: document.getElementById("metaProgress"),
-      metaId: document.getElementById("metaId"),
-      questionText: document.getElementById("questionText"),
-      optionsList: document.getElementById("optionsList"),
-      feedbackBox: document.getElementById("feedbackBox"),
-      feedbackTitle: document.getElementById("feedbackTitle"),
-      feedbackDetail: document.getElementById("feedbackDetail"),
-      nextBtn: document.getElementById("nextBtn"),
-      quitBtn: document.getElementById("quitBtn"),
-      resultTitle: document.getElementById("t-result-title"),
-      scoreDisplay: document.getElementById("scoreDisplay"),
-      bestScoreDisplay: document.getElementById("bestScoreDisplay"),
-      replayBtn: document.getElementById("replayBtn"),
-      homeBtn: document.getElementById("homeBtn")
+      selTheme: document.getElementById("sel-theme"),
+      selSerie: document.getElementById("sel-serie"),
+      selNiveau: document.getElementById("sel-niveau"),
+      btnStart: document.getElementById("btn-start"),
+      quizMeta: document.getElementById("quiz-meta"),
+      quizProgress: document.getElementById("quiz-progress"),
+      quizTimer: document.getElementById("quiz-timer"),
+      quizQuestion: document.getElementById("quiz-question"),
+      quizOptions: document.getElementById("quiz-options"),
+      explainBox: document.getElementById("explain-box"),
+      explainCountdown: document.getElementById("explain-countdown"),
+      explainText: document.getElementById("explain-text"),
+      btnNext: document.getElementById("btn-next"),
+      btnQuit: document.getElementById("btn-quit"),
+      resultSummary: document.getElementById("result-summary"),
+      resultBest: document.getElementById("result-best"),
+      btnReplay: document.getElementById("btn-replay"),
+      btnHome: document.getElementById("btn-home")
     };
 
-    function t(key, ...args) {
-      const val = I18N[currentLang][key] ?? I18N.fr[key];
-      return typeof val === "function" ? val(...args) : val;
+    function showScreen(id) {
+      ["screen-setup", "screen-quiz", "screen-result"].forEach((s) => {
+        const node = document.getElementById(s);
+        if (node) node.classList.toggle("active", s === id);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function showScreen(name) {
-      Object.values(el.screens).forEach((s) => s.classList.remove("active"));
-      if (el.screens[name]) el.screens[name].classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function clearTimers() {
+      if (answerTimer) {
+        clearInterval(answerTimer);
+        answerTimer = null;
+      }
+      if (explainTimer) {
+        clearInterval(explainTimer);
+        explainTimer = null;
+      }
+    }
+
+    function goHome() {
+      clearTimers();
+      showScreen("screen-setup");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
     }
 
     function shuffleArray(arr) {
@@ -529,28 +270,28 @@
       return copy;
     }
 
-    function shuffleOptions(q) {
+    function shuffleQuestionOptions(q) {
       const letters = ["A", "B", "C", "D"];
-      const entries = letters.map((k) => ({
+      const items = letters.map((k) => ({
         text: q.options[k],
         isCorrect: k === q.reponse
       }));
-      const shuffled = shuffleArray(entries);
-      const options = {};
-      let reponse = q.reponse;
+      const mixed = shuffleArray(items);
+      const newOptions = {};
+      let newReponse = q.reponse;
       letters.forEach((k, idx) => {
-        options[k] = shuffled[idx].text;
-        if (shuffled[idx].isCorrect) reponse = k;
+        newOptions[k] = mixed[idx].text;
+        if (mixed[idx].isCorrect) newReponse = k;
       });
-      return { ...q, options, reponse };
+      return { ...q, options: newOptions, reponse: newReponse };
     }
 
-    function getThemes() {
+    function getThemesFromBank(list) {
       const map = new Map();
-      for (const q of bank) {
+      for (const q of list) {
         const tid = Number(q.theme_id);
         if (!map.has(tid)) {
-          map.set(tid, { theme_id: tid, theme: q.theme, count: 0 });
+          map.set(tid, { theme_id: tid, theme: q.theme || `Thème ${tid}`, count: 0 });
         }
         map.get(tid).count += 1;
       }
@@ -558,219 +299,190 @@
     }
 
     function populateThemes() {
-      const prevVal = el.themeSelect.value;
-      const themes = getThemes();
-      el.themeSelect.innerHTML = themes
-        .map((th) => `<option value="${th.theme_id}">${th.theme_id}. ${th.theme}</option>`)
+      const themes = getThemesFromBank(bank);
+      el.selTheme.innerHTML = themes
+        .map((t) => `<option value="${t.theme_id}">${escapeHtml(t.theme_id)}. ${escapeHtml(t.theme)}</option>`)
         .join("");
-      if (prevVal && themes.some((th) => String(th.theme_id) === String(prevVal))) {
-        el.themeSelect.value = prevVal;
-      }
     }
 
-    function applyLanguage(lang) {
-      if (!I18N[lang]) return;
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      try {
-        localStorage.setItem(LANG_KEY, lang);
-      } catch (_) {}
-
-      el.langBtns.forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
-
-      el.title.textContent = t("title");
-      el.subtitle.textContent = t("subtitle");
-      el.labelTheme.textContent = t("labelTheme");
-      el.labelSerie.textContent = t("labelSerie");
-      el.labelNiveau.textContent = t("labelNiveau");
-      el.optEasy.textContent = t("easy");
-      el.optHard.textContent = t("hard");
-      el.startBtn.textContent = t("start");
-      el.nextBtn.textContent = t("next");
-      el.quitBtn.textContent = t("quit");
-      el.resultTitle.textContent = t("resultTitle");
-      el.replayBtn.textContent = t("replay");
-      el.homeBtn.textContent = t("otherTheme");
-
-      if (bank.length > 0) {
-        updateBankStatusMessage();
-      }
-      if (el.screens.quiz.classList.contains("active") && sessionQuestions[currentIndex]) {
-        renderQuestion(false);
-      }
-    }
-
-    function updateBankStatusMessage() {
-      const themeCount = getThemes().length;
-      el.bankStatus.textContent = usingFallback
-        ? t("bankFallback", bank.length)
-        : t("bankLoaded", bank.length, themeCount);
-    }
-
-    async function loadBank() {
-      el.bankStatus.textContent = t("loadingBank");
-      try {
-        const res = await fetch(BANK_URL, { cache: "no-cache" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (!Array.isArray(data) || data.length === 0) {
-          throw new Error("Empty or invalid JSON array");
-        }
-        bank = data;
-        usingFallback = false;
-      } catch (err) {
-        console.warn("Fallback activé :", err);
-        bank = FALLBACK_BANK;
-        usingFallback = true;
-      }
-      populateThemes();
-      updateBankStatusMessage();
-    }
-
-    function startSession(themeId, serie, niveau) {
-      lastSelected = {
-        themeId: Number(themeId),
-        serie: Number(serie),
-        niveau
-      };
-
-      const filtered = bank.filter(
+    function getFilteredQuestions(themeId, serie, niveau) {
+      const pool = bank.filter(
         (q) =>
-          Number(q.theme_id) === lastSelected.themeId &&
-          Number(q.serie) === lastSelected.serie &&
-          q.niveau === lastSelected.niveau
+          Number(q.theme_id) === Number(themeId) &&
+          Number(q.serie) === Number(serie) &&
+          String(q.niveau).toLowerCase() === String(niveau).toLowerCase()
       );
+      return shuffleArray(pool).map((q) => shuffleQuestionOptions(q));
+    }
 
-      if (filtered.length === 0) {
-        alert(t("noQuestions"));
+    function startSession() {
+      clearTimers();
+      const themeId = Number(el.selTheme.value);
+      const serie = Number(el.selSerie.value);
+      const niveau = el.selNiveau.value;
+
+      currentSession = getFilteredQuestions(themeId, serie, niveau);
+      if (!currentSession.length) {
+        alert("Aucune question trouvée dans questions.json pour cette sélection.");
         return;
       }
 
-      sessionQuestions = shuffleArray(filtered).map((q) => shuffleOptions(q));
       currentIndex = 0;
       score = 0;
-      showScreen("quiz");
-      renderQuestion(true);
+      showScreen("screen-quiz");
+      renderQuestion();
     }
 
-    function renderQuestion(resetState = true) {
-      const q = sessionQuestions[currentIndex];
-      const levelLabel = q.niveau === "Facile" ? t("easy") : t("hard");
+    function renderQuestion() {
+      clearTimers();
+      answered = false;
+      const q = currentSession[currentIndex];
 
-      el.metaTheme.textContent = `${q.theme} • ${t("serieShort", q.serie)} • ${levelLabel}`;
-      el.metaProgress.textContent = t("progress", currentIndex + 1, sessionQuestions.length);
-      el.metaId.textContent = q.id || "";
-      el.questionText.textContent = q.question;
+      el.explainBox.classList.remove("show");
+      el.quizMeta.textContent = `${q.theme} · Série ${q.serie} · ${q.niveau} (${q.id || ""})`;
+      el.quizProgress.textContent = `Question ${currentIndex + 1} / ${currentSession.length}`;
+      el.quizQuestion.textContent = q.question;
 
-      if (resetState) {
-        el.feedbackBox.classList.remove("show");
-        el.feedbackTitle.textContent = "";
-        el.feedbackDetail.textContent = "";
-        el.nextBtn.style.display = "none";
-      }
-
-      const alreadyAnswered = el.feedbackBox.classList.contains("show");
-
-      el.optionsList.innerHTML = ["A", "B", "C", "D"]
+      el.quizOptions.innerHTML = ["A", "B", "C", "D"]
         .map(
           (key) => `
-          <button type="button" class="opt-btn" data-key="${key}" ${alreadyAnswered ? "disabled" : ""}>
-            <span class="opt-key">${key}.</span>
-            <span>${q.options[key] ?? ""}</span>
-          </button>
-        `
+            <button type="button" class="opt-btn" data-key="${key}">
+              <strong>${key}.</strong> ${escapeHtml(q.options[key])}
+            </button>
+          `
         )
         .join("");
 
-      if (!alreadyAnswered) {
-        el.optionsList.querySelectorAll(".opt-btn").forEach((btn) => {
-          btn.addEventListener("click", () => handleAnswer(btn.dataset.key, q.reponse));
-        });
+      el.quizOptions.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => handleAnswer(btn.dataset.key));
+      });
+
+      startQuestionTimer();
+    }
+
+    function startQuestionTimer() {
+      let left = QUESTION_SECONDS;
+      el.quizTimer.textContent = `${left}s`;
+      answerTimer = setInterval(() => {
+        left -= 1;
+        el.quizTimer.textContent = `${Math.max(left, 0)}s`;
+        if (left <= 0) {
+          clearInterval(answerTimer);
+          answerTimer = null;
+          if (!answered) handleAnswer(null);
+        }
+      }, 1000);
+    }
+
+    function handleAnswer(choice) {
+      if (answered) return;
+      answered = true;
+      clearTimers();
+
+      const q = currentSession[currentIndex];
+      const correct = q.reponse;
+      const isOk = choice === correct;
+      if (isOk) score += 1;
+
+      el.quizOptions.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.disabled = true;
+        const k = btn.dataset.key;
+        if (k === correct) btn.classList.add("opt-correct");
+        else if (k === choice && !isOk) btn.classList.add("opt-wrong");
+      });
+
+      el.explainText.textContent = isOk
+        ? `Bonne réponse (${correct}).`
+        : choice
+          ? `Mauvaise réponse (${choice}). La bonne réponse est ${correct}.`
+          : `Temps écoulé. La bonne réponse est ${correct}.`;
+
+      el.explainBox.classList.add("show");
+      startExplainCountdown();
+    }
+
+    function startExplainCountdown() {
+      let left = EXPLAIN_SECONDS;
+      el.explainCountdown.textContent = `${left}s`;
+      explainTimer = setInterval(() => {
+        left -= 1;
+        el.explainCountdown.textContent = `${Math.max(left, 0)}s`;
+        if (left <= 0) {
+          clearInterval(explainTimer);
+          explainTimer = null;
+        }
+      }, 1000);
+    }
+
+    function nextQuestion() {
+      clearTimers();
+      currentIndex += 1;
+      if (currentIndex < currentSession.length) {
+        renderQuestion();
+      } else {
+        finishSession();
       }
     }
 
-    function handleAnswer(choice, correctKey) {
-      const btns = el.optionsList.querySelectorAll(".opt-btn");
-      btns.forEach((b) => {
-        b.disabled = true;
-        if (b.dataset.key === correctKey) b.classList.add("correct");
-        if (b.dataset.key === choice && choice !== correctKey) b.classList.add("wrong");
-      });
-
-      const isCorrect = choice === correctKey;
-      if (isCorrect) score += 1;
-
-      el.feedbackTitle.textContent = isCorrect ? t("correctTitle") : t("wrongTitle");
-      el.feedbackDetail.textContent = t("expectedAnswer", correctKey);
-      el.feedbackBox.classList.add("show");
-      el.nextBtn.style.display = "block";
-    }
-
     function saveScore(themeId, serie, niveau, finalScore, total) {
-      const lvlCode = niveau === "Facile" ? "F" : "D";
-      const key = `T${String(themeId).padStart(2, "0")}_S${serie}_${lvlCode}`;
-      let store = {};
+      const lvl = niveau === "Facile" ? "F" : "D";
+      const key = `T${String(themeId).padStart(2, "0")}_S${serie}_${lvl}`;
+      let prog = {};
       try {
-        store = JSON.parse(localStorage.getItem(SCORE_KEY) || "{}");
+        prog = JSON.parse(localStorage.getItem(HAYATI_STORAGE_KEY) || "{}");
       } catch (_) {}
 
-      const prev = store[key] || { best: 0, attempts: 0, total };
-      store[key] = {
-        best: Math.max(prev.best, finalScore),
-        last: finalScore,
+      const prev = prog[key] || { bestScore: 0, attempts: 0, total };
+      prog[key] = {
+        bestScore: Math.max(prev.bestScore, finalScore),
+        lastScore: finalScore,
         total,
         attempts: prev.attempts + 1
       };
 
       try {
-        localStorage.setItem(SCORE_KEY, JSON.stringify(store));
+        localStorage.setItem(HAYATI_STORAGE_KEY, JSON.stringify(prog));
       } catch (_) {}
-
-      return store[key];
+      return prog[key];
     }
 
     function finishSession() {
-      const rec = saveScore(
-        lastSelected.themeId,
-        lastSelected.serie,
-        lastSelected.niveau,
-        score,
-        sessionQuestions.length
-      );
-      el.scoreDisplay.textContent = t("scoreText", score, sessionQuestions.length);
-      el.bestScoreDisplay.textContent = t("bestText", rec.best, rec.total, rec.attempts);
-      showScreen("result");
+      clearTimers();
+      const themeId = Number(el.selTheme.value);
+      const serie = Number(el.selSerie.value);
+      const niveau = el.selNiveau.value;
+      const saved = saveScore(themeId, serie, niveau, score, currentSession.length);
+
+      el.resultSummary.textContent = `Score : ${score} / ${currentSession.length}`;
+      el.resultBest.textContent = `Meilleur score : ${saved.bestScore} / ${saved.total} (${saved.attempts} tentative(s))`;
+      showScreen("screen-result");
     }
 
-    el.langBtns.forEach((btn) => {
-      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
-    });
+    async function init() {
+      el.btnStart.addEventListener("click", startSession);
+      el.btnNext.addEventListener("click", nextQuestion);
+      el.btnQuit.addEventListener("click", goHome);
+      el.btnReplay.addEventListener("click", startSession);
+      el.btnHome.addEventListener("click", goHome);
 
-    el.startBtn.addEventListener("click", () => {
-      startSession(el.themeSelect.value, el.serieSelect.value, el.niveauSelect.value);
-    });
-
-    el.nextBtn.addEventListener("click", () => {
-      currentIndex += 1;
-      if (currentIndex < sessionQuestions.length) {
-        renderQuestion(true);
-      } else {
-        finishSession();
+      try {
+        const res = await fetch("./questions.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) {
+          throw new Error("questions.json est vide ou invalide");
+        }
+        bank = data;
+        populateThemes();
+        el.bankStatus.textContent = `Banque chargée : ${bank.length} questions disponibles.`;
+        el.btnStart.disabled = false;
+      } catch (err) {
+        el.bankStatus.textContent = `Erreur de chargement de questions.json : ${err.message}`;
+        el.btnStart.disabled = true;
       }
-    });
+    }
 
-    el.quitBtn.addEventListener("click", () => showScreen("setup"));
-    el.homeBtn.addEventListener("click", () => showScreen("setup"));
-    el.replayBtn.addEventListener("click", () => {
-      startSession(lastSelected.themeId, lastSelected.serie, lastSelected.niveau);
-    });
-
-    (async function init() {
-      applyLanguage(currentLang);
-      await loadBank();
-    })();
+    init();
   </script>
 </body>
 </html>
