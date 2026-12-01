@@ -785,7 +785,90 @@
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
+/* === Adaptateur HAYATI questions.json (à placer juste avant init();) === */
+const HAYATI_STORAGE_KEY = "hayati_quiz_progress_v1";
+window.HAYATI_BANK = [];
 
+async function hayatiLoadBank(url = "./questions.json") {
+  const res = await fetch(url, { cache: "no-cache" });
+  if (!res.ok) throw new Error(`HTTP ${res.status} sur ${url}`);
+  const data = await res.json();
+  if (!Array.isArray(data)) throw new Error("questions.json doit être un tableau");
+  window.HAYATI_BANK = data;
+  return data;
+}
+
+function hayatiGetThemes() {
+  const map = new Map();
+  for (const q of window.HAYATI_BANK) {
+    if (!map.has(q.theme_id)) {
+      map.set(q.theme_id, { theme_id: q.theme_id, theme: q.theme, total: 0 });
+    }
+    map.get(q.theme_id).total += 1;
+  }
+  return Array.from(map.values()).sort((a, b) => a.theme_id - b.theme_id);
+}
+
+function hayatiShuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function hayatiShuffleOptions(q) {
+  const letters = ["A", "B", "C", "D"];
+  const items = letters.map((k) => ({ text: q.options[k], ok: k === q.reponse }));
+  const mixed = hayatiShuffle(items);
+  const options = {};
+  let reponse = q.reponse;
+  letters.forEach((k, i) => {
+    options[k] = mixed[i].text;
+    if (mixed[i].ok) reponse = k;
+  });
+  return { ...q, options, reponse };
+}
+
+function hayatiGetQuestions(themeId, serie, niveau, opts = {}) {
+  const { shuffleQ = true, shuffleOpts = true } = opts;
+  let list = window.HAYATI_BANK.filter(
+    (q) =>
+      Number(q.theme_id) === Number(themeId) &&
+      Number(q.serie) === Number(serie) &&
+      q.niveau === niveau
+  );
+  if (shuffleQ) list = hayatiShuffle(list);
+  return list.map((q) => (shuffleOpts ? hayatiShuffleOptions(q) : { ...q }));
+}
+
+function hayatiGetProgress() {
+  try {
+    return JSON.parse(localStorage.getItem(HAYATI_STORAGE_KEY) || "{}");
+  } catch (_) {
+    return {};
+  }
+}
+
+function hayatiSaveScore(themeId, serie, niveau, score, total) {
+  const lvl = niveau === "Facile" ? "F" : "D";
+  const key = `T${String(themeId).padStart(2, "0")}_S${serie}_${lvl}`;
+  const prog = hayatiGetProgress();
+  const prev = prog[key] || { bestScore: 0, attempts: 0, total };
+  prog[key] = {
+    bestScore: Math.max(prev.bestScore, score),
+    lastScore: score,
+    total,
+    attempts: prev.attempts + 1,
+    updatedAt: new Date().toISOString()
+  };
+  try {
+    localStorage.setItem(HAYATI_STORAGE_KEY, JSON.stringify(prog));
+  } catch (_) {}
+  return prog[key];
+}
+    
     init();
   </script>
 </body>
