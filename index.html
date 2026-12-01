@@ -465,10 +465,11 @@
       el.btnReplay.addEventListener("click", startSession);
       el.btnHome.addEventListener("click", goHome);
 
-      try {
+    try {
         const res = await fetch("./questions.json", { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
+        const rawText = await res.text();
+        const data = JSON.parse(rawText);
         if (!Array.isArray(data) || !data.length) {
           throw new Error("questions.json est vide ou invalide");
         }
@@ -477,7 +478,7 @@
         el.bankStatus.textContent = `Banque chargée : ${bank.length} questions disponibles.`;
         el.btnStart.disabled = false;
       } catch (err) {
-        el.bankStatus.textContent = `Erreur de chargement de questions.json : ${err.message}`;
+        el.bankStatus.textContent = `Erreur JSON : ${err.message}`;
         el.btnStart.disabled = true;
       }
     }
